@@ -1,8 +1,10 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
 import { CSP_DIRECTIVES } from './lib/server/security-headers';
 
+export const PROTECTED_PATHS = ['/dashboard', '/onboarding', '/projects', '/boards', '/tickets', '/roadmaps', '/settings', '/my-work', '/mentions', '/chat', '/account', '/reports'];
+
 export function isProtectedPath(pathname: string): boolean {
-  return ['/dashboard', '/onboarding', '/projects', '/boards', '/tickets', '/roadmaps', '/settings', '/my-work', '/mentions', '/chat', '/account', '/reports'].some(
+  return PROTECTED_PATHS.some(
     (base) => pathname === base || pathname.startsWith(`${base}/`),
   );
 }

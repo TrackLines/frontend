@@ -1,0 +1,44 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.tracklin.es/api",
+      "service-desc": [
+        {
+          "href": "https://api.tracklin.es/api/openapi.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://api.tracklin.es/api/openapi.yaml",
+          "type": "application/yaml"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://tracklin.es/docs/api",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://api.tracklin.es/health",
+          "type": "text/plain"
+        }
+      ]
+    },
+    {
+      "anchor": "https://api.tracklin.es/mcp",
+      "service-desc": [
+        {
+          "href": "https://tracklin.es/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://tracklin.es/docs/mcp",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

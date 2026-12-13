@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "tracklines",
+    "title": "TrackLin.es",
+    "version": "1.0.0"
+  },
+  "description": "TrackLin.es boards, backlog and tickets: read boards, pick, claim, move and comment on tickets.",
+  "documentationUrl": "https://tracklin.es/docs/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.tracklin.es/mcp"
+  },
+  "capabilities": {
+    "tools": {}
+  },
+  "authentication": {
+    "required": true,
+    "schemes": [
+      "bearer"
+    ]
+  }
+}
