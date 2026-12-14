@@ -5,6 +5,7 @@ import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState, type FormEvent } from 'react';
 import { CopyButton } from '@/components/common/copy-link';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { When } from '@/components/common/when';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,7 @@ type Busy = 'connect' | 'test' | 'sync' | 'remove' | null;
 // GoogleCalendarSettings: Google Calendar in Settings → Integrations → Calendars (TL-409).
 export function GoogleCalendarSettings({ token, canManage }: { token: string; canManage: boolean }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [status, setStatus] = useState<CalendarStatus | null | 'off'>(null);
   const [busy, setBusy] = useState<Busy>(null);
   const [message, setMessage] = useState('');
@@ -57,7 +59,7 @@ export function GoogleCalendarSettings({ token, canManage }: { token: string; ca
         const c = await googleCalendar.sync(token);
         if (c.last_sync_error) throw new ApiError(400, c.last_sync_error);
       }, t`Synced.`, t`Couldn’t sync. Please try again.`)}
-      onRemove={() => confirm(t`Disconnect Google Calendar? Everyone’s time away is deleted from TrackLin.es, and nobody shows as on holiday until it’s connected again.`) &&
+      onRemove={async () => (await ask(t`Disconnect Google Calendar? Everyone’s time away is deleted from TrackLin.es, and nobody shows as on holiday until it’s connected again.`, { action: <Trans>Disconnect</Trans> })) &&
         run('remove', () => googleCalendar.remove(token), t`Disconnected.`, t`Couldn’t disconnect.`)} />
   );
 }
@@ -72,9 +74,9 @@ type ViewProps = {
 export function GoogleCalendarView({ status, canManage, busy, message, error, onConnect, onTest, onSync, onRemove }: ViewProps) {
   const c = status?.connection;
   return (
-    <section aria-label="Google Calendar" className="grid gap-3 rounded-xl border p-5">
+    <section aria-labelledby="google-calendar-heading" className="grid gap-3 rounded-xl border p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-semibold">Google Calendar</h2>
+        <h2 id="google-calendar-heading" className="text-lg font-semibold">Google Calendar</h2>
         {status === null ? <Badge variant="secondary"><Trans>Checking…</Trans></Badge>
           : status.connected ? <Badge>{c ? <Trans>Connected to {c.domain}</Trans> : <Trans>Connected</Trans>}</Badge> : <Badge variant="outline"><Trans>Not connected</Trans></Badge>}
       </div>

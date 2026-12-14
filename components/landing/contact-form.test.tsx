@@ -3,6 +3,9 @@ import { render as renderToStaticMarkup } from '@/test/i18n';
 import { ContactForm, sendError } from './contact-form';
 import { ApiError, enquiries } from '@/lib/api';
 import { Markdown } from '../common/markdown';
+import { i18nFor } from '@/lib/i18n';
+
+const i18n = i18nFor('en');
 
 test('the contact form asks for name, email and message (company optional), with a hidden honeypot', () => {
   const html = renderToStaticMarkup(<ContactForm sourcePath="/contact" />);
@@ -13,9 +16,9 @@ test('the contact form asks for name, email and message (company optional), with
 });
 
 test('failures explain themselves', () => {
-  expect(sendError(new ApiError(429, ''))).toContain('try again in a minute');
-  expect(sendError(new ApiError(400, ''))).toContain('valid email address');
-  expect(sendError(new Error('offline'))).toContain('couldn’t send');
+  expect(sendError(i18n, new ApiError(429, ''))).toContain('try again in a minute');
+  expect(sendError(i18n, new ApiError(400, ''))).toContain('valid email address');
+  expect(sendError(i18n, new Error('offline'))).toContain('couldn’t send');
 });
 
 const realFetch = globalThis.fetch;

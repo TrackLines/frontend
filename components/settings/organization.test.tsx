@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test';
-import { render as renderToStaticMarkup } from '@/test/i18n';
+import { render as renderI18n } from '@/test/i18n';
+import { ConfirmProvider } from '@/components/common/confirm-dialog';
+
+// components that ask before destructive actions need the app's ConfirmProvider (TL-919)
+const renderToStaticMarkup = (node: React.ReactNode) => renderI18n(<ConfirmProvider>{node}</ConfirmProvider>);
 import { ReceivedInvitations, TeamEditor } from './organization';
 import type { Invitation, OrganizationMember, Project, Team } from '@/lib/api';
 
@@ -28,7 +32,7 @@ test('everyone else sees the team read-only', () => {
 test('invitations for me: accept in Clerk, then complete here; nothing when there are none', () => {
   const invite = { id: 'i1', scope: 'team', accept_url: 'https://clerk.example/accept', expires_at: '2026-10-20T00:00:00Z' } as Invitation;
   const html = renderToStaticMarkup(<ReceivedInvitations items={[invite]} token="tok" run={async () => {}} />);
-  for (const s of ['Invitations for you', 'team invitation', 'href="https://clerk.example/accept"', 'Complete acceptance']) expect(html).toContain(s);
+  for (const s of ['Invitations for you', 'Team invitation', 'href="https://clerk.example/accept"', 'Complete acceptance']) expect(html).toContain(s);
   expect(renderToStaticMarkup(<ReceivedInvitations items={[]} token="tok" run={async () => {}} />)).toBe('');
 });
 

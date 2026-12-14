@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { When } from '@/components/common/when';
 import { Button } from '@/components/ui/button';
 import { boards, type Board } from '@/lib/api';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 
 // ArchivedBoards: a project's archived boards, with Restore.
 export function ArchivedBoards({ projectId, token }: { projectId: string; token: string }) {
@@ -36,7 +37,7 @@ export function ArchivedBoardsView({ list, error, busy, onRestore }: { list: Boa
   return (
     <div className="grid gap-3">
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      {list === null ? (!error && <p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>)
+      {list === null ? (!error && <ListSkeleton />)
         : list.length === 0 ? <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground"><Trans>No archived boards.</Trans></p>
         : (
           <ul className="divide-y rounded-xl border">

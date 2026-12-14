@@ -34,7 +34,7 @@ test('the terms match the plans and the deletion policy', () => {
 });
 
 test('legal pages render their markdown; the footer links them from every page', () => {
-  const page = renderToStaticMarkup(<LegalPage title="Terms of service" body={TERMS} doc="terms" />);
+  const page = renderToStaticMarkup(<LegalPage body={TERMS} doc="terms" />);
   expect(page).toContain('<h1');
   expect(page).toContain('<h2>1. Your account</h2>');
   expect(page).toContain('Last updated 17 October 2026');

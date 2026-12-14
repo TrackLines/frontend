@@ -28,7 +28,7 @@ export function NotificationIcon({ kind, className }: { kind: string; className?
   const known = NOTIFICATION_ICONS[kind as NotificationKind];
   const Icon = known?.icon ?? BellIcon;
   return (
-    <span title={known && i18n._(known.label)} data-kind={kind} className={cn('mt-0.5 shrink-0', known?.urgent ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground', className)}>
+    <span title={known && i18n._(known.label)} data-kind={kind} className={cn('mt-0.5 shrink-0', known?.urgent ? 'text-amber-700 dark:text-amber-400' : 'text-muted-foreground', className)}>
       <Icon className="size-4" aria-hidden />
     </span>
   );

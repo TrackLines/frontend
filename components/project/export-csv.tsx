@@ -3,6 +3,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { DownloadIcon } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { exportCSV } from '@/lib/api';
 import { csvFile } from '@/lib/org/csv-import';
@@ -18,7 +19,7 @@ export function ExportCSVButton({ projectId, name, token }: { projectId: string;
       Object.assign(document.createElement('a'), { href: url, download: csvFile(name) }).click();
       URL.revokeObjectURL(url);
     } catch {
-      window.alert(t`Couldn’t export the tickets. Please try again.`);
+      toast.error(t`Couldn’t export the tickets. Please try again.`);
     } finally {
       setBusy(false);
     }

@@ -9,6 +9,8 @@ import { Spinner } from '@/components/ui/spinner';
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from '@/components/ui/combobox';
 import { integrations, projectRepos, type GitRepo, type ProjectRepo } from '@/lib/api';
 import { PROVIDER_NAMES, connectHint, GIT_PROVIDERS, integrationError } from '@/lib/org/integrations';
+import { useConfirm } from '@/components/common/confirm-dialog';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 
 type GitProvider = ProjectRepo['provider'];
 
@@ -16,6 +18,7 @@ type GitProvider = ProjectRepo['provider'];
 // key show on the ticket (and merging closes it). Admins link from the org's connected providers.
 export function ProjectRepositories({ projectId, token, admin }: { projectId: string; token: string; admin: boolean }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [linked, setLinked] = useState<ProjectRepo[] | null>(null);
   const [connected, setConnected] = useState<GitProvider[]>([]);
   const [provider, setProvider] = useState<GitProvider | null>(null);
@@ -60,7 +63,7 @@ export function ProjectRepositories({ projectId, token, admin }: { projectId: st
       linked={linked} admin={admin} connected={connected} provider={provider} choices={choices} busy={busy} error={error}
       onProvider={pickProvider}
       onLink={(fullName) => provider && run(() => projectRepos.link(projectId, provider, fullName, token), t`Couldn’t link the repository.`)}
-      onUnlink={(r) => confirm(t`Unlink ${r.full_name}? Its pull requests stop linking to this project's tickets.`) &&
+      onUnlink={async (r) => await ask(t`Unlink ${r.full_name}? Its pull requests stop linking to this project's tickets.`, { action: <Trans>Unlink</Trans> }) &&
         run(() => projectRepos.unlink(projectId, r.provider, r.full_name, token), t`Couldn’t unlink the repository.`)}
     />
   );
@@ -78,7 +81,7 @@ export function RepositoriesView({ linked, admin, connected, provider, choices, 
   return (
     <section aria-label={t`Repositories`}>
       <p className="mb-4 text-muted-foreground"><Trans>Pull requests in these repositories that mention a ticket&apos;s key (e.g. in the branch name) show on the ticket; merging one closes it.</Trans></p>
-      {linked === null ? <p className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>
+      {linked === null ? <ListSkeleton />
         : linked.length === 0 ? <p className="text-sm text-muted-foreground"><Trans>No repositories linked yet.</Trans></p>
         : (
           <ul className="divide-y rounded-xl border">

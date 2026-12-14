@@ -20,7 +20,7 @@ export function TicketRelations({ parent, blockedBy, blocks, here }: { parent?: 
       )}
       {blockedBy.length > 0 && (
         <div className="grid gap-1">
-          <p className={`text-xs font-medium uppercase ${waiting > 0 ? 'text-destructive' : 'text-muted-foreground'}`}>
+          <p className={`text-xs font-medium ${waiting > 0 ? 'text-destructive' : 'text-muted-foreground'}`}>
             {waiting > 0 ? <Trans>Blocked by</Trans> : <Trans>Was waiting on (all done)</Trans>}
           </p>
           <ul className="grid gap-1">{blockedBy.map((d) => <DepRow key={d.id} d={d} here={here} />)}</ul>
@@ -28,7 +28,7 @@ export function TicketRelations({ parent, blockedBy, blocks, here }: { parent?: 
       )}
       {blocks.length > 0 && (
         <div className="grid gap-1">
-          <p className="text-xs font-medium uppercase text-muted-foreground"><Trans>Blocks</Trans></p>
+          <p className="text-xs font-medium text-muted-foreground"><Trans>Blocks</Trans></p>
           <ul className="grid gap-1">{blocks.map((d) => <DepRow key={d.id} d={d} here={here} />)}</ul>
         </div>
       )}

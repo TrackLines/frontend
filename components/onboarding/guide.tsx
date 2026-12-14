@@ -13,6 +13,9 @@ import { useToken } from '@/lib/hooks/use-token';
 import { boardDestination, finishedGuide, GUIDE, GUIDE_RESET, GuideRequests, mergeGuideStatus, needsSetup, offerGuide, permittedChapters, resetForIdentity } from '@/lib/org/onboarding';
 import { advanceTour, guideCovered, listenForGuideActions, startTour, tourStep, waitForGuideTarget, type Chapter, type GuideAction, type Tour } from '@/lib/org/guide-tour';
 
+// JOYRIDE_COLOURS: the guide's popovers in the theme's colours, light or dark (Joyride takes inline styles).
+export const JOYRIDE_COLOURS = { primaryColor: 'var(--primary)', textColor: 'var(--popover-foreground)', backgroundColor: 'var(--popover)', arrowColor: 'var(--popover)' };
+
 // The layout stays mounted across page changes. Tours follow real controls and successful writes.
 export function OnboardingGuide({ nonce }: { nonce?: string }) {
   const { orgId, userId } = useAuth();
@@ -219,6 +222,6 @@ function TourStep({ nonce, tour, allowed, dispatch, onStop }: { nonce?: string; 
         {tour.stage === 'project-new' && tour.projectId && <Button size="sm" variant="outline" className="mt-3" onClick={() => dispatch({ type: 'use-existing' })}><Trans>Use an existing project</Trans></Button>}
       </> }]}
       onEvent={event} locale={{ last, close: t`Close`, back: t`Back` }}
-      options={{ buttons: step.action ? ['close'] : ['primary', 'close'], closeButtonAction: 'skip', dismissKeyAction: false, overlayClickAction: false, disableFocusTrap: true, blockTargetInteraction: false, hideOverlay: !!target.closest('[role="dialog"]'), zIndex: 10000, primaryColor: '#4f46e5', backgroundColor: '#ffffff', textColor: '#111827' }} />}
+      options={{ buttons: step.action ? ['close'] : ['primary', 'close'], closeButtonAction: 'skip', dismissKeyAction: false, overlayClickAction: false, disableFocusTrap: true, blockTargetInteraction: false, hideOverlay: !!target.closest('[role="dialog"]'), zIndex: 10000, ...JOYRIDE_COLOURS }} />}
   </>;
 }

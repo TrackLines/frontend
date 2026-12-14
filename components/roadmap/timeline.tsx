@@ -10,8 +10,8 @@ import { buildGanttItems, DAY_MS, dayStamp, diamondFill, getGanttRange, mileston
 import { cn } from '@/lib/utils';
 import { dates } from '@/lib/i18n';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Pager } from '@/components/common/pager';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 const statusLabel: Record<NonNullable<RoadmapItem['status']>, MessageDescriptor> = {
   not_started: msg`Not started`,
@@ -184,16 +184,16 @@ export function Timeline({ id, items, progress }: { id: string; items: RoadmapIt
       </section>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="roadmap-schedule" className="text-lg font-semibold"><Trans>Roadmap schedule</Trans></h2>
-        <div role="group" aria-label={t`Roadmap view`} className="inline-flex rounded-lg border p-1">
-          <Button type="button" size="sm" variant={view === 'timeline' ? 'secondary' : 'ghost'} aria-pressed={view === 'timeline'} onClick={() => chooseView('timeline')}><Trans>Timeline</Trans></Button>
-          <Button type="button" size="sm" variant={view === 'gantt' ? 'secondary' : 'ghost'} aria-pressed={view === 'gantt'} onClick={() => chooseView('gantt')}><Trans>Gantt</Trans></Button>
-        </div>
+        <ToggleGroup size="sm" variant="outline" aria-label={t`Roadmap view`} value={[view]} onValueChange={(v) => { if (v[0]) chooseView(v[0] as 'timeline' | 'gantt'); }}>
+          <ToggleGroupItem value="timeline"><Trans>Timeline</Trans></ToggleGroupItem>
+          <ToggleGroupItem value="gantt"><Trans>Gantt</Trans></ToggleGroupItem>
+        </ToggleGroup>
       </div>
       {view === 'gantt' ? <Gantt items={pageItems} /> : !groups.length ? <p className="text-muted-foreground"><Trans>Nothing on this roadmap yet.</Trans></p> : (
         <ol className="space-y-10">
           {groups.map((g) => (
             <li key={g.label}>
-              <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{g.label}</h2>
+              <h3 className="mb-4 text-sm font-medium text-muted-foreground">{g.label}</h3>
               <ol className="space-y-4 border-l pl-6">
                 {g.items.map((i) => (
                   <li key={i.id} className="relative">

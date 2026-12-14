@@ -115,14 +115,19 @@ function QuickAddDialog({ scope, onClose }: { scope: NonNullable<ReturnType<type
           )}
           <TypePicker value={type} onChange={setType} />
           <LabelDrawer projectId={projectId} token={token ?? ''} labels={labels} onChange={setLabels} disabled={!token || saving} />
-          <Input autoFocus required maxLength={200} placeholder={t`What's wrong / what's needed?`} value={title} onChange={(e) => setTitle(e.target.value)} />
+          <label className="grid gap-1.5 text-sm font-medium">
+            <Trans>Title</Trans>
+            <Input autoFocus required maxLength={200} placeholder={t`What's wrong / what's needed?`} value={title} onChange={(e) => setTitle(e.target.value)} />
+          </label>
           <SimilarTickets suggestions={similar} description={description} />
-          <MarkdownTextarea
-            placeholder={t`Details (optional)`}
-            value={description}
-            mentions={token ?? undefined}
-            onChange={(e) => setDescription(e.target.value)}
-          />
+          <label className="grid min-w-0 grid-cols-1 gap-1.5 text-sm font-medium">
+            <span><Trans>Details <span className="font-normal text-muted-foreground">(optional, Markdown supported)</span></Trans></span>
+            <MarkdownTextarea
+              value={description}
+              mentions={token ?? undefined}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </label>
           <PendingAttachments files={files} onChange={setFiles} projectId={projectId} />
           {added && <p role="status" className="text-sm text-muted-foreground">{added}</p>}
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

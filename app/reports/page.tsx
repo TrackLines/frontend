@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { LoadError } from '@/components/layout/load-error';
 import { ReportView } from '@/components/reports/report-view';
 import { RollupView } from '@/components/reports/rollup-view';
-import { ExportMenu, PrintCover } from '@/components/reports/export-menu';
+import { ExportMenu, PrintCover, rangeDays } from '@/components/reports/export-menu';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -51,18 +51,21 @@ function Reports() {
 
   const go = (r: Range) => router.replace(writeQuery(scope, r), { scroll: false });
   const preset = presetOf(range);
+  const shown = rangeDays(i18n, range);
   return (
     <main className="report-print mx-auto max-w-6xl px-6 py-10 print:max-w-none print:px-0 print:py-0">
       {(report || rollup) && <PrintCover title={report?.board_name ?? rollup!.name} kind={scope.kind === 'board' ? t`board` : scope.kind === 'project' ? t`project` : t`organization`} range={range} />}
       {report && <Link href={`/boards/${report.board_id}`} className="text-sm text-muted-foreground hover:underline print:hidden">← {report.board_name}</Link>}
       {rollup && scope.kind === 'project' && <Link href={`/projects/${scope.id}`} className="text-sm text-muted-foreground hover:underline print:hidden">← {rollup.name}</Link>}
-      {rollup && scope.kind === 'org' && <Link href="/settings" className="text-sm text-muted-foreground hover:underline print:hidden"><Trans>← Settings</Trans></Link>}
+      {rollup && scope.kind === 'org' && <Link href="/settings" className="text-sm text-muted-foreground hover:underline print:hidden">← <Trans>Organization settings</Trans></Link>}
       <header className="mt-2 mb-8 grid gap-4 print:hidden">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-          <p className="text-sm font-bold tracking-[.14em] text-primary uppercase"><Trans>Sprint report</Trans></p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">{report?.board_name ?? rollup?.name ?? '…'}</h1>
-          <p className="mt-1 text-sm text-muted-foreground"><Trans>{range.from} to {range.to}</Trans></p>
+          <p className="text-sm font-medium text-muted-foreground"><Trans>Sprint report</Trans></p>
+          {report || rollup
+            ? <h1 className="mt-1 text-3xl font-bold tracking-tight">{report?.board_name ?? rollup!.name}</h1>
+            : <Skeleton className="mt-1 h-9 w-56" />}
+          <p className="mt-1 text-sm text-muted-foreground"><Trans>{shown.from} to {shown.to}</Trans></p>
           </div>
           {(report || rollup) && token && <ExportMenu scope={scope} range={range} name={report?.board_name ?? rollup!.name} token={token} />}
         </div>

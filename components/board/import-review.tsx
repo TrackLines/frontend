@@ -6,6 +6,7 @@ import { When } from '@/components/common/when';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ApiError, importReview, tickets, type Board, type ReviewTicket } from '@/lib/api';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 
 // ImportReview: on a board an import made (TL-545), the tickets it set aside, untouched for over 6
 // months in the source, to keep or close before the first sprint; the count, and the list to settle.
@@ -53,7 +54,7 @@ function ReviewDialog({ board, token, canManage, onOpenChange, onChanged }: {
           <DialogDescription><Trans>Nothing happened to these for over 6 months before the import. Keep each one in the backlog, or close it as won’t do. The first sprint can start once they’re all settled.</Trans></DialogDescription>
         </DialogHeader>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {list === null ? <p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>
+        {list === null ? <ListSkeleton />
           : <ReviewList list={list} canManage={canManage} busy={busy}
             onKeep={(id) => void settle(id, () => importReview.keep(board.id, id, token))}
             onClose={(id) => void settle(id, () => tickets.resolve(id, token, 'wont_do', t`Closed in the review after importing: untouched for over 6 months.`))} />}

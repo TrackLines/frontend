@@ -212,11 +212,6 @@ msgstr "{0} backlogDaq"
 msgid "{0} in progress"
 msgstr "{0} ta'lI'"
 
-#. placeholder {0}: invite.scope
-#: components/settings/organization.tsx
-msgid "{0} invitation"
-msgstr "{0} rI'ghach"
-
 #. placeholder {0}: team.name
 #: app/settings/organization/page.tsx
 msgid "{0} leader"
@@ -299,8 +294,8 @@ msgstr "{0} beq pong"
 msgid "{0} tickets"
 msgstr "{0} ticketmey"
 
-#. placeholder {0}: range.from
-#. placeholder {1}: range.to
+#. placeholder {0}: shown.from
+#. placeholder {1}: shown.to
 #: app/reports/page.tsx
 #: components/reports/export-menu.tsx
 msgid "{0} to {1}"
@@ -451,8 +446,8 @@ msgstr "naDev {key} lo'laHbe' ngaQHa'moHwI' moHaq. wa' yIwIv:"
 
 #. placeholder {0}: fresh.name
 #: components/settings/api-keys.tsx
-msgid "{kind} for “{0}” — copy it now, it won't be shown again."
-msgstr "“{0}” {kind} — DaH yIvelqa'moH, not latlh 'anglu'."
+msgid "{kind} for “{0}”. Copy it now: it won't be shown again."
+msgstr "{kind} “{0}”vaD. DaH yIvelqa'moH: not 'anglu'qa'."
 
 #: components/ticket/assignee-select.tsx
 msgid "{label} · AI"
@@ -563,6 +558,10 @@ msgstr "{projects} {members} je, 'echletmey He navmey je veH Hutlh."
 msgid "{projects} and {members}, with unlimited boards and roadmaps. Pro has {proProjects}; Enterprise has unlimited projects and members."
 msgstr "{projects} {members} je, 'echletmey He navmey je veH Hutlh. {proProjects} ghaj Pro; jInmolmey beqpu' je veH Hutlh ghaj Enterprise."
 
+#: components/settings/organization.tsx
+msgid "{scope} invitation"
+msgstr "{scope} rI'ghach"
+
 #: components/board/ticket-dialog.tsx
 msgid "{shown} and {more} more"
 msgstr "{shown} {more} latlh je"
@@ -570,6 +569,10 @@ msgstr "{shown} {more} latlh je"
 #: components/work/dashboard-work.tsx
 msgid "{shown} of {total, plural, one {# ticket} other {# tickets}} · <0>See all</0>"
 msgstr "{total, plural, one {# ticket} other {# ticketmey}}, {shown} 'anglu' · <0>Hoch yIlegh</0>"
+
+#: components/legal/legal-history.tsx
+msgid "{title}: every version"
+msgstr "{title}: Segh Hoch"
 
 #: components/roadmap/timeline.tsx
 msgid "{title}: milestone {said}"
@@ -657,10 +660,6 @@ msgstr "← jInmol"
 msgid "← Projects"
 msgstr "← jInmolmey"
 
-#: app/reports/page.tsx
-msgid "← Settings"
-msgstr "← SeHlaw"
-
 #: components/ticket/ticket-search.tsx
 msgid "↑↓ to move · Enter to open · Esc to close"
 msgstr "↑↓ yIvIH · Enter yIpoSmoH · Esc yISoQmoH"
@@ -675,6 +674,10 @@ msgstr "+ ticket yIchel"
 msgid "+{0} in 24 hours · +{1} in 7 days"
 msgstr "+{0} 24 rep · +{1} 7 jaj"
 
+#: components/legal/delete-account.tsx
+msgid "<0>Billing records:</0> for as long as tax and accounting law requires."
+msgstr "<0>Huch ghItlhmey:</0> Huch chutmey poQbogh poH naQ."
+
 #: components/settings/jira-import.tsx
 msgid "<0>Change your plan</0> to import it."
 msgstr "qemmeH <0>Dochvetlh yIchoH</0>."
@@ -683,13 +686,29 @@ msgstr "qemmeH <0>Dochvetlh yIchoH</0>."
 msgid "<0>Change your plan</0>, or untick some projects and preview again."
 msgstr "<0>Dochvetlh yIchoH</0>, pagh jInmolmey yIteq 'ej yIleghqa'."
 
+#: components/legal/delete-account.tsx
+msgid "<0>If you can't use the app:</0> ask us through the <1>contact form</1>, using the email address on your account."
+msgstr "<0>app Dalo'laHbe'chugh:</0> <1>ghel nav</1> yIlo', mI'lIj email Daq yIlo'."
+
+#: components/legal/delete-account.tsx
+msgid "<0>In the Android app:</0> open <1>You</1>, choose <2>Delete account</2>, and type DELETE to confirm."
+msgstr "<0>Android appDaq:</0> <1>You</1> yIpoSmoH, <2>Delete account</2> yIwIv, 'ej DELETE yIghItlh DaHechchu'meH."
+
 #: components/flags/flags.tsx
 msgid "<0>key</0> is the user your app identifies to flags.gg; other attributes are whatever context it sends, such as <1>plan</1>."
 msgstr "<0>key</0> 'oH lo'wI' ngu'bogh ghun; latlh Dotlh 'oH <1>plan</1> rur."
 
+#: components/legal/delete-account.tsx
+msgid "<0>Logs:</0> for a short period, for security and troubleshooting."
+msgstr "<0>ghItlhmey:</0> poH ngaj, Hung Qagh tu'meH je."
+
 #: components/board/review.tsx
 msgid "<0>Needs review.</0> An agent finished this. Approve it to move it to Done, or send it back with what's missing."
 msgstr "<0>nuDnIS.</0> Qu'vam rInmoHpu' AI. rInDaq yIvIHmoHmeH yIchaw', pagh chegh yIngeH 'ej chovnatlh ngabbogh yIja'."
+
+#: components/legal/delete-account.tsx
+msgid "<0>Revoked API keys:</0> a record that they existed (their name and a one-way hash, never the key itself)."
+msgstr "<0>API ngaQHa'moHwI'mey teqlu'pu'bogh:</0> tu'lu'pu' 'e' qawbogh ghItlh (pongchaj, hash je, not ngaQHa'moHwI' 'oH)."
 
 #. placeholder {0}: i18n._(STATUS_LABEL[itemStatus(item.manual_status, progress[item.key])])
 #: components/roadmap/item-editor.tsx
@@ -699,6 +718,10 @@ msgstr "<0>Dotlh:</0> {0} <1>(ticketmey rarbogh vo')</1>"
 #: components/work/notifications-bell.tsx
 msgid "<0>Turn on desktop notifications</0><1> while TrackLin.es is open</1>"
 msgstr "<0>De'wI' ghuHmey tIchu'</0><1> TrackLin.es poSDI'</1>"
+
+#: components/legal/delete-account.tsx
+msgid "<0>Your organization's work:</0> what you added, such as tickets, comments, ticket history and audit log entries, stays with your organization for as long as it exists, but no longer shows your name."
+msgstr "<0>DIvI'lIj Qu':</0> Dachelpu'bogh, ticketmey, bIngDaq ghItlhmey, ticket qun, nuD ghItlh je, DIvI'lIjDaq ratlh DIvI' taHtaHvIS, 'ach ponglIj 'anglu'be'choH."
 
 #: lib/ticket/timebox.ts
 msgid "0m"
@@ -793,6 +816,10 @@ msgstr "Pro DIS wa' Huch Hutlh"
 msgid "A key labels an embed so you can see how often it’s used and on which sites. Add it to the snippet as<0>data-key</0>. It isn’t a secret and doesn’t grant access — a site still has to be in the allowed list above."
 msgstr "embed per ngaQHa'moHwI'; 'ar lo'lu' 'ej nuq Daqmey Daq lo'lu' 'e' Daleghlaw. snippetDaq<0>data-key</0> yIchel. peghbe' 'ej 'elmeH chaw' nobbe' — Daq chaw'lu'bogh tetlhDaq Daq tu'lu'nIS."
 
+#: components/landing/features.ts
+msgid "A keyboard-first app for Linux, with vim keys, that follows your terminal’s theme (made for Omarchy). My work, mentions, boards and backlogs: create, edit, move and comment on tickets, and follow along when someone runs a standup or refinement, without leaving the terminal."
+msgstr "Linux app, SeHlaw leQmey wa'DIch, vim leQmey je, terminallIj Dech DopmoH (OmarchyvaD chenmoHlu'). Qu'wIj, pongmey, 'echletmey backlogmey je: ticketmey tIchenmoH, tIchoH, tIvIHmoH, bIngDaq yIghItlh, 'ej Qam ghom Dubghach ghap Dev vay'DI' yItlha', terminal Damejbe'taHvIS."
+
 #: lib/api/error-codes.ts
 msgid "a link must be an app route, starting with /"
 msgstr "ruch app neH, / wa'DIch"
@@ -812,6 +839,10 @@ msgstr "jInmol ngaS: wa' 'echlet Hoch beqvaD, backlog ghom, He navmey DevaDvaD D
 #: app/projects/[id]/edit/page.tsx
 msgid "A public form for customers to suggest features and report bugs; you choose what reaches the backlog."
 msgstr "DevaDvaD tlhobmeH nav: laH DaqlI' ghewmey Dangu' je; backlogDaq paw nuq 'e' DawIv."
+
+#: components/landing/board-preview.tsx
+msgid "A sample board: click a ticket to see its details."
+msgstr "'echlet rur: ticket yI'uy, De' DaleghmeH."
 
 #: lib/api/error-codes.ts
 msgid "a session is already running"
@@ -879,6 +910,10 @@ msgstr "Clerk email rI'ghach yIlaj wa'DIch, ghIq naDev TrackLin.es beq yIrInmoH.
 msgid "accept the organization invitation through Clerk before completing this invitation"
 msgstr "rI'ghachvam DarInmoHpa' Clerk vegh ghom'a' rI'ghach yIlaj"
 
+#: components/settings/organization.tsx
+msgid "Accepted"
+msgstr "lajlu'pu'"
+
 #. placeholder {0}: status.account
 #: components/settings/integrations.tsx
 msgid "Access comes from {0}’s Bitbucket account: repositories in any of these workspaces can be linked."
@@ -903,6 +938,10 @@ msgstr "mI' Qaw'"
 #: components/intake/request-form.tsx
 msgid "Account deletion"
 msgstr "mI' Qaw'"
+
+#: components/landing/features.ts
+msgid "Act on it from Google Chat"
+msgstr "Google Chat vo' yIvang"
 
 #: lib/api/error-codes.ts
 msgid "action must be next, previous, jump, pause, resume or end"
@@ -1105,6 +1144,10 @@ msgstr "{added} per chelpu'"
 msgid "Added to the backlog as <0>{0}</0>."
 msgstr "backlogDaq <0>{0}</0> chellu'pu'."
 
+#: components/legal/legal-history.tsx
+msgid "Added:"
+msgstr "chellu'pu':"
+
 #: components/project/backlog.tsx
 #: components/ticket/quick-add-ticket.tsx
 msgid "Adding…"
@@ -1153,9 +1196,17 @@ msgstr "jopwI' nuD"
 msgid "Agent review"
 msgstr "jabwI' nuD"
 
+#: components/landing/features.ts
+msgid "Agent work gets reviewed"
+msgstr "vumwI' Qu' nuDlu'"
+
 #: app/boards/[id]/edit/page.tsx
 msgid "Agent work needs review"
 msgstr "AI Qu' nuDnIS"
+
+#: components/landing/features.ts
+msgid "Agents as teammates"
+msgstr "vumwI'pu', beq juppu'"
 
 #: lib/api/error-codes.ts
 msgid "agents cannot bypass human review"
@@ -1497,6 +1548,10 @@ msgstr "{name} 'echlet pol"
 msgid "archived the feature flag in {environment} in flags.gg"
 msgstr "flags.gg Daq {environment} Daq ra'wI' pol"
 
+#: components/common/confirm-dialog.tsx
+msgid "Are you sure?"
+msgstr "bIHechchu''a'?"
+
 #: components/billing/launch-offer.tsx
 msgid "Ask an organization admin to claim it."
 msgstr "ghom'a' loHwI' yItlhob: Daj'eghmoH."
@@ -1566,12 +1621,15 @@ msgstr "ghItlhmey tIrar"
 msgid "attached {f}"
 msgstr "{f} rarpu'"
 
+#: components/landing/board-preview.tsx
 #: components/staff/stats.tsx
 #: components/ticket/attachments.tsx
 msgid "Attachments"
 msgstr "ghItlhmey rarlu'bogh"
 
 #. placeholder {0}: list.length
+#. placeholder {0}: s.files?.length ?? 0
+#: components/landing/board-preview.tsx
 #: components/ticket/attachments.tsx
 msgid "Attachments ({0})"
 msgstr "ghItlhmey rarlu'bogh ({0})"
@@ -1698,6 +1756,10 @@ msgstr "bot ({0})"
 msgid "blocked must be exclude"
 msgstr "blocked'e' exclude 'oHnIS"
 
+#: components/landing/features.ts
+msgid "Blocked tickets wait their turn"
+msgstr "ticketmey botlu'pu'bogh poHchaj loS"
+
 #: components/ticket/blocked-badge.tsx
 msgid "Blocked: see what it's waiting on"
 msgstr "bot! loSbogh yIlegh"
@@ -1758,6 +1820,10 @@ msgstr "'echletmey"
 msgid "Boards & sharing"
 msgstr "pe'vIl Daq & mutlhwI'"
 
+#: components/onboarding/setup.tsx
+msgid "Boards and projects belong to an organization. Choose yours, or create one, to set up your first board."
+msgstr "DIvI'Daq 'echletmey jInmolmey je ratlh. DIvI'lIj yIwIv, pagh wa' yIchenmoH, wa'DIch 'echletlIj DaqImmeH."
+
 #: components/settings/organization.tsx
 msgid "Boards linked to this team are managed by its leaders."
 msgstr "beqvam 'echletmey loH DevwI'pu'."
@@ -1810,6 +1876,10 @@ msgstr "jInmol tlhobmeH nav vegh ghew ja'ghachmey laH tlhobmey je ngeHlu'. backl
 msgid "Bug tickets Bugfixes creates show the crash report’s live details: occurrences, last seen, where, and whether it came back."
 msgstr "Bugfixes ghew ticketmey chenmoHbogh, Qagh ja'ghach De' yInbogh 'ang: 'ar qaS, Qav leghlu'DI', nuqDaq, 'ej chegh'a'."
 
+#: components/landing/features.ts
+msgid "BugFix.es files the errors it catches as bug tickets, with live details: how often, when it was last seen, and a warning if it comes back after it’s fixed."
+msgstr "BugFix.es jonbogh Qaghmey ghew ticketmey moj, De' yIn je: 'ar, ghorgh Qavlogh leghlu', 'ej Qaghqa'chugh ghuHmoH."
+
 #: components/ticket/bugfixes-panel.tsx
 msgid "Bugfixes can’t be reached right now, so the details aren’t shown."
 msgstr "DaH Bugfixes Suchlu'laHbe', vaj De' 'anglu'be'."
@@ -1858,6 +1928,11 @@ msgstr "ta'wI'"
 msgid "by {0}"
 msgstr "{0} ta'"
 
+#. placeholder {0}: t.created_by
+#: components/landing/board-preview.tsx
+msgid "by {0}, <0/>"
+msgstr "{0} chenmoH, <0/>"
+
 #: components/settings/integrations.tsx
 msgid "Calendars"
 msgstr "poH navmey"
@@ -1865,6 +1940,7 @@ msgstr "poH navmey"
 #: app/boards/[id]/edit/page.tsx
 #: components/board/review.tsx
 #: components/board/ticket-dialog.tsx
+#: components/common/confirm-dialog.tsx
 #: components/flags/flags.tsx
 #: components/project/backlog.tsx
 #: components/project/key-prefix.tsx
@@ -1911,6 +1987,10 @@ msgstr "yIchoH"
 msgid "Change length"
 msgstr "tIqghach yIchoH"
 
+#: components/billing/plan-card.tsx
+msgid "Change plan"
+msgstr "nab yIchoH"
+
 #. placeholder {0}: sprint.number
 #: components/sprint/sprint-bar.tsx
 msgid "Change sprint {0} length"
@@ -1955,6 +2035,10 @@ msgstr "{a} vo' {b} Daq Segh Sorgh choHpu'"
 #: lib/org/audit.ts
 msgid "Changed the webhook to {host}"
 msgstr "{host}Daq webhook choH"
+
+#: components/legal/legal-history.tsx
+msgid "Changes"
+msgstr "choHmey"
 
 #: lib/live/live-status.ts
 msgid "Changes others make appear here as they happen."
@@ -2009,8 +2093,8 @@ msgid "Checklist: {done} of {total} done"
 msgstr "ta'nISmey tetlh: {total}, {done} rIn"
 
 #: app/settings/page.tsx
-msgid "Checkout cancelled — nothing was charged."
-msgstr "DIlmeH Qu' qIllu'pu' — Huch tlhaplu'be'."
+msgid "Checkout cancelled. Nothing was charged."
+msgstr "Huch nob qIllu'pu'. pagh Huch tlhaplu'."
 
 #. placeholder {0}: PROVIDER_NAMES[provider]
 #: components/project/repositories.tsx
@@ -2344,6 +2428,10 @@ msgstr "QIn mach"
 msgid "Communication"
 msgstr "QIn ngeHghach"
 
+#: components/landing/contact-form.tsx
+msgid "Company <0>(optional)</0>"
+msgstr "ghom'a' <0>(DaneHchugh)</0>"
+
 #: lib/work/away.ts
 msgid "Company day off {until}"
 msgstr "ghom'a' leSpoH {until}"
@@ -2376,6 +2464,10 @@ msgstr "ticketmey rInpu'bogh, rIn jaj tlhoy poH je ghItlhlu'"
 msgid "Configured"
 msgstr "cherlu'"
 
+#: components/common/confirm-dialog.tsx
+msgid "Confirm"
+msgstr "yI'ol"
+
 #: components/roadmap/subscribe.tsx
 msgid "Confirm subscription"
 msgstr "QIn nab yI'ol"
@@ -2401,6 +2493,10 @@ msgstr "repositorymey DararmeH <0>SeHlaw → rarghachmey</0>Daq {0} yIrar."
 msgid "Connect {name}"
 msgstr "{name} yIrar"
 
+#: components/landing/features.ts
+msgid "Connect agents over MCP with their own keys; they claim tickets and show up on the board next to everyone else."
+msgstr "MCP vegh vumwI'pu' tIrar, ngaQHa'moHwI'meychaj lo'; ticketmey laj 'ej 'echletDaq Hoch tlhej 'oS."
+
 #: app/account/page.tsx
 #: app/settings/page.tsx
 msgid "Connect AI"
@@ -2410,6 +2506,10 @@ msgstr "AI yIrar"
 #: components/settings/mcp-connect.tsx
 msgid "Connect an AI agent"
 msgstr "AI vumwI' yIrar"
+
+#: app/page.tsx
+msgid "Connect Claude, Codex or any MCP client to the built-in MCP server and just ask it to pick up work. Prefer to script it? The same actions are a documented HTTP API, with the same permissions."
+msgstr "Claude, Codex, MCP client Hoch ghap MCP server Daq yIrar 'ej Qu' tlhap 'e' yItlhob neH. ghunmeH ghItlh DaneH'a'? HTTP API ghItlhlu'pu'bogh Daq vangmey rap tu'lu', chaw'mey rap je."
 
 #: lib/api/error-codes.ts
 msgid "connect flags.gg first (Settings → Integrations)"
@@ -2426,6 +2526,10 @@ msgstr "GitHub yIrI'"
 #: app/settings/page.tsx
 msgid "Connect GitHub, Bitbucket, Google Chat and Bugfixes."
 msgstr "GitHub, Bitbucket, Google Chat, Bugfixes je tIrar."
+
+#: components/landing/features.ts
+msgid "Connect Google Workspace and Out of office shows up where it matters: the assignee picker warns you, standup skips people who are away, and agents won’t hand them work. We only keep the dates."
+msgstr "Google Workspace yIrar 'ej Daq potlhDaq leSpoH 'oS: ta'wI' wIvwI' ghuHmoH, Qam ghom ghotpu' naDev ghobe' tIr, 'ej vumwI'pu' Qu' nobbe'. jajmey neH wIpol."
 
 #: lib/org/integrations.ts
 msgid "Connect it first."
@@ -2496,6 +2600,14 @@ msgstr "ghuHmey yInbogh rarlI'…"
 msgid "Contact"
 msgstr "ghel"
 
+#: app/contact/page.tsx
+msgid "Contact · TrackLin.es"
+msgstr "ghel · TrackLin.es"
+
+#: components/landing/contact-form.tsx
+msgid "Contact us"
+msgstr "maH yIghel"
+
 #. placeholder {0}: s.contact
 #: components/intake/triage.tsx
 msgid "Contact: <0>{0}</0>"
@@ -2517,6 +2629,7 @@ msgstr "'echletlIjDaq yIghoS"
 msgid "Continue with an existing board"
 msgstr "'echlet tu'lu'bogh yIlo'"
 
+#: components/landing/board-preview.tsx
 #: components/ticket/comments.tsx
 msgid "Conversation"
 msgstr "ja'chuqghach"
@@ -2901,6 +3014,10 @@ msgstr "embed ngaQHa'moHwI'mey Hevlu'laHbe'."
 msgid "Couldn’t load embedding settings."
 msgstr "embed SeHlaw Hevlu'laHbe'."
 
+#: components/work/my-work.tsx
+msgid "Couldn’t load more. Please try again."
+msgstr "latlh Hevlu'laHbe'. yInIDqa'."
+
 #: components/work/notifications-bell.tsx
 msgid "Couldn't load notifications."
 msgstr "ghuHmey Hevlu'laHbe'."
@@ -3065,8 +3182,8 @@ msgid "Couldn't load this ticket"
 msgstr "ticketvam Hevlu'laHbe'"
 
 #: components/work/dashboard-work.tsx
-msgid "Couldn’t load this. Please refresh to try again."
-msgstr "Hevlu'laHbe'. yInIDqa'meH nav yIchu'moH."
+msgid "Couldn’t load this. Please try again."
+msgstr "Dochvam Hevlu'laHbe'. yInIDqa'."
 
 #: components/settings/api-keys.tsx
 msgid "Couldn't load your API keys. Please refresh to try again."
@@ -3085,8 +3202,8 @@ msgid "Couldn’t load your projects."
 msgstr "jInmolmeylIj Hevlu'laHbe'."
 
 #: app/dashboard/page.tsx
-msgid "Couldn't load your projects. Please refresh to try again."
-msgstr "jInmolmeylIj Hevlu'laHbe'. yInIDqa'meH nav yIchu'moH."
+msgid "Couldn’t load your projects. Please try again."
+msgstr "jInmolmeylIj Hevlu'laHbe'. yInIDqa'."
 
 #: app/roadmaps/page.tsx
 msgid "Couldn't load your roadmaps"
@@ -3199,6 +3316,10 @@ msgstr "{name} DacheghmoHlaHbe'. yInIDqa'."
 msgid "Couldn’t restore the board. Please try again."
 msgstr "'echlet cheghmoHlu'laHbe'. yInIDqa'."
 
+#: components/settings/api-keys.tsx
+msgid "Couldn’t revoke \"{name}\". Please try again."
+msgstr "“{name}” teqlu'laHbe'. yInIDqa'."
+
 #: components/onboarding/guide.tsx
 msgid "Couldn’t save guide completion. Please try again."
 msgstr "DevwI' pItlh polHa'. yInIDqa'."
@@ -3303,6 +3424,10 @@ msgstr "Qam ghom taghlu'laHbe'. yInIDqa'."
 msgid "Couldn’t start the sprint. Please try again."
 msgstr "sprint taghlu'laHbe'. yInIDqa'."
 
+#: components/work/mentions.tsx
+msgid "Couldn’t stop watching this ticket. Please try again."
+msgstr "ticketvam bejHa'lu'laHbe'. yInIDqa'."
+
 #: components/settings/google-calendar.tsx
 msgid "Couldn’t sync. Please try again."
 msgstr "rarlu'laHbe'. yInIDqa'."
@@ -3339,6 +3464,10 @@ msgstr "ticket moHaq chu'moHlu'laHbe'. yInIDqa'."
 msgid "Couldn’t verify board permissions. Board settings are hidden until permissions can be checked."
 msgstr "'echlet chaw'mey tob'eghlu'laHbe'. chaw'mey nuDlu'laHpa' 'echlet SeHlaw So'lu'."
 
+#: components/work/mentions.tsx
+msgid "Couldn’t watch this ticket again. Please try again."
+msgstr "ticketvam bejqa'lu'laHbe'. yInIDqa'."
+
 #: components/staff/downtime.tsx
 msgid "Couldn’t work out the credits."
 msgstr "DIch toghlaHbe'."
@@ -3367,6 +3496,10 @@ msgstr "beqvam Dararpa' jInmol yIchenmoH."
 #: app/layout.tsx
 msgid "Create account"
 msgstr "mab yIchenmoH"
+
+#: app/sign-up/[[...sign-up]]/page.tsx
+msgid "Create account · TrackLin.es"
+msgstr "mI' yIchenmoH · TrackLin.es"
 
 #: components/project/new-board.tsx
 msgid "Create board"
@@ -3493,6 +3626,10 @@ msgstr "{days} DIchmey"
 msgid "CSV file"
 msgstr "CSV De'"
 
+#: components/legal/legal-history.tsx
+msgid "Current"
+msgstr "DaH"
+
 #: components/board/ticket-card.tsx
 msgid "Current column"
 msgstr "tut DaH"
@@ -3500,6 +3637,10 @@ msgstr "tut DaH"
 #: app/boards/[id]/edit/page.tsx
 msgid "Current sprint"
 msgstr "sprint DaH"
+
+#: components/landing/features.ts
+msgid "Customers stay in the loop"
+msgstr "je'wI'pu' SovtaH"
 
 #: components/sprint/flow-charts.tsx
 msgid "Cycle time"
@@ -3549,6 +3690,7 @@ msgstr "jaj"
 msgid "Days"
 msgstr "jajmey"
 
+#: app/roadmaps/[id]/edit/page.tsx
 #: app/roadmaps/page.tsx
 #: components/board/ticket-dialog.tsx
 #: components/project/backlog.tsx
@@ -3624,6 +3766,14 @@ msgstr "ticketvam DaQaw''a'? Qagh DaqaSmoHpu'chugh 30 jaj pollu' (DaqcheghmoHmeH
 #: components/board/ticket-dialog.tsx
 msgid "Delete ticket"
 msgstr "ticket yIQaw'"
+
+#: app/delete-account/page.tsx
+msgid "Delete your account · TrackLin.es"
+msgstr "mI'lIj yIQaw' · TrackLin.es"
+
+#: components/legal/delete-account.tsx
+msgid "Delete your TrackLines account"
+msgstr "TrackLines mI'lIj yIQaw'"
 
 #: components/settings/file-cleanup.tsx
 msgid "Deleted"
@@ -3729,11 +3879,9 @@ msgstr "vavDaj vo' teqpu'"
 msgid "Details"
 msgstr "De'mey"
 
-#: components/ticket/quick-add-ticket.tsx
-msgid "Details (optional)"
-msgstr "De'mey (DaneHchugh)"
-
 #: components/board/ticket-dialog.tsx
+#: components/project/backlog.tsx
+#: components/ticket/quick-add-ticket.tsx
 msgid "Details <0>(optional, Markdown supported)</0>"
 msgstr "De'mey <0>(DaneHchugh, Markdown chaw'lu')</0>"
 
@@ -3744,10 +3892,6 @@ msgstr "De'mey <0>(DaneHchugh)</0>"
 #: app/roadmaps/[id]/edit/page.tsx
 msgid "Details saved."
 msgstr "De'mey pollu'pu'."
-
-#: components/project/backlog.tsx
-msgid "Details, steps to reproduce… (optional)"
-msgstr "De'mey, qaSmoHqa'meH mIw… (DaneHchugh)"
 
 #: components/flags/flags.tsx
 msgid "Disable flag updates from flags.gg?"
@@ -3805,6 +3949,7 @@ msgstr "woDlu'pu'"
 msgid "Dismissed <0/>"
 msgstr "woDlu'pu' <0/>"
 
+#: components/docs/docs-link.tsx
 #: components/layout/site-footer.tsx
 msgid "Docs"
 msgstr "paqmey"
@@ -3826,6 +3971,7 @@ msgid "done"
 msgstr "rIn"
 
 #: components/board/ticket-view.tsx
+#: components/landing/board-preview.tsx
 #: components/project/backlog.tsx
 #: components/project/epics.tsx
 #: components/reports/report-view.tsx
@@ -4061,6 +4207,14 @@ msgstr "'echlet Hoch ghajbogh ticketmey rIntaHbogh. Qapla'!"
 msgid "Each project's share of planned work done in the period. The band, 80–100%, is on target."
 msgstr "poHDaq Qu' nablu'pu'bogh jInmol Hoch 'ay' rInbogh. 80–100% 'oHchugh, ngoQ qIp."
 
+#: components/legal/legal-history.tsx
+msgid "Each version stays here exactly as it was published, with what changed from the one before."
+msgstr "Segh Hoch naDev ratlh, ngeHlu'pu'bogh rur, 'ej Segh ret vo' choHmey 'anglu'."
+
+#: components/legal/legal-page.tsx
+msgid "Earlier versions and what changed"
+msgstr "Segh ret, choHmey je"
+
 #: app/roadmaps/page.tsx
 #: app/tickets/[id]/page.tsx
 #: components/board/ticket-view.tsx
@@ -4103,7 +4257,6 @@ msgstr "He nav yIchoH"
 msgid "Edit ticket"
 msgstr "ticket yIchoH"
 
-#: app/tickets/[id]/page.tsx
 #: components/ticket/labels.tsx
 msgid "Edit ticket labels"
 msgstr "ticket permey tIchoH"
@@ -4120,6 +4273,7 @@ msgstr "Del choHpu'"
 msgid "edited the title"
 msgstr "pong choHpu'"
 
+#: components/landing/contact-form.tsx
 #: components/settings/jira-import.tsx
 msgid "Email"
 msgstr "QIn"
@@ -4276,6 +4430,14 @@ msgstr "backlogDaq ratlh lut'a'mey: 'echletDaq sprintDaq ghap ghoSlaHbe'"
 msgid "epics take no estimate: their size comes from their sub-tickets"
 msgstr "lut'a'mey pIHlu'be': ticket puqmeyChaj vo' tInchaj"
 
+#: components/landing/features.ts
+msgid "Epics that track themselves"
+msgstr "lut'a'mey, 'egh bejbogh"
+
+#: components/landing/features.ts
+msgid "Errors become tickets"
+msgstr "Qaghmey ticketmey moj"
+
 #: components/board/estimate.tsx
 #: components/board/ticket-card.tsx
 #: components/board/ticket-dialog.tsx
@@ -4294,6 +4456,7 @@ msgid "Estimate {0}"
 msgstr "pIHghach {0}"
 
 #: components/board/estimate.tsx
+#: components/landing/board-preview.tsx
 msgid "Estimate {estimate}"
 msgstr "pIHghach {estimate}"
 
@@ -4370,6 +4533,10 @@ msgstr "@pongDI' ghot SoH, Hoch ticket, chu'qu' wa'DIch."
 msgid "Every ticket’s key starts with this, like TL-123."
 msgstr "Hoch ticket ngaQHa'moHwI' tagh mu'vam, TL-123 rur."
 
+#: components/legal/legal-history.tsx
+msgid "Every version"
+msgstr "Segh Hoch"
+
 #: app/dashboard/page.tsx
 msgid "Everyone in your organization sees these."
 msgstr "ghom'a'lIjDaq Hoch ghot legh."
@@ -4389,6 +4556,10 @@ msgstr "poHvam rInpu'bogh Hoch, Segh, mI'mey."
 #: components/reports/report-view.tsx
 msgid "Everything finished in the period, by type, in tickets."
 msgstr "poHvam rInpu'bogh Hoch, Segh, ticketmey."
+
+#: components/settings/organization.tsx
+msgid "Expired"
+msgstr "Dotlh ngI'pu'"
 
 #: components/settings/api-keys.tsx
 msgid "expired: make a new key"
@@ -4571,6 +4742,10 @@ msgstr "Segh yIngu'"
 msgid "Filters"
 msgstr "SIm"
 
+#: components/landing/features.ts
+msgid "Find out about BugFix.es →"
+msgstr "BugFix.es yIqel →"
+
 #: components/ticket/duplicates.tsx
 msgid "Find the original ticket"
 msgstr "ticket wa'DIch yInej"
@@ -4623,6 +4798,10 @@ msgstr "nuD rInmoHpu'"
 #: components/board/column-list.tsx
 msgid "first: new tickets start here"
 msgstr "wa'DIch: naDev tagh ticketmey chu'"
+
+#: app/page.tsx
+msgid "Five projects and up to 20 members, for teams running a few things at once. Includes an audit log of the last year."
+msgstr "vagh jInmolmey 'ej 20 beqpu' veH, Qu'mey law' ruchbogh beqmeyvaD. DIS Qav nuD ghItlh ngaS."
 
 #: components/settings/csv-import.tsx
 msgid "Fix these first:"
@@ -4708,6 +4887,7 @@ msgstr "servermey, scriptmey, rarghachmey je, Bugfixes rur (tl_s_…). ticketmey
 msgid "Former member"
 msgstr "beqpu' ret"
 
+#: app/page.tsx
 #: lib/org/plans.ts
 msgid "Free"
 msgstr "Free"
@@ -4777,6 +4957,14 @@ msgstr "De'wI'vamDaq ghuHmey yIHev, TrackLin.es SoQDI' je."
 msgid "Get the app"
 msgstr "ghun yItlhap"
 
+#: components/landing/features.ts
+msgid "Get the recipe →"
+msgstr "ghun ghItlh yISuq →"
+
+#: components/landing/features.ts
+msgid "Get the terminal app →"
+msgstr "TUI yISuq →"
+
 #: components/roadmap/subscribe.tsx
 msgid "Get this roadmap’s updates by email."
 msgstr "He navvam chu'ghachmey DaHevmeH QIn yIlo'."
@@ -4796,6 +4984,10 @@ msgstr "latlhpu' choHmey 'anglu'meH ghuHlI'."
 #: components/onboarding/guide.tsx
 msgid "Getting started"
 msgstr "tagh"
+
+#: app/page.tsx
+msgid "Give an agent its own API key and it can read the board, claim the highest-priority ticket, move it along and leave a comment when it’s done. Every change shows who made it, person or agent."
+msgstr "vumwI'vaD ngaQHa'moHwI' yInob 'ej 'echlet laDlaH, ticket potlh law' Hoch potlh puS laj, vIHmoH, 'ej rInDI' bIngDaq ghItlh. choH Hoch, chenmoHbogh 'anglu', ghot pagh vumwI'."
 
 #: components/board/ticket-dialog.tsx
 msgid "Give the work a clear title. Details are optional."
@@ -4867,10 +5059,18 @@ msgstr "naDev Google Chat cherlu'be'."
 msgid "Google still lets TrackLin.es read your calendars."
 msgstr "poH navmeylIj laDlaH TrackLin.es 'e' chaw' Google DaH."
 
+#: app/page.tsx
+msgid "Got an idea or found a bug?"
+msgstr "qechlIj tu'lu''a', pagh ghew Datu''a'?"
+
 #: components/onboarding/guide.tsx
 #: components/onboarding/setup.tsx
 msgid "Got it"
 msgstr "jIyaj"
+
+#: components/landing/features.ts
+msgid "Group work across teams and boards into an epic. Its progress adds itself up, and linking it to a roadmap milestone keeps the roadmap current with nothing to update by hand."
+msgstr "beqmey 'echletmey je Qu' lut'a'Daq yIboSmoH. ghoSghachDaj 'egh boq, 'ej He nav Hut'InDaq DararDI', He nav chu'taH, ghopDu' lo'be'lu'."
 
 #: components/onboarding/guide.tsx
 #: components/settings/guide.tsx
@@ -4984,6 +5184,14 @@ msgstr "ghorgh ta'nIS. potlh law' potlh puS: SIbI', jen, motlh, 'eS."
 msgid "How the board works. Saved with Save, except the current sprint, which changes straight away."
 msgstr "pe'vIl Daq Qap mIw. Pol 'ej Pol, DaH Do' moHlu'chugh yIn."
 
+#: components/legal/delete-account.tsx
+msgid "How to delete it"
+msgstr "chay' Qaw'lu'"
+
+#: app/delete-account/page.tsx
+msgid "How to delete your TrackLines account, and what happens to your data."
+msgstr "chay' TrackLines mI'lIj DaQaw', 'ej De'lIj qaS nuq."
+
 #: app/settings/webhooks/page.tsx
 msgid "How webhooks work"
 msgstr "chay' webhookmey Qap"
@@ -5038,6 +5246,7 @@ msgstr "flags.gg Daq URL vam lo'bogh malja' webhook yIchenmoH. flag.created, fla
 msgid "In Google, as a Workspace admin, open <0>Security → Access and data control → API controls → Manage Domain Wide Delegation</0> (you need to be a super admin), choose <1>Add new</1> and paste:"
 msgstr "GoogleDaq, Workspace loHwI' DaghaHchugh, <0>Security → Access and data control → API controls → Manage Domain Wide Delegation</0> yIpoSmoH (super admin DaghaHnIS), <1>Add new</1> yIwIv 'ej yIlan:"
 
+#: components/landing/board-preview.tsx
 #: components/roadmap/item-editor.tsx
 #: components/roadmap/report.tsx
 #: components/roadmap/timeline.tsx
@@ -5351,6 +5560,10 @@ msgstr "SoH Datlhejbogh ngaQHa'moHwI'mey, scriptmeylIj, HaSta 'aghwI'mey, AI vum
 msgid "kind must be ai, service or personal"
 msgstr "kind'e' ai, service pagh personal 'oHnIS"
 
+#: components/landing/features.ts
+msgid "Knows who’s on holiday"
+msgstr "leSpoH 'Iv Sov"
+
 #: components/board/label-filter.tsx
 #: components/settings/csv-import.tsx
 #: components/ticket/labels.tsx
@@ -5405,6 +5618,10 @@ msgstr "Qav leghlu'"
 msgid "Last synced:"
 msgstr "Qav rarlu':"
 
+#: components/legal/legal-page.tsx
+msgid "Last updated {date}"
+msgstr "Qav chu'moHlu'pu': {date}"
+
 #. placeholder {0}: dates(i18n, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(k.last_used_at))
 #: components/settings/api-keys.tsx
 msgid "last used {0}"
@@ -5445,6 +5662,10 @@ msgstr "tagh nob: Pro DIS wa' Huch Hutlh"
 #: components/settings/organization.tsx
 msgid "Leader"
 msgstr "DevwI'"
+
+#: app/boards/[id]/edit/page.tsx
+msgid "Leave"
+msgstr "yImej"
 
 #: components/live/hosted-bar.tsx
 msgid "Leave refinement"
@@ -5594,6 +5815,10 @@ msgstr "chu'ghachmey yIn tu'lu'be'"
 msgid "Load more"
 msgstr "latlh yIHev"
 
+#: components/ui/spinner.tsx
+msgid "Loading"
+msgstr "laDlI'"
+
 #: app/settings/agent-instructions/page.tsx
 msgid "Loading agent instructions…"
 msgstr "vumwI' ra'meH mu'mey laDlI'…"
@@ -5622,10 +5847,6 @@ msgstr "'echlet Hevlu'lI'…"
 #: components/sprint/velocity.tsx
 msgid "Loading charts…"
 msgstr "chartmey Hevlu'lI'…"
-
-#: components/settings/webhooks.tsx
-msgid "Loading deliveries…"
-msgstr "ngeHmey yIloS…"
 
 #: app/settings/file-cleanup/loading.tsx
 #: app/settings/file-cleanup/page.tsx
@@ -5738,34 +5959,25 @@ msgid "Loading your work…"
 msgstr "Qu'meylIj Hevlu'lI'…"
 
 #: app/account/page.tsx
-#: components/board/import-review.tsx
 #: components/flags/flags.tsx
 #: components/intake/intake-settings.tsx
 #: components/intake/request-form.tsx
 #: components/layout/help-bot.tsx
 #: components/layout/page-skeletons.tsx
 #: components/onboarding/setup.tsx
-#: components/project/archived-boards.tsx
 #: components/project/move-to-board.tsx
-#: components/project/refinement.tsx
-#: components/project/repositories.tsx
 #: components/settings/agent-instructions.tsx
 #: components/settings/audit-log.tsx
 #: components/settings/embedding.tsx
 #: components/settings/jira-import.tsx
 #: components/settings/linear-import.tsx
 #: components/settings/manage-projects.tsx
-#: components/settings/webhooks.tsx
 #: components/settings/working-week.tsx
-#: components/sprint/next-sprints.tsx
-#: components/staff/downtime.tsx
-#: components/staff/help-editor.tsx
-#: components/staff/launch-offers.tsx
-#: components/staff/mcp-prompt.tsx
 #: components/staff/staff-shell.tsx
 #: components/staff/stats.tsx
 #: components/ticket/quick-add-ticket.tsx
 #: components/work/dashboard-work.tsx
+#: components/work/my-work.tsx
 #: components/work/notifications-bell.tsx
 msgid "Loading…"
 msgstr "yIloS…"
@@ -5826,6 +6038,10 @@ msgstr "{0} yIbuSmoH ghov tut"
 #: components/live/hosted-bar.tsx
 msgid "Make {name} the host"
 msgstr "pa' DevwI' {name} yIchenmoH"
+
+#: components/intake/intake-settings.tsx
+msgid "Make a new link"
+msgstr "rarwI' chu' yIchenmoH"
 
 #: components/intake/intake-settings.tsx
 msgid "Make a new link? The current one stops working, so anyone using it will need the new one."
@@ -5968,6 +6184,10 @@ msgstr "mungpu'"
 msgid "merged pull request {pr}"
 msgstr "pull request {pr} muvpu'"
 
+#: components/landing/contact-form.tsx
+msgid "Message"
+msgstr "QIn"
+
 #: components/reports/report-view.tsx
 #: components/reports/rollup-view.tsx
 msgid "Met"
@@ -6103,6 +6323,8 @@ msgstr "Qu'wIj"
 
 #: app/boards/[id]/edit/page.tsx
 #: app/projects/[id]/edit/page.tsx
+#: components/common/name-dialog.tsx
+#: components/landing/contact-form.tsx
 #: components/settings/api-keys.tsx
 msgid "Name"
 msgstr "pong"
@@ -6290,6 +6512,7 @@ msgstr "sprintmey SoQmoHlu'pu'bogh tu'lu'be' DaH, vaj veH tu'lu'be'."
 msgid "No closed tickets in the backlog."
 msgstr "backlogDaq ticketmey SoQmoHlu'pu'bogh tu'lu'be'."
 
+#: components/landing/board-preview.tsx
 #: components/ticket/comments.tsx
 msgid "No comments yet."
 msgstr "QInmey tu'lu'be' DaH."
@@ -6335,6 +6558,7 @@ msgstr "lut'a'mey tu'lu'be' DaH. Epic Segh lo'taH backlogDaq wa' yIchel, pagh ch
 msgid "No estimates"
 msgstr "pIHghachmey tu'lu'be'"
 
+#: components/landing/board-preview.tsx
 #: components/ticket/attachments.tsx
 msgid "No files attached."
 msgstr "ghItlhmey rarlu'be'."
@@ -6756,6 +6980,10 @@ msgstr "qempa' jav jar law' vaj pagh qaS. wa' Hoch yIpol backlog Daq, pagh yISoQ
 msgid "Nothing in the log for these filters."
 msgstr "SIm vaD ghItlhDaq pagh."
 
+#: components/legal/legal-history.tsx
+msgid "Nothing in the text."
+msgstr "ghItlhDaq choH pagh."
+
 #: components/settings/file-cleanup.tsx
 msgid "Nothing is due to be deleted."
 msgstr "pagh Qaw'lu'nIS."
@@ -6960,6 +7188,14 @@ msgstr "wa' ngaQHa'moHwI' Hoch AI vumwI' (tl_ai_…). AI vumwI'pu'vaD ticketmey 
 #: components/sprint/sprint-bar.tsx
 msgid "One line the team is working towards. It shows on the board and in standup."
 msgstr "beq ngoQ, wa' tlhegh. 'echletDaq Qam ghomDaq je 'anglu'."
+
+#: components/landing/features.ts
+msgid "One person hosts and everyone follows along live on their own screen: the same board, filters and turn, and the ticket the host opens. Plan the next sprints against your team’s real pace, with sign-off before taking on more."
+msgstr "wa' ghot Dev 'ej Hoch tlha' yIn, jIHDajDaq: 'echlet rap, nUQHa'moHwI'mey rap, poH rap, 'ej DevwI' poSmoHbogh ticket. beqlIj Do teH lo'taHvIS sprintmey veb yIvoq, latlh Datlhap pa' chaw'lu'."
+
+#: app/page.tsx
+msgid "One project and up to 20 members, with unlimited boards, tickets and roadmaps."
+msgstr "wa' jInmol 'ej 20 beqpu' veH, 'echletmey, ticketmey, He navmey je veH Hutlh."
 
 #: lib/api/error-codes.ts
 msgid "only an organization admin or whoever uploaded it can keep this file"
@@ -7177,10 +7413,6 @@ msgstr "{name} yIpoSmoH"
 msgid "Open a report from a board’s past sprints, a project, or organization settings."
 msgstr "'echlet sprintmey ret, jInmol, ghom'a' SeHlaw ghap vo' ja'ghach yIpoSmoH."
 
-#: app/tickets/[id]/page.tsx
-msgid "Open board"
-msgstr "'echlet yIpoSmoH"
-
 #: components/sprint/flow-charts.tsx
 msgid "Open by column"
 msgstr "tut poSmoH"
@@ -7239,6 +7471,7 @@ msgid "organization"
 msgstr "ghom'a'"
 
 #: app/settings/organization/page.tsx
+#: components/settings/organization.tsx
 #: components/staff/downtime.tsx
 #: components/staff/launch-offers.tsx
 msgid "Organization"
@@ -7276,6 +7509,8 @@ msgstr "loHwI' DachenmoHmeH beqpu' ghajbe' ghom'a'"
 msgid "organization membership is not active yet"
 msgstr "ghom'a' beq vangbe' DaH"
 
+#: app/dashboard/page.tsx
+#: app/reports/page.tsx
 #: components/layout/user-menu.tsx
 #: components/staff/help-editor.tsx
 msgid "Organization settings"
@@ -7392,6 +7627,7 @@ msgstr "yIyev"
 msgid "paused"
 msgstr "yevlu'pu'"
 
+#: components/settings/organization.tsx
 #: components/settings/webhooks.tsx
 msgid "Pending"
 msgstr "loS"
@@ -7467,6 +7703,10 @@ msgstr "sprintDaq yInab"
 msgid "plan must be pro or enterprise"
 msgstr "plan'e' pro pagh enterprise 'oHnIS"
 
+#: app/page.tsx
+msgid "Plan on simple boards with your team, hand tickets to your AI agents, and share a roadmap with anyone, no account needed to read it."
+msgstr "beqlIj tlhej 'echletmey nap Daq yIvoq, AI vumwI'pu'vaD ticketmey yInob, 'ej He nav Hoch tIjey, laDmeH mI' poQbe'lu'."
+
 #: components/project/refinement.tsx
 msgid "Plan sprint {nextNumber}"
 msgstr "sprint {nextNumber} yInab"
@@ -7511,6 +7751,10 @@ msgstr "pong yIchel."
 #: components/intake/request-form.tsx
 msgid "Please add the email on your account so the team can find and delete it."
 msgstr "mI'lIj QIn pa' yInob; vaj ghom tu'laH, Qaw'laH."
+
+#: components/landing/contact-form.tsx
+msgid "Please give your name, a valid email address and a message."
+msgstr "ponglIj, email Daq lugh, QIn je yInob."
 
 #: app/roadmaps/page.tsx
 #: components/layout/load-error.tsx
@@ -7677,6 +7921,22 @@ msgstr "potlh: {name}"
 msgid "Privacy"
 msgstr "pegh"
 
+#: components/legal/legal-page.tsx
+msgid "Privacy policy"
+msgstr "pegh chut"
+
+#: app/privacy/page.tsx
+msgid "Privacy policy · TrackLin.es"
+msgstr "pegh chut · TrackLin.es"
+
+#: app/privacy/[version]/page.tsx
+msgid "Privacy policy (earlier version) · TrackLin.es"
+msgstr "pegh chut (Segh ret) · TrackLin.es"
+
+#: app/privacy/history/page.tsx
+msgid "Privacy policy: every version · TrackLin.es"
+msgstr "pegh chut: Segh Hoch · TrackLin.es"
+
 #: components/billing/launch-offer.tsx
 msgid "Pro is free until {until}. To keep Pro after that, add a card before then; otherwise your organization moves to Free. We’ll remind you 30 days and 7 days before."
 msgstr "{until} pa' Pro Huch Hutlh. Pro DapolmeH, Huch chaw' yIchel; pagh ghom'a'lIj Free Daq ghoS. jaj wejmaH jaj Soch je qaSpa' DaqawmoHjaj."
@@ -7696,6 +7956,7 @@ msgstr "jInmol"
 #: components/reports/rollup-view.tsx
 #: components/settings/audit-log.tsx
 #: components/settings/manage-projects.tsx
+#: components/settings/organization.tsx
 #: components/staff/help-editor.tsx
 #: components/ticket/quick-add-ticket.tsx
 msgid "Project"
@@ -7800,9 +8061,21 @@ msgstr "naDev push ghuHmey cherlu'be'"
 msgid "Put this project’s public roadmaps or its request form on your own site. A widget runs on your page and calls TrackLin.es, so every site it runs on must be listed here first — otherwise the browser blocks it. Adding a site is what turns embedding on, for this project only."
 msgstr "jInmolvam roadmapmey Hegh pagh tlhobmeH ghItlh yIlan Daqlij'e'Daq. widget ruch nav'e'lijDaq, TrackLin.es rItlh; vaj naDev Daq Hoch tetlhlu'nIS wa'DIch — ghobe'chugh, bot browser. Daq Dachelchugh, jInmolvam neH yInIDlu'."
 
+#: components/landing/features.ts
+msgid "Put your open tickets on a TRMNL e-ink display on your desk, using a read-only key that can’t change anything."
+msgstr "ticketmeylIj poSmoH TRMNL e-ink jIHDaq tIcha', raSlIjDaq, ngaQHa'moHwI' laDbogh neH lo', pagh choHlaHbe'bogh."
+
 #: components/staff/help-editor.tsx
 msgid "Question"
 msgstr "yu'"
+
+#: app/contact/page.tsx
+msgid "Questions about TrackLin.es, billing, privacy or deleting your data."
+msgstr "TrackLin.es, Huch, pegh, De'lIj Qaw'ghach je yu'meH."
+
+#: components/landing/contact-form.tsx
+msgid "Questions about TrackLin.es, billing, privacy, or getting a copy of or deleting your data? Send us a message and we'll get back to you. For product ideas and bugs, our <0>request form</0> goes straight to the team's board."
+msgstr "TrackLin.es, Huch, pegh yu'meH, pagh De'lIj DaSuqmeH pagh DaQaw'meH? QIn HIngeH 'ej Dujang. Doch qechmey ghewmey je, <0>tlhobmeH nav</0> beq 'echletDaq jaH."
 
 #: app/boards/[id]/page.tsx
 msgid "Quick filter by assignee"
@@ -7926,6 +8199,15 @@ msgid "Remove {name}"
 msgstr "{name} yIteq"
 
 #: app/settings/organization/page.tsx
+msgid "Remove {who} as an organization admin? They can no longer manage members, teams or billing."
+msgstr "{who} ghom'a' loHwI' Dateq'a'? beqpu', beqmey, Huch je loHlaHbe'choH."
+
+#. placeholder {0}: team.name
+#: components/settings/organization.tsx
+msgid "Remove {who} from the {0} team?"
+msgstr "{0} beq vo' {who} Dateq'a'?"
+
+#: app/settings/organization/page.tsx
 msgid "Remove admin"
 msgstr "loHwI' yIteq"
 
@@ -7994,6 +8276,10 @@ msgstr "{removed} per teqpu'"
 #: lib/org/audit.ts
 msgid "Removed the webhook to {host}"
 msgstr "{host}Daq webhook teq"
+
+#: components/legal/legal-history.tsx
+msgid "Removed:"
+msgstr "teqlu'pu':"
 
 #: components/settings/google-chat.tsx
 msgid "Removed."
@@ -8071,6 +8357,10 @@ msgstr "Bugfixes ja'"
 #: components/settings/integrations.tsx
 msgid "Reporting"
 msgstr "ja'ghach"
+
+#: components/landing/features.ts
+msgid "Reports for project managers"
+msgstr "jInmol DevwI'pu'vaD ja'mey"
 
 #: app/projects/[id]/edit/page.tsx
 #: components/project/repositories.tsx
@@ -8185,6 +8475,10 @@ msgstr "yIteq"
 msgid "Revoke \"{name}\"? Anything using it stops working immediately."
 msgstr "\"{name}\" Dateq'a'? lo'bogh Hoch SIbI' Qapbe'choH."
 
+#: components/settings/organization.tsx
+msgid "Revoked"
+msgstr "teqlu'pu'"
+
 #: lib/org/audit.ts
 msgid "Revoked the {kind} “{name}”"
 msgstr "{kind} “{name}” teq"
@@ -8295,6 +8589,10 @@ msgstr "Qam ghom Dev"
 #: components/staff/help-editor.tsx
 msgid "Save"
 msgstr "yIpol"
+
+#: app/boards/[id]/edit/page.tsx
+msgid "Save anyway"
+msgstr "reH yIpol"
 
 #: components/reports/export-menu.tsx
 #: components/roadmap/report.tsx
@@ -8418,6 +8716,12 @@ msgid "scope must be organization, team, or project"
 msgstr "scope'e' organization, team pagh project 'oHnIS"
 
 #: components/settings/csv-import.tsx
+#: components/settings/jira-import.tsx
+#: components/settings/linear-import.tsx
+msgid "Scrap"
+msgstr "yIQaw'"
+
+#: components/settings/csv-import.tsx
 msgid "Scrap this import"
 msgstr "qemvam yIQaw'"
 
@@ -8430,6 +8734,10 @@ msgstr "qemvam yIQaw'? chenmoHbogh Hoch Qaw'lu'."
 #: components/settings/csv-import.tsx
 msgid "Scrapped: everything the import made is gone."
 msgstr "Qaw'lu'pu': qem chenmoHbogh Hoch Dach."
+
+#: components/layout/scroll-to-top.tsx
+msgid "Scroll to top"
+msgstr "Dung yIjaH"
 
 #: components/ticket/ticket-search.tsx
 msgid "Search"
@@ -8479,6 +8787,18 @@ msgstr "nejlI'…"
 #: components/settings/webhooks.tsx
 msgid "secret ends …{0}"
 msgstr "pegh Qav …{0}"
+
+#: components/landing/features.ts
+msgid "See how each board, project or your whole organization delivered: predictability, velocity, scope change and goals met, with charts. Export a presentation-ready PDF, or Markdown for your wiki. Team numbers only, never a leaderboard."
+msgstr "'echlet, jInmol, DIvI'lIj naQ ghap chay' ngeH yIlegh: pIHlaHghach, Do, choHmey, ghoQmey chavlu'pu'bogh, mIllogh je. PDF yIngeH, pagh Markdown wikIlIjvaD. beq mI'mey neH, not patlh tetlh."
+
+#: app/page.tsx
+msgid "See our roadmap"
+msgstr "He navmaj yIlegh"
+
+#: components/landing/features.ts
+msgid "See our roadmap →"
+msgstr "He navmaj yIlegh →"
 
 #: components/settings/audit-log.tsx
 msgid "See who did what across your organization. Comes with the Pro and Enterprise plans."
@@ -8541,6 +8861,10 @@ msgstr "yIngeH"
 msgid "send length_days and/or goal"
 msgstr "length_days pagh goal ghap yIngeH"
 
+#: components/landing/contact-form.tsx
+msgid "Send message"
+msgstr "QIn yIngeH"
+
 #: components/staff/launch-offers.tsx
 msgid "Send offer to {count} organizations"
 msgstr "ghom'a'mey {count} vaD nob yIngeH"
@@ -8577,6 +8901,10 @@ msgstr "ticket, sprint, He nav wanI'mey jan lI'Daq yIngeH. Qapla'!"
 msgid "Send to backlog"
 msgstr "backlogDaq yIngeH"
 
+#: app/page.tsx
+msgid "Send us a suggestion"
+msgstr "qech maHvaD yIngeH"
+
 #. placeholder {0}: result.confirm || t`that sent this link`
 #: components/settings/chat-dm.tsx
 msgid "Send your TrackLin.es notifications to the Google Chat account <0>{0}</0>?"
@@ -8585,6 +8913,7 @@ msgstr "Google Chat mab <0>{0}</0>Daq TrackLin.es ghuHmeylIj DangeH'a'?"
 #: app/settings/organization/page.tsx
 #: components/board/review.tsx
 #: components/intake/request-form.tsx
+#: components/landing/contact-form.tsx
 #: components/settings/google-chat.tsx
 msgid "Sending…"
 msgstr "ngeHlI'…"
@@ -8672,12 +9001,19 @@ msgstr "{b} Qav jaj cherpu'"
 msgid "Set up {0}"
 msgstr "{0} yIcher"
 
+#: components/landing/features.ts
+msgid "Set up Google Chat →"
+msgstr "Google Chat yIjom →"
+
+#: components/landing/features.ts
+msgid "Set up TRMNL →"
+msgstr "TRMNL yIjom →"
+
 #: components/onboarding/setup.tsx
 msgid "Set up your team’s first board. You can leave and continue later."
 msgstr "ghomlIj 'echlet wa'DIch yIcher. bImejlaH; pIq bItaHlaH."
 
 #: app/boards/[id]/edit/page.tsx
-#: app/dashboard/page.tsx
 #: app/settings/agent-instructions/page.tsx
 #: app/settings/api-keys/page.tsx
 #: app/settings/audit/page.tsx
@@ -8699,6 +9035,10 @@ msgstr "Settings → Developer → Edit Config, ghIq <0>claude_desktop_config.js
 #: components/settings/api-keys.tsx
 msgid "Setup steps"
 msgstr "chermeH mIw"
+
+#: components/landing/features.ts
+msgid "Share a request form and a public roadmap; no account needed. They send bugs and ideas, see what’s coming, and hear back when something won’t be done."
+msgstr "tlhobmeH nav He nav ghom je yIjey; mI' poQbe'lu'. ghewmey qechmey je ngeH, ghoSbogh legh, 'ej vay' ta'lu'be'chugh Qoy."
 
 #: components/ticket/comments.tsx
 msgid "Share an update or ask a question…"
@@ -8757,9 +9097,14 @@ msgid "Shows who’s on holiday, from their Out of office events in Google Calen
 msgstr "Google Calendar Out of office wanI'mey vo' leSpoHDaq 'Iv 'e' 'ang: ta'wI' wIvwI'Daq, ticketmeyChajDaq, Qam ghomDaq je. jajmey neH pollu', not wanI' QIn."
 
 #: app/layout.tsx
+#: app/page.tsx
 #: app/r/[id]/locked.tsx
 msgid "Sign in"
 msgstr "yI'el"
+
+#: app/sign-in/[[...sign-in]]/page.tsx
+msgid "Sign in · TrackLin.es"
+msgstr "yI'el · TrackLin.es"
 
 #: lib/api/error-codes.ts
 msgid "sign in as an organization admin to do this"
@@ -8797,6 +9142,10 @@ msgstr "De'wI'vaD ghuHmey Dachu'meH yI'el"
 msgid "Sign in to view this roadmap"
 msgstr "He navvam DaleghmeH yI'el"
 
+#: app/page.tsx
+msgid "Sign up, then create an API key for each agent in Your settings → API keys; every change it makes shows its name."
+msgstr "mI' yIchenmoH, ghIq SeHlawlIj → API ngaQHa'moHwI'meyDaq vumwI' HochvaD API ngaQHa'moHwI' yIchenmoH; choH Hoch chenmoHbogh, pongDaj 'ang."
+
 #: lib/api/error-codes.ts
 msgid "signed-in account must have the invited verified email address"
 msgstr "email rI'lu'bogh 'ej tob'eghlu'bogh ghajnIS mab 'elpu'bogh"
@@ -8816,6 +9165,10 @@ msgstr "jInmolvamDaq ticketmey rurbogh:"
 #: components/board/template-picker.tsx
 msgid "Simple"
 msgstr "nap"
+
+#: app/page.tsx
+msgid "Simple pricing"
+msgstr "Huch nap"
 
 #: components/settings/embedding.tsx
 msgid "Site origin"
@@ -9060,6 +9413,10 @@ msgstr "ra'meH mu'mey motlh, Hoch DIvI'vaD"
 msgid "Standup"
 msgstr "Qam ghom"
 
+#: components/landing/features.ts
+msgid "Standup and refinement, no screen sharing"
+msgstr "Qam ghom Dubghach je, jIH jeylu'be'"
+
 #: components/live/standup.tsx
 msgid "Start"
 msgstr "yItagh"
@@ -9087,6 +9444,14 @@ msgstr "tagh jaj <0>(DaneHchugh)</0>"
 #: components/onboarding/setup.tsx
 msgid "Start empty"
 msgstr "'echlet chIm yItagh"
+
+#: app/page.tsx
+msgid "Start free"
+msgstr "Hutlh yItagh"
+
+#: app/page.tsx
+msgid "Start free, upgrade any time"
+msgstr "Hutlh yItagh, reH bIDubchoHlaH"
 
 #: components/project/new-board.tsx
 msgid "Start from a template; you can change columns and settings afterwards."
@@ -9181,6 +9546,10 @@ msgstr "status'e' pending, promoted pagh dismissed 'oHnIS"
 #: components/board/column-list.tsx
 msgid "Stays in place"
 msgstr "Daq ratlh"
+
+#: components/project/backlog.tsx
+msgid "Steps to reproduce, links, context…"
+msgstr "Qagh nIDqa'meH mIwmey, rarwI'mey, De' je…"
 
 #: components/live/hosted-bar.tsx
 msgid "Stop following"
@@ -9302,6 +9671,7 @@ msgid "team"
 msgstr "beq"
 
 #: app/settings/organization/page.tsx
+#: components/settings/organization.tsx
 msgid "Team"
 msgstr "beq"
 
@@ -9359,6 +9729,10 @@ msgstr "beqmey"
 msgid "Teams connect members to project boards."
 msgstr "jInmol 'echletmeyDaq beqpu' rar beqmey."
 
+#: app/page.tsx
+msgid "Tell us on our own request form, no account needed, and see what’s coming on our public roadmap. They’re the same form and roadmap you can share with your customers, so you’ll see exactly what they see."
+msgstr "tlhobmeH navmajDaq yIja', mI' poQbe'lu', 'ej He navmaj ghomDaq ghoSbogh yIlegh. je'wI'pu'lIjvaD DajeylaHbogh nav He nav je rap, vaj leghbogh chaH Dalegh."
+
 #: app/settings/webhooks/page.tsx
 msgid "Tell your own tools when work changes: TrackLin.es sends each event to your endpoint as it happens."
 msgstr "Qu' choHDI' jan lI' yIja': TrackLin.es Hoch wanI' ngeH."
@@ -9375,6 +9749,22 @@ msgstr "mIllogh tu'lu'be'"
 msgid "Terms"
 msgstr "chutmey"
 
+#: components/legal/legal-page.tsx
+msgid "Terms of service"
+msgstr "chutmey"
+
+#: app/terms/page.tsx
+msgid "Terms of service · TrackLin.es"
+msgstr "chutmey · TrackLin.es"
+
+#: app/terms/[version]/page.tsx
+msgid "Terms of service (earlier version) · TrackLin.es"
+msgstr "chutmey (Segh ret) · TrackLin.es"
+
+#: app/terms/history/page.tsx
+msgid "Terms of service: every version · TrackLin.es"
+msgstr "chutmey: Segh Hoch · TrackLin.es"
+
 #: components/work/notification-icon.tsx
 msgid "Terms or Privacy policy updated"
 msgstr "chutmey pagh pegh chut chu'moHlu'pu'"
@@ -9387,13 +9777,17 @@ msgstr "rarwI' yIwaH"
 msgid "Test message sent: check the space."
 msgstr "waH QIn ngeHlu'pu': logh yInuD."
 
-#: app/settings/page.tsx
-msgid "Thanks — your plan is upgraded. It can take a moment to show up here."
-msgstr "qatlho' — nablIj Dublu'pu'. naDev 'oSmeH poH puS poQ net Sov. Qapla'!"
-
 #: components/intake/request-form.tsx
 msgid "Thanks, we've got it"
 msgstr "qatlho', wIHevpu'"
+
+#: components/landing/contact-form.tsx
+msgid "Thanks, your message is on its way. We'll reply to the email address you gave."
+msgstr "qatlho', QInlIj jaH. Danobpu'bogh email DaqDaq majang."
+
+#: app/settings/page.tsx
+msgid "Thanks, your plan is upgraded. It can take a moment to show up here."
+msgstr "qatlho', nablIj DubmoHlu'pu'. naDev 'oSmeH poH ngaj poQlu'."
 
 #: components/settings/integrations.tsx
 msgid "That account isn’t in any Bitbucket workspaces."
@@ -9470,6 +9864,10 @@ msgstr "tIqqu': ra'meH mu'mey chellu'bogh: {limit} ngutlh veH."
 msgid "The {kind} “{name}” expired"
 msgstr "{kind} “{name}” Dotlh lo'laHbe'"
 
+#: components/legal/delete-account.tsx
+msgid "The <0>privacy policy</0> has the full details."
+msgstr "<0>pegh chut</0>Daq De' naQ tu'lu'."
+
 #: components/staff/help-editor.tsx
 msgid "The answers in the help panel, in this order: the first ones for a page are suggested there before anyone types."
 msgstr "QaH jangmey, mIw: Daq wa'DIch jangmey cha'lu' ghItlh pa'."
@@ -9509,6 +9907,10 @@ msgstr "pong poQ 'echlet."
 #: app/boards/[id]/edit/page.tsx
 msgid "The board’s columns, in order, with their WIP limits."
 msgstr "pe'vIl Daq tutDu', mIwvaD, WIP veHmeyDaj."
+
+#: components/landing/features.ts
+msgid "The Chat app tells you when you’re assigned, mentioned or asked to review, with buttons to start the ticket, comment, approve or send it back without opening TrackLin.es."
+msgstr "Chat app Duja', Qu' Dunoblu'DI', ponglIj pongDI', nuD Datlhoblu'DI', ticket Datagh, bIngDaq ghItlh, chaw', chegh ngeH je leQmey, TrackLin.es poSmoHbe'lu'."
 
 #: lib/api/error-codes.ts
 msgid "the columns don't match this board: reload and try again"
@@ -9718,8 +10120,8 @@ msgid "there's no subscription to change: upgrade with checkout, or this plan wa
 msgstr "choHmeH nab tu'lu'be': DIlmeH mIw lo'taH yIDub, pagh ghopvo' nabvam noblu'pu'"
 
 #: components/billing/plan-card.tsx
-msgid "There’s no subscription to manage yet — upgrade first."
-msgstr "loHmeH nab tu'lu'be' DaH — yIDub wa'DIch."
+msgid "There’s no subscription to manage yet. Upgrade first."
+msgstr "DaH nab Daloh pagh. wa'DIch yIDub."
 
 #: app/boards/[id]/edit/page.tsx
 msgid "These act straight away."
@@ -9788,6 +10190,10 @@ msgstr "DevwI' mIwvam lI'laHbe'. yInIDqa' pagh DevwI' yISoQmoH."
 #: lib/api/error-codes.ts
 msgid "this integration isn't configured on the server"
 msgstr "serverDaq rarghachvam cherlu'be'"
+
+#: components/legal/delete-account.tsx
+msgid "This is for your account in TrackLines, on the web at TrackLin.es and in the TrackLines Android app."
+msgstr "TrackLines mI'lIjvaD 'oH, TrackLin.es Daq Qotlh'a'Daq 'ej TrackLines Android appDaq."
 
 #: components/onboarding/guide.tsx
 msgid "This is your organization’s GitHub connection. Use Connect GitHub to authorize your account; link repositories from Edit project."
@@ -9938,6 +10344,7 @@ msgstr "Seghvam qun DaH lI'laHbe'lu': tugh yInIDqa'"
 msgid "Ticket assigned (“assigned TL-12 to Sam”)"
 msgstr "ticket noblu'pu' (“SamvaD TL-12 nob”)"
 
+#: components/landing/board-preview.tsx
 #: components/ticket/comments.tsx
 msgid "Ticket conversation"
 msgstr "ticket ja'chuqghach"
@@ -10129,8 +10536,10 @@ msgstr "UTC poHmey, <0>Dotlh ruch</0> rur. wa' rep law' Qagh: Hoch UTC jaj DIlbe
 #: app/roadmaps/[id]/edit/page.tsx
 #: components/board/ticket-dialog.tsx
 #: components/intake/request-form.tsx
+#: components/project/backlog.tsx
 #: components/roadmap/item-editor.tsx
 #: components/settings/csv-import.tsx
+#: components/ticket/quick-add-ticket.tsx
 msgid "Title"
 msgstr "pong"
 
@@ -10146,6 +10555,10 @@ msgstr "ghoS"
 #: components/staff/downtime.tsx
 msgid "To (UTC)"
 msgstr "(UTC) ghIq"
+
+#: components/landing/board-preview.tsx
+msgid "To do"
+msgstr "ta'nIS"
 
 #: components/project/refinement.tsx
 msgid "To plan"
@@ -10166,6 +10579,10 @@ msgstr "token poQlu'; base_url'e' https Daq 'oHnIS, https://bugfix.es rur"
 #: lib/api/error-codes.ts
 msgid "too many embed origins for this project"
 msgstr "jInmolvamvaD Daqmey law' law'qu'"
+
+#: components/landing/contact-form.tsx
+msgid "Too many messages from your connection. Please try again in a minute."
+msgstr "rarlIj vo' QInmey law' law'qu'. wa' tup ret yInIDqa'."
 
 #: lib/api/error-codes.ts
 msgid "too many requests from you; please try again later"
@@ -10204,13 +10621,21 @@ msgstr "Android Daq TrackLin.es tu'lu'"
 msgid "TrackLin.es is run by {company}."
 msgstr "TrackLin.es Dev {company}."
 
+#: app/dashboard/page.tsx
 #: app/error.tsx
 #: app/global-error.tsx
 #: components/staff/stats.tsx
 #: components/ticket/comments.tsx
 #: components/ticket/ticket-search.tsx
+#: components/work/dashboard-work.tsx
+#: components/work/mentions.tsx
+#: components/work/my-work.tsx
 msgid "Try again"
 msgstr "yInIDqa'"
+
+#: components/landing/features.ts
+msgid "Try our request form →"
+msgstr "tlhobmeH navmaj yInID →"
 
 #: components/onboarding/guide.tsx
 msgid "Try the terminal app"
@@ -10227,6 +10652,10 @@ msgstr "yIchu'Ha'"
 #: components/work/notifications-bell.tsx
 msgid "Turn on"
 msgstr "yIchu'"
+
+#: components/landing/features.ts
+msgid "Turn on review for a board and an agent’s finished ticket waits for a person to approve it or send it back with a note."
+msgstr "'echletvaD nuD yIchu' 'ej vumwI' ticket rInpu'bogh ghot chaw' loS, pagh ghItlh tlhej cheghmoH."
 
 #: lib/api/error-codes.ts
 msgid "turn on the launch-offer flag before sending the offer"
@@ -10256,6 +10685,7 @@ msgstr "ta'wI' Hutlh"
 #: app/boards/[id]/page.tsx
 #: components/board/ticket-card.tsx
 #: components/board/ticket-view.tsx
+#: components/landing/board-preview.tsx
 #: components/ticket/assignee-select.tsx
 #: components/ticket/ticket-search.tsx
 #: lib/work/people.ts
@@ -10309,6 +10739,10 @@ msgstr "beqpu' veH Hutlh"
 #: lib/org/plans.ts
 msgid "Unlimited projects"
 msgstr "jInmolmey veH Hutlh"
+
+#: app/page.tsx
+msgid "Unlimited projects and members, for the whole company, with an audit log kept for as long as you’re with us."
+msgstr "jInmolmey beqpu' je veH Hutlh, ghom'a' naQvaD, nuD ghItlh pollu'taH maH DatlhejtaHvIS."
 
 #: components/project/repositories.tsx
 #: components/settings/chat-dm.tsx
@@ -10519,6 +10953,14 @@ msgstr "Segh {currentVersion}, ngeHlu'pu' <0/>."
 msgid "Version {done} published."
 msgstr "Segh {done} ngeHlu'pu'."
 
+#: components/legal/legal-history.tsx
+msgid "Version from {date}"
+msgstr "{date} Segh"
+
+#: components/legal/legal-history.tsx
+msgid "Version from {date} (current)"
+msgstr "{date} Segh (DaH)"
+
 #: components/staff/mcp-prompt.tsx
 msgid "Versions"
 msgstr "Seghmey"
@@ -10584,6 +11026,10 @@ msgstr "chaw'be'lu': {route} ({why})"
 #: components/work/mentions.tsx
 msgid "Watch again"
 msgstr "yIbejqa'"
+
+#: components/landing/contact-form.tsx
+msgid "We couldn’t send your message. Please try again."
+msgstr "QInlIj wIngeHlaHbe'. yInIDqa'."
 
 #: components/roadmap/subscribe.tsx
 msgid "We’ll email you when this roadmap has a new update. You can unsubscribe from any email."
@@ -10666,6 +11112,10 @@ msgstr "{0} Daq paqDI' ticket ra'wI' nuq qaS"
 msgid "What changed"
 msgstr "nuq choHlu'"
 
+#: components/legal/legal-history.tsx
+msgid "What changed since {since}"
+msgstr "{since} vo' choHmey"
+
 #: components/reports/report-view.tsx
 msgid "What each sprint planned at its start, and what it finished, in points."
 msgstr "Hoch sprint taghDI' nablu'pu'bogh 'ej rInmoHbogh, pointmey."
@@ -10702,6 +11152,10 @@ msgstr "qaSpu'bogh, DapIHpu'bogh, 'ej chay' qaSmoHqa'lu'."
 msgid "What is it?"
 msgstr "nuq 'oH?"
 
+#: app/page.tsx
+msgid "What makes it different"
+msgstr "chay' pIm"
+
 #: components/board/review.tsx
 msgid "What needs doing <0>(added as a comment)</0>"
 msgstr "ta'nISbogh <0>(QIn moj)</0>"
@@ -10725,6 +11179,14 @@ msgstr "qemmeH chenmoHbogh"
 #: app/projects/[id]/edit/page.tsx
 msgid "What the project is called, its ticket keys and the days its team works."
 msgstr "jInmol pong, ngoDmey ngaQHa'moHwI' 'ej ghom vum jajmey."
+
+#: components/legal/delete-account.tsx
+msgid "What we erase"
+msgstr "nuq wIQaw'"
+
+#: components/legal/delete-account.tsx
+msgid "What we keep"
+msgstr "nuq wIpol"
 
 #: components/roadmap/item-editor.tsx
 msgid "What will be included in this milestone?"
@@ -10762,6 +11224,10 @@ msgstr "sprint rInDI'"
 #: app/boards/[id]/edit/page.tsx
 msgid "When a sprint ends"
 msgstr "sprint rInDI'"
+
+#: components/landing/features.ts
+msgid "When a ticket depends on another that isn’t finished, nobody can pick it up, person or agent, until that work is done. The work it’s waiting on carries on as normal."
+msgstr "ticket latlh ticket rInbe'bogh poQchugh, vay' lajlaHbe', ghot pagh vumwI', Qu'vetlh rIntaHpa'. loSbogh Qu' motlh ruchtaH."
 
 #: app/settings/working-week/page.tsx
 msgid "When your organization works. A project can set its own in Edit project."
@@ -10858,6 +11324,10 @@ msgstr "Qu' DuD"
 msgid "Work mix, whole period"
 msgstr "Qu' Segh, poH naQ"
 
+#: app/page.tsx
+msgid "Work moves forward. Everyone can see where."
+msgstr "Qu' ghoS. Hoch legh nuqDaq."
+
 #: components/settings/working-week.tsx
 msgid "Work starts"
 msgstr "Qu' tagh"
@@ -10931,6 +11401,10 @@ msgstr "ticketmey DachenmoHbe' DaH."
 msgid "You haven’t created any tickets."
 msgstr "ticketmey DachenmoHbe'."
 
+#: app/page.tsx
+msgid "You stay in charge: on boards with review turned on, an agent’s finished work waits for a person to approve it before it counts as done."
+msgstr "SoH Dev: 'echletmey nuD chu'lu'bogh Daq, vumwI' Qu' rInpu'bogh ghot chaw' loS rInlu'pa'."
+
 #: components/ticket/assignee-select.tsx
 msgid "You’re {away}."
 msgstr "{away} SoH."
@@ -10983,6 +11457,14 @@ msgstr "tlhobmey 'op DangeHpu'. wa' rep pIq yInIDqa'."
 msgid "you@example.com"
 msgstr "SoH@example.com"
 
+#: components/legal/delete-account.tsx
+msgid "Your account details (name, email address and language), your notifications, device notification subscriptions, mentions, time away and the invitations you accepted. Your API keys stop working."
+msgstr "mI'lIj De' (pong, email Daq, Hol je), ja'meylIj, jan ja'mey nabmey, pongmey, leSpoH poH, rI'ghachmey Dalajpu'bogh je. API ngaQHa'moHwI'meylIj Qapbe'choH."
+
+#: app/page.tsx
+msgid "Your agents pick up tickets like teammates"
+msgstr "vumwI'pu'lIj beq juppu' rur ticketmey laj"
+
 #: components/billing/launch-offer.tsx
 msgid "Your free year of Pro"
 msgstr "Pro DIS Huch Hutlh DIlbe'lIj"
@@ -11005,8 +11487,8 @@ msgid "Your organization has been offered Pro free for a year, with no card need
 msgstr "ghom'a'lIjvaD Pro DIS wa' Huch Hutlh nob, Huch chaw' poQbe'. yIlaj 'ej DaH Pro Daghaj."
 
 #: components/billing/plan-card.tsx
-msgid "Your organization is already subscribed — use Manage billing to change the plan."
-msgstr "ghom'a'lIj nab ghaj — nab DachoHmeH Huch yIloH yIlo'."
+msgid "Your organization is already subscribed. Use Manage billing to change the plan."
+msgstr "DIvI'lIj nab ghajpu'. nab DachoHmeH Huch yIloH yIlo'."
 
 #: components/billing/upgrade-dialog.tsx
 msgid "Your organization’s {name} plan includes {projects}"
@@ -11071,6 +11553,14 @@ msgstr "pegh SoQ. DaH yIlaD: latlh cha'be'lu'."
 msgid "Your tickets across every board and project, most recently changed first — assigned to you, or raised by you."
 msgstr "Hoch 'echletDaq jInmolDaq je ticketmeylIj, choHlu'pu'bogh tugh wa'DIch — SoHvaD noblu'bogh, pagh DachenmoHbogh."
 
+#: components/landing/features.ts
+msgid "Your tickets on a TRMNL"
+msgstr "TRMNLDaq ticketmeylIj"
+
 #: lib/live/standup.ts
 msgid "Your turn"
 msgstr "DaH bIjatlh!"
+
+#: components/landing/features.ts
+msgid "Your work in the terminal"
+msgstr "terminalDaq Qu'lIj"

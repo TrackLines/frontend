@@ -37,6 +37,7 @@ import { LabelFilter, labelCounts } from '@/components/board/label-filter';
 import { parseLabels, parsePriorities, PriorityFilter, ticketFilterQuery } from '@/components/board/priority-filter';
 import type { AssigneeFilter } from '@/components/board/assignee-filter';
 import { boardAccess, canAddTicket, shownTickets } from '@/lib/board/board-view';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 
 // BOARD_WIDTH: the board page's width (TL-689). Columns are 18rem at least, so the site's 72rem shows three
@@ -146,6 +147,15 @@ export default function BoardPage() {
     setLabelFilter(labels);
     setPriorityFilter(priorities);
     const query = ticketFilterQuery(searchParams.toString(), labels, priorities);
+    router.replace(`${window.location.pathname}${query ? `?${query}` : ''}`, { scroll: false });
+  };
+  // one URL update: changeFilters then changeEpic would each replace from the same old query
+  const clearFilters = () => {
+    setLabelFilter([]);
+    setPriorityFilter([]);
+    setEpicFilter('');
+    setAssigneeFilter('all');
+    const query = epicQuery(ticketFilterQuery(searchParams.toString(), [], []), '');
     router.replace(`${window.location.pathname}${query ? `?${query}` : ''}`, { scroll: false });
   };
   const changeLabels = (labels: string[]) => changeFilters(labels, priorityFilter);
@@ -261,16 +271,18 @@ export default function BoardPage() {
         : <SprintBar board={board} token={token} canManage={boardCanManage} onChanged={load} />}
       {/* sprint boards: the board, or what's planned for its next sprints (TL-584) */}
       {!kanban && (
-        <div role="group" aria-label={t`Board view`} className="flex gap-1 border-b px-6 py-2">
-          <Button type="button" size="sm" variant={view === 'board' ? 'secondary' : 'ghost'} aria-pressed={view === 'board'} onClick={() => changeView('board')}><Trans>Board</Trans></Button>
-          <Button type="button" size="sm" variant={view === 'next' ? 'secondary' : 'ghost'} aria-pressed={view === 'next'} onClick={() => changeView('next')}><Trans>Next sprints</Trans></Button>
+        <div className="border-b px-6 py-2">
+          <ToggleGroup size="sm" variant="outline" aria-label={t`Board view`} value={[view]} onValueChange={(v) => { if (v[0]) changeView(v[0] as 'board' | 'next'); }} className="w-fit">
+            <ToggleGroupItem value="board"><Trans>Board</Trans></ToggleGroupItem>
+            <ToggleGroupItem value="next"><Trans>Next sprints</Trans></ToggleGroupItem>
+          </ToggleGroup>
         </div>
       )}
       {view === 'next' && !kanban ? <NextSprints board={board} token={token} canManage={!!boardCanManage && !archived} /> : <>
-      {!hasVisibleTickets && (labelFilter.length > 0 || priorityFilter.length > 0 || assigneeFilter !== 'all') && (
+      {!hasVisibleTickets && (labelFilter.length > 0 || priorityFilter.length > 0 || assigneeFilter !== 'all' || epicFilter) && (
         <p role="status" className="mx-6 mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
           <Trans>No tickets match these filters.</Trans>
-          <Button type="button" variant="link" size="sm" className="h-auto p-0" onClick={() => { changeFilters([], []); setAssigneeFilter('all'); }}><Trans>Clear filters</Trans></Button>
+          <Button type="button" variant="link" size="sm" className="h-auto p-0" onClick={clearFilters}><Trans>Clear filters</Trans></Button>
         </p>
       )}
       <BoardDnd

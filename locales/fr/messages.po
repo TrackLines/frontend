@@ -212,11 +212,6 @@ msgstr "{0} dans le backlog"
 msgid "{0} in progress"
 msgstr "{0} en cours"
 
-#. placeholder {0}: invite.scope
-#: components/settings/organization.tsx
-msgid "{0} invitation"
-msgstr "Invitation {0}"
-
 #. placeholder {0}: team.name
 #: app/settings/organization/page.tsx
 msgid "{0} leader"
@@ -299,8 +294,8 @@ msgstr "Nom de l’équipe {0}"
 msgid "{0} tickets"
 msgstr "{0} tickets"
 
-#. placeholder {0}: range.from
-#. placeholder {1}: range.to
+#. placeholder {0}: shown.from
+#. placeholder {1}: shown.to
 #: app/reports/page.tsx
 #: components/reports/export-menu.tsx
 msgid "{0} to {1}"
@@ -451,8 +446,8 @@ msgstr "{key} ne peut pas servir de préfixe de clé ici. Choisissez-en un :"
 
 #. placeholder {0}: fresh.name
 #: components/settings/api-keys.tsx
-msgid "{kind} for “{0}” — copy it now, it won't be shown again."
-msgstr "{kind} pour « {0} » — copiez-la maintenant, elle ne sera plus affichée."
+msgid "{kind} for “{0}”. Copy it now: it won't be shown again."
+msgstr "{kind} pour « {0} ». Copiez-la maintenant : elle ne sera plus affichée."
 
 #: components/ticket/assignee-select.tsx
 msgid "{label} · AI"
@@ -563,6 +558,10 @@ msgstr "{projects} et {members}, avec tableaux et feuilles de route illimités."
 msgid "{projects} and {members}, with unlimited boards and roadmaps. Pro has {proProjects}; Enterprise has unlimited projects and members."
 msgstr "{projects} et {members}, avec tableaux et feuilles de route illimités. Pro inclut {proProjects} ; Enterprise inclut projets et membres illimités."
 
+#: components/settings/organization.tsx
+msgid "{scope} invitation"
+msgstr "Invitation ({scope})"
+
 #: components/board/ticket-dialog.tsx
 msgid "{shown} and {more} more"
 msgstr "{shown} et {more} de plus"
@@ -570,6 +569,10 @@ msgstr "{shown} et {more} de plus"
 #: components/work/dashboard-work.tsx
 msgid "{shown} of {total, plural, one {# ticket} other {# tickets}} · <0>See all</0>"
 msgstr "{shown} sur {total, plural, one {# ticket} other {# tickets}} · <0>Tout voir</0>"
+
+#: components/legal/legal-history.tsx
+msgid "{title}: every version"
+msgstr "{title} : toutes les versions"
 
 #: components/roadmap/timeline.tsx
 msgid "{title}: milestone {said}"
@@ -657,10 +660,6 @@ msgstr "← Projet"
 msgid "← Projects"
 msgstr "← Projets"
 
-#: app/reports/page.tsx
-msgid "← Settings"
-msgstr "← Paramètres"
-
 #: components/ticket/ticket-search.tsx
 msgid "↑↓ to move · Enter to open · Esc to close"
 msgstr "↑↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer"
@@ -675,6 +674,10 @@ msgstr "+ Ajouter un ticket"
 msgid "+{0} in 24 hours · +{1} in 7 days"
 msgstr "+{0} en 24 heures · +{1} en 7 jours"
 
+#: components/legal/delete-account.tsx
+msgid "<0>Billing records:</0> for as long as tax and accounting law requires."
+msgstr "<0>Données de facturation :</0> aussi longtemps que la législation fiscale et comptable l’exige."
+
 #: components/settings/jira-import.tsx
 msgid "<0>Change your plan</0> to import it."
 msgstr "<0>Changez d’offre</0> pour l’importer."
@@ -683,13 +686,29 @@ msgstr "<0>Changez d’offre</0> pour l’importer."
 msgid "<0>Change your plan</0>, or untick some projects and preview again."
 msgstr "<0>Changez d’offre</0>, ou décochez des projets et relancez l’aperçu."
 
+#: components/legal/delete-account.tsx
+msgid "<0>If you can't use the app:</0> ask us through the <1>contact form</1>, using the email address on your account."
+msgstr "<0>Si vous ne pouvez pas utiliser l’app :</0> demandez-le-nous via le <1>formulaire de contact</1>, avec l’adresse e-mail de votre compte."
+
+#: components/legal/delete-account.tsx
+msgid "<0>In the Android app:</0> open <1>You</1>, choose <2>Delete account</2>, and type DELETE to confirm."
+msgstr "<0>Dans l’app Android :</0> ouvrez <1>You</1>, choisissez <2>Delete account</2> et saisissez DELETE pour confirmer."
+
 #: components/flags/flags.tsx
 msgid "<0>key</0> is the user your app identifies to flags.gg; other attributes are whatever context it sends, such as <1>plan</1>."
 msgstr "<0>key</0> est l’utilisateur que votre app identifie auprès de flags.gg ; les autres attributs sont le contexte qu’elle envoie, comme <1>plan</1>."
 
+#: components/legal/delete-account.tsx
+msgid "<0>Logs:</0> for a short period, for security and troubleshooting."
+msgstr "<0>Journaux :</0> pendant une courte période, pour la sécurité et le dépannage."
+
 #: components/board/review.tsx
 msgid "<0>Needs review.</0> An agent finished this. Approve it to move it to Done, or send it back with what's missing."
 msgstr "<0>À vérifier.</0> Un agent a terminé ceci. Approuvez-le pour le passer en Terminé, ou renvoyez-le en indiquant ce qui manque."
+
+#: components/legal/delete-account.tsx
+msgid "<0>Revoked API keys:</0> a record that they existed (their name and a one-way hash, never the key itself)."
+msgstr "<0>Clés API révoquées :</0> une trace de leur existence (leur nom et une empreinte à sens unique, jamais la clé elle-même)."
 
 #. placeholder {0}: i18n._(STATUS_LABEL[itemStatus(item.manual_status, progress[item.key])])
 #: components/roadmap/item-editor.tsx
@@ -699,6 +718,10 @@ msgstr "<0>Statut :</0> {0} <1>(d’après ses tickets liés)</1>"
 #: components/work/notifications-bell.tsx
 msgid "<0>Turn on desktop notifications</0><1> while TrackLin.es is open</1>"
 msgstr "<0>Activer les notifications de bureau</0><1> tant que TrackLin.es est ouvert</1>"
+
+#: components/legal/delete-account.tsx
+msgid "<0>Your organization's work:</0> what you added, such as tickets, comments, ticket history and audit log entries, stays with your organization for as long as it exists, but no longer shows your name."
+msgstr "<0>Le travail de votre organisation :</0> ce que vous avez ajouté, comme les tickets, les commentaires, l’historique des tickets et les entrées du journal d’audit, reste dans votre organisation tant qu’elle existe, mais n’affiche plus votre nom."
 
 #: lib/ticket/timebox.ts
 msgid "0m"
@@ -793,6 +816,10 @@ msgstr "Un an de Pro offert"
 msgid "A key labels an embed so you can see how often it’s used and on which sites. Add it to the snippet as<0>data-key</0>. It isn’t a secret and doesn’t grant access — a site still has to be in the allowed list above."
 msgstr "Une clé identifie une intégration pour que vous puissiez voir à quelle fréquence elle est utilisée et sur quels sites. Ajoutez-la à l’extrait sous la forme<0>data-key</0>. Ce n’est pas un secret et elle ne donne aucun accès — un site doit toujours figurer dans la liste autorisée ci-dessus."
 
+#: components/landing/features.ts
+msgid "A keyboard-first app for Linux, with vim keys, that follows your terminal’s theme (made for Omarchy). My work, mentions, boards and backlogs: create, edit, move and comment on tickets, and follow along when someone runs a standup or refinement, without leaving the terminal."
+msgstr "Une app Linux pensée pour le clavier, avec les touches vim, qui suit le thème de votre terminal (conçue pour Omarchy). Mon travail, mentions, tableaux et backlogs : créez, modifiez, déplacez et commentez des tickets, et suivez en direct un standup ou un affinage animé par quelqu’un d’autre, sans quitter le terminal."
+
 #: lib/api/error-codes.ts
 msgid "a link must be an app route, starting with /"
 msgstr "un lien doit être une page de l’app, commençant par /"
@@ -812,6 +839,10 @@ msgstr "Un projet contient un tableau par équipe, un backlog partagé et les fe
 #: app/projects/[id]/edit/page.tsx
 msgid "A public form for customers to suggest features and report bugs; you choose what reaches the backlog."
 msgstr "Un formulaire public permettant aux clients de suggérer des fonctionnalités et de signaler des bugs ; vous choisissez ce qui arrive dans le backlog."
+
+#: components/landing/board-preview.tsx
+msgid "A sample board: click a ticket to see its details."
+msgstr "Un tableau d’exemple : cliquez sur un ticket pour voir ses détails."
 
 #: lib/api/error-codes.ts
 msgid "a session is already running"
@@ -879,6 +910,10 @@ msgstr "Acceptez d’abord l’invitation Clerk reçue par e-mail, puis finalise
 msgid "accept the organization invitation through Clerk before completing this invitation"
 msgstr "acceptez l’invitation de l’organisation via Clerk avant de finaliser cette invitation"
 
+#: components/settings/organization.tsx
+msgid "Accepted"
+msgstr "Acceptée"
+
 #. placeholder {0}: status.account
 #: components/settings/integrations.tsx
 msgid "Access comes from {0}’s Bitbucket account: repositories in any of these workspaces can be linked."
@@ -903,6 +938,10 @@ msgstr "suppression de compte"
 #: components/intake/request-form.tsx
 msgid "Account deletion"
 msgstr "Suppression de compte"
+
+#: components/landing/features.ts
+msgid "Act on it from Google Chat"
+msgstr "Agissez depuis Google Chat"
 
 #: lib/api/error-codes.ts
 msgid "action must be next, previous, jump, pause, resume or end"
@@ -1105,6 +1144,10 @@ msgstr "a ajouté les étiquettes {added}"
 msgid "Added to the backlog as <0>{0}</0>."
 msgstr "Ajouté au backlog en tant que <0>{0}</0>."
 
+#: components/legal/legal-history.tsx
+msgid "Added:"
+msgstr "Ajouté :"
+
 #: components/project/backlog.tsx
 #: components/ticket/quick-add-ticket.tsx
 msgid "Adding…"
@@ -1153,9 +1196,17 @@ msgstr "revue des agents"
 msgid "Agent review"
 msgstr "Revue des agents"
 
+#: components/landing/features.ts
+msgid "Agent work gets reviewed"
+msgstr "Le travail des agents est revu"
+
 #: app/boards/[id]/edit/page.tsx
 msgid "Agent work needs review"
 msgstr "Le travail d’agent doit être vérifié"
+
+#: components/landing/features.ts
+msgid "Agents as teammates"
+msgstr "Des agents comme coéquipiers"
 
 #: lib/api/error-codes.ts
 msgid "agents cannot bypass human review"
@@ -1497,6 +1548,10 @@ msgstr "A archivé le tableau {name}"
 msgid "archived the feature flag in {environment} in flags.gg"
 msgstr "a archivé le feature flag dans {environment} sur flags.gg"
 
+#: components/common/confirm-dialog.tsx
+msgid "Are you sure?"
+msgstr "Êtes-vous sûr ?"
+
 #: components/billing/launch-offer.tsx
 msgid "Ask an organization admin to claim it."
 msgstr "Demandez à un administrateur de l’organisation de l’activer."
@@ -1566,12 +1621,15 @@ msgstr "Joindre des fichiers"
 msgid "attached {f}"
 msgstr "a joint {f}"
 
+#: components/landing/board-preview.tsx
 #: components/staff/stats.tsx
 #: components/ticket/attachments.tsx
 msgid "Attachments"
 msgstr "Pièces jointes"
 
 #. placeholder {0}: list.length
+#. placeholder {0}: s.files?.length ?? 0
+#: components/landing/board-preview.tsx
 #: components/ticket/attachments.tsx
 msgid "Attachments ({0})"
 msgstr "Pièces jointes ({0})"
@@ -1698,6 +1756,10 @@ msgstr "Bloqué par ({0})"
 msgid "blocked must be exclude"
 msgstr "blocked doit valoir exclude"
 
+#: components/landing/features.ts
+msgid "Blocked tickets wait their turn"
+msgstr "Les tickets bloqués attendent leur tour"
+
 #: components/ticket/blocked-badge.tsx
 msgid "Blocked: see what it's waiting on"
 msgstr "Bloqué : voir ce qu’il attend"
@@ -1758,6 +1820,10 @@ msgstr "Tableaux"
 msgid "Boards & sharing"
 msgstr "Tableaux et partage"
 
+#: components/onboarding/setup.tsx
+msgid "Boards and projects belong to an organization. Choose yours, or create one, to set up your first board."
+msgstr "Les tableaux et les projets appartiennent à une organisation. Choisissez la vôtre, ou créez-en une, pour configurer votre premier tableau."
+
 #: components/settings/organization.tsx
 msgid "Boards linked to this team are managed by its leaders."
 msgstr "Les tableaux liés à cette équipe sont gérés par ses responsables."
@@ -1810,6 +1876,10 @@ msgstr "Rapports de bug et demandes de fonctionnalité envoyés via le formulair
 msgid "Bug tickets Bugfixes creates show the crash report’s live details: occurrences, last seen, where, and whether it came back."
 msgstr "Les tickets de bug créés par Bugfixes affichent en direct les détails du rapport de plantage : occurrences, dernière apparition, emplacement, et s’il est revenu."
 
+#: components/landing/features.ts
+msgid "BugFix.es files the errors it catches as bug tickets, with live details: how often, when it was last seen, and a warning if it comes back after it’s fixed."
+msgstr "BugFix.es enregistre les erreurs qu’il détecte comme tickets de bug, avec des détails en direct : leur fréquence, leur dernière apparition et une alerte si elles reviennent après correction."
+
 #: components/ticket/bugfixes-panel.tsx
 msgid "Bugfixes can’t be reached right now, so the details aren’t shown."
 msgstr "Bugfixes est injoignable pour le moment, les détails ne sont donc pas affichés."
@@ -1858,6 +1928,11 @@ msgstr "Par"
 msgid "by {0}"
 msgstr "par {0}"
 
+#. placeholder {0}: t.created_by
+#: components/landing/board-preview.tsx
+msgid "by {0}, <0/>"
+msgstr "par {0}, <0/>"
+
 #: components/settings/integrations.tsx
 msgid "Calendars"
 msgstr "Agendas"
@@ -1865,6 +1940,7 @@ msgstr "Agendas"
 #: app/boards/[id]/edit/page.tsx
 #: components/board/review.tsx
 #: components/board/ticket-dialog.tsx
+#: components/common/confirm-dialog.tsx
 #: components/flags/flags.tsx
 #: components/project/backlog.tsx
 #: components/project/key-prefix.tsx
@@ -1911,6 +1987,10 @@ msgstr "Modifier"
 msgid "Change length"
 msgstr "Modifier la durée"
 
+#: components/billing/plan-card.tsx
+msgid "Change plan"
+msgstr "Changer d’offre"
+
 #. placeholder {0}: sprint.number
 #: components/sprint/sprint-bar.tsx
 msgid "Change sprint {0} length"
@@ -1955,6 +2035,10 @@ msgstr "a changé le type de {a} à {b}"
 #: lib/org/audit.ts
 msgid "Changed the webhook to {host}"
 msgstr "A modifié le webhook vers {host}"
+
+#: components/legal/legal-history.tsx
+msgid "Changes"
+msgstr "Modifications"
 
 #: lib/live/live-status.ts
 msgid "Changes others make appear here as they happen."
@@ -2009,8 +2093,8 @@ msgid "Checklist: {done} of {total} done"
 msgstr "Liste de contrôle : {done} sur {total} terminés"
 
 #: app/settings/page.tsx
-msgid "Checkout cancelled — nothing was charged."
-msgstr "Paiement annulé — rien n’a été débité."
+msgid "Checkout cancelled. Nothing was charged."
+msgstr "Paiement annulé. Rien n’a été débité."
 
 #. placeholder {0}: PROVIDER_NAMES[provider]
 #: components/project/repositories.tsx
@@ -2344,6 +2428,10 @@ msgstr "Commentaires"
 msgid "Communication"
 msgstr "Communication"
 
+#: components/landing/contact-form.tsx
+msgid "Company <0>(optional)</0>"
+msgstr "Entreprise <0>(facultatif)</0>"
+
 #: lib/work/away.ts
 msgid "Company day off {until}"
 msgstr "Jour férié de l’entreprise {until}"
@@ -2376,6 +2464,10 @@ msgstr "Tickets terminés représentés selon leur date d’achèvement et leur 
 msgid "Configured"
 msgstr "Configuré"
 
+#: components/common/confirm-dialog.tsx
+msgid "Confirm"
+msgstr "Confirmer"
+
 #: components/roadmap/subscribe.tsx
 msgid "Confirm subscription"
 msgstr "Confirmer l’abonnement"
@@ -2401,6 +2493,10 @@ msgstr "Connectez {0} dans <0>Paramètres → Intégrations</0> pour lier des d�
 msgid "Connect {name}"
 msgstr "Connecter {name}"
 
+#: components/landing/features.ts
+msgid "Connect agents over MCP with their own keys; they claim tickets and show up on the board next to everyone else."
+msgstr "Connectez des agents via MCP avec leurs propres clés ; ils prennent des tickets et apparaissent sur le tableau à côté de tout le monde."
+
 #: app/account/page.tsx
 #: app/settings/page.tsx
 msgid "Connect AI"
@@ -2410,6 +2506,10 @@ msgstr "Connecter une IA"
 #: components/settings/mcp-connect.tsx
 msgid "Connect an AI agent"
 msgstr "Connecter un agent IA"
+
+#: app/page.tsx
+msgid "Connect Claude, Codex or any MCP client to the built-in MCP server and just ask it to pick up work. Prefer to script it? The same actions are a documented HTTP API, with the same permissions."
+msgstr "Connectez Claude, Codex ou n’importe quel client MCP au serveur MCP intégré et demandez-lui simplement de prendre du travail. Vous préférez passer par un script ? Les mêmes actions existent sous forme d’API HTTP documentée, avec les mêmes autorisations."
 
 #: lib/api/error-codes.ts
 msgid "connect flags.gg first (Settings → Integrations)"
@@ -2426,6 +2526,10 @@ msgstr "Connecter GitHub"
 #: app/settings/page.tsx
 msgid "Connect GitHub, Bitbucket, Google Chat and Bugfixes."
 msgstr "Connectez GitHub, Bitbucket, Google Chat et Bugfixes."
+
+#: components/landing/features.ts
+msgid "Connect Google Workspace and Out of office shows up where it matters: the assignee picker warns you, standup skips people who are away, and agents won’t hand them work. We only keep the dates."
+msgstr "Connectez Google Workspace et les absences apparaissent là où elles comptent : le sélecteur d’assigné vous prévient, le standup saute les absents et les agents ne leur confient pas de travail. Nous ne conservons que les dates."
 
 #: lib/org/integrations.ts
 msgid "Connect it first."
@@ -2496,6 +2600,14 @@ msgstr "Connexion aux mises à jour en direct…"
 msgid "Contact"
 msgstr "Contact"
 
+#: app/contact/page.tsx
+msgid "Contact · TrackLin.es"
+msgstr "Contact · TrackLin.es"
+
+#: components/landing/contact-form.tsx
+msgid "Contact us"
+msgstr "Nous contacter"
+
 #. placeholder {0}: s.contact
 #: components/intake/triage.tsx
 msgid "Contact: <0>{0}</0>"
@@ -2517,6 +2629,7 @@ msgstr "Accéder à votre tableau"
 msgid "Continue with an existing board"
 msgstr "Continuer avec un tableau existant"
 
+#: components/landing/board-preview.tsx
 #: components/ticket/comments.tsx
 msgid "Conversation"
 msgstr "Conversation"
@@ -2901,6 +3014,10 @@ msgstr "Impossible de charger les clés d’intégration."
 msgid "Couldn’t load embedding settings."
 msgstr "Impossible de charger les paramètres d’intégration."
 
+#: components/work/my-work.tsx
+msgid "Couldn’t load more. Please try again."
+msgstr "Impossible d’en charger plus. Veuillez réessayer."
+
 #: components/work/notifications-bell.tsx
 msgid "Couldn't load notifications."
 msgstr "Impossible de charger les notifications."
@@ -3065,8 +3182,8 @@ msgid "Couldn't load this ticket"
 msgstr "Impossible de charger ce ticket"
 
 #: components/work/dashboard-work.tsx
-msgid "Couldn’t load this. Please refresh to try again."
-msgstr "Impossible de charger ceci. Actualisez la page pour réessayer."
+msgid "Couldn’t load this. Please try again."
+msgstr "Impossible de charger ce contenu. Veuillez réessayer."
 
 #: components/settings/api-keys.tsx
 msgid "Couldn't load your API keys. Please refresh to try again."
@@ -3085,8 +3202,8 @@ msgid "Couldn’t load your projects."
 msgstr "Impossible de charger vos projets."
 
 #: app/dashboard/page.tsx
-msgid "Couldn't load your projects. Please refresh to try again."
-msgstr "Impossible de charger vos projets. Actualisez la page pour réessayer."
+msgid "Couldn’t load your projects. Please try again."
+msgstr "Impossible de charger vos projets. Veuillez réessayer."
 
 #: app/roadmaps/page.tsx
 msgid "Couldn't load your roadmaps"
@@ -3199,6 +3316,10 @@ msgstr "Impossible de restaurer {name}. Veuillez réessayer."
 msgid "Couldn’t restore the board. Please try again."
 msgstr "Impossible de restaurer le tableau. Veuillez réessayer."
 
+#: components/settings/api-keys.tsx
+msgid "Couldn’t revoke \"{name}\". Please try again."
+msgstr "Impossible de révoquer « {name} ». Veuillez réessayer."
+
 #: components/onboarding/guide.tsx
 msgid "Couldn’t save guide completion. Please try again."
 msgstr "Impossible d’enregistrer la fin de la visite. Réessayez."
@@ -3303,6 +3424,10 @@ msgstr "Impossible de démarrer le standup partagé. Veuillez réessayer."
 msgid "Couldn’t start the sprint. Please try again."
 msgstr "Impossible de démarrer le sprint. Veuillez réessayer."
 
+#: components/work/mentions.tsx
+msgid "Couldn’t stop watching this ticket. Please try again."
+msgstr "Impossible d’arrêter de suivre ce ticket. Veuillez réessayer."
+
 #: components/settings/google-calendar.tsx
 msgid "Couldn’t sync. Please try again."
 msgstr "Synchronisation impossible. Veuillez réessayer."
@@ -3339,6 +3464,10 @@ msgstr "Impossible de mettre à jour le préfixe des tickets. Veuillez réessaye
 msgid "Couldn’t verify board permissions. Board settings are hidden until permissions can be checked."
 msgstr "Impossible de vérifier les autorisations du tableau. Les paramètres du tableau sont masqués tant que les autorisations ne peuvent pas être vérifiées."
 
+#: components/work/mentions.tsx
+msgid "Couldn’t watch this ticket again. Please try again."
+msgstr "Impossible de suivre à nouveau ce ticket. Veuillez réessayer."
+
 #: components/staff/downtime.tsx
 msgid "Couldn’t work out the credits."
 msgstr "Impossible de calculer les crédits."
@@ -3367,6 +3496,10 @@ msgstr "Créez un projet avant de lier cette équipe."
 #: app/layout.tsx
 msgid "Create account"
 msgstr "Créer un compte"
+
+#: app/sign-up/[[...sign-up]]/page.tsx
+msgid "Create account · TrackLin.es"
+msgstr "Créer un compte · TrackLin.es"
 
 #: components/project/new-board.tsx
 msgid "Create board"
@@ -3493,6 +3626,10 @@ msgstr "Crédits pour {days}"
 msgid "CSV file"
 msgstr "Fichier CSV"
 
+#: components/legal/legal-history.tsx
+msgid "Current"
+msgstr "Actuelle"
+
 #: components/board/ticket-card.tsx
 msgid "Current column"
 msgstr "Colonne actuelle"
@@ -3500,6 +3637,10 @@ msgstr "Colonne actuelle"
 #: app/boards/[id]/edit/page.tsx
 msgid "Current sprint"
 msgstr "Sprint en cours"
+
+#: components/landing/features.ts
+msgid "Customers stay in the loop"
+msgstr "Vos clients restent informés"
 
 #: components/sprint/flow-charts.tsx
 msgid "Cycle time"
@@ -3549,6 +3690,7 @@ msgstr "jours"
 msgid "Days"
 msgstr "Jours"
 
+#: app/roadmaps/[id]/edit/page.tsx
 #: app/roadmaps/page.tsx
 #: components/board/ticket-dialog.tsx
 #: components/project/backlog.tsx
@@ -3624,6 +3766,14 @@ msgstr "Supprimer ce ticket ? Il est conservé 30 jours au cas où il s’agirai
 #: components/board/ticket-dialog.tsx
 msgid "Delete ticket"
 msgstr "Supprimer le ticket"
+
+#: app/delete-account/page.tsx
+msgid "Delete your account · TrackLin.es"
+msgstr "Supprimer votre compte · TrackLin.es"
+
+#: components/legal/delete-account.tsx
+msgid "Delete your TrackLines account"
+msgstr "Supprimer votre compte TrackLines"
 
 #: components/settings/file-cleanup.tsx
 msgid "Deleted"
@@ -3729,11 +3879,9 @@ msgstr "l’a détaché de son parent"
 msgid "Details"
 msgstr "Détails"
 
-#: components/ticket/quick-add-ticket.tsx
-msgid "Details (optional)"
-msgstr "Détails (facultatif)"
-
 #: components/board/ticket-dialog.tsx
+#: components/project/backlog.tsx
+#: components/ticket/quick-add-ticket.tsx
 msgid "Details <0>(optional, Markdown supported)</0>"
 msgstr "Détails <0>(facultatif, Markdown pris en charge)</0>"
 
@@ -3744,10 +3892,6 @@ msgstr "Détails <0>(facultatif)</0>"
 #: app/roadmaps/[id]/edit/page.tsx
 msgid "Details saved."
 msgstr "Détails enregistrés."
-
-#: components/project/backlog.tsx
-msgid "Details, steps to reproduce… (optional)"
-msgstr "Détails, étapes pour reproduire… (facultatif)"
 
 #: components/flags/flags.tsx
 msgid "Disable flag updates from flags.gg?"
@@ -3805,6 +3949,7 @@ msgstr "Ignorée"
 msgid "Dismissed <0/>"
 msgstr "Ignorée <0/>"
 
+#: components/docs/docs-link.tsx
 #: components/layout/site-footer.tsx
 msgid "Docs"
 msgstr "Documentation"
@@ -3826,6 +3971,7 @@ msgid "done"
 msgstr "terminé"
 
 #: components/board/ticket-view.tsx
+#: components/landing/board-preview.tsx
 #: components/project/backlog.tsx
 #: components/project/epics.tsx
 #: components/reports/report-view.tsx
@@ -4061,6 +4207,14 @@ msgstr "La part de chacun dans les tickets terminés, sur les tableaux qui compt
 msgid "Each project's share of planned work done in the period. The band, 80–100%, is on target."
 msgstr "Part du travail planifié réalisée par chaque projet sur la période. La bande, 80–100 %, correspond à l’objectif."
 
+#: components/legal/legal-history.tsx
+msgid "Each version stays here exactly as it was published, with what changed from the one before."
+msgstr "Chaque version reste ici exactement telle qu’elle a été publiée, avec ce qui a changé par rapport à la précédente."
+
+#: components/legal/legal-page.tsx
+msgid "Earlier versions and what changed"
+msgstr "Versions précédentes et modifications"
+
 #: app/roadmaps/page.tsx
 #: app/tickets/[id]/page.tsx
 #: components/board/ticket-view.tsx
@@ -4103,7 +4257,6 @@ msgstr "Modifier la feuille de route"
 msgid "Edit ticket"
 msgstr "Modifier le ticket"
 
-#: app/tickets/[id]/page.tsx
 #: components/ticket/labels.tsx
 msgid "Edit ticket labels"
 msgstr "Modifier les étiquettes du ticket"
@@ -4120,6 +4273,7 @@ msgstr "a modifié la description"
 msgid "edited the title"
 msgstr "a modifié le titre"
 
+#: components/landing/contact-form.tsx
 #: components/settings/jira-import.tsx
 msgid "Email"
 msgstr "E-mail"
@@ -4276,6 +4430,14 @@ msgstr "les epics restent dans le backlog : elles ne peuvent pas aller sur un ta
 msgid "epics take no estimate: their size comes from their sub-tickets"
 msgstr "les epics ne reçoivent pas d’estimation : leur taille provient de leurs sous-tickets"
 
+#: components/landing/features.ts
+msgid "Epics that track themselves"
+msgstr "Des epics qui se suivent toutes seules"
+
+#: components/landing/features.ts
+msgid "Errors become tickets"
+msgstr "Les erreurs deviennent des tickets"
+
 #: components/board/estimate.tsx
 #: components/board/ticket-card.tsx
 #: components/board/ticket-dialog.tsx
@@ -4294,6 +4456,7 @@ msgid "Estimate {0}"
 msgstr "Estimation {0}"
 
 #: components/board/estimate.tsx
+#: components/landing/board-preview.tsx
 msgid "Estimate {estimate}"
 msgstr "Estimation {estimate}"
 
@@ -4370,6 +4533,10 @@ msgstr "Tous les tickets où quelqu’un vous a @mentionné, les plus récents e
 msgid "Every ticket’s key starts with this, like TL-123."
 msgstr "La clé de chaque ticket commence par ceci, comme TL-123."
 
+#: components/legal/legal-history.tsx
+msgid "Every version"
+msgstr "Toutes les versions"
+
 #: app/dashboard/page.tsx
 msgid "Everyone in your organization sees these."
 msgstr "Tout le monde dans votre organisation les voit."
@@ -4389,6 +4556,10 @@ msgstr "Tout ce qui a été terminé sur la période, par type, en points."
 #: components/reports/report-view.tsx
 msgid "Everything finished in the period, by type, in tickets."
 msgstr "Tout ce qui a été terminé sur la période, par type, en tickets."
+
+#: components/settings/organization.tsx
+msgid "Expired"
+msgstr "Expirée"
 
 #: components/settings/api-keys.tsx
 msgid "expired: make a new key"
@@ -4571,6 +4742,10 @@ msgstr "Filtrer par type"
 msgid "Filters"
 msgstr "Filtres"
 
+#: components/landing/features.ts
+msgid "Find out about BugFix.es →"
+msgstr "Découvrir BugFix.es →"
+
 #: components/ticket/duplicates.tsx
 msgid "Find the original ticket"
 msgstr "Trouver le ticket d’origine"
@@ -4623,6 +4798,10 @@ msgstr "a terminé la revue"
 #: components/board/column-list.tsx
 msgid "first: new tickets start here"
 msgstr "première : les nouveaux tickets commencent ici"
+
+#: app/page.tsx
+msgid "Five projects and up to 20 members, for teams running a few things at once. Includes an audit log of the last year."
+msgstr "Cinq projets et jusqu’à 20 membres, pour les équipes qui mènent plusieurs choses de front. Comprend un journal d’audit de la dernière année."
 
 #: components/settings/csv-import.tsx
 msgid "Fix these first:"
@@ -4708,6 +4887,7 @@ msgstr "Pour les serveurs, scripts et intégrations comme Bugfixes (tl_s_…). E
 msgid "Former member"
 msgstr "Ancien membre"
 
+#: app/page.tsx
 #: lib/org/plans.ts
 msgid "Free"
 msgstr "Free"
@@ -4777,6 +4957,14 @@ msgstr "Recevez des notifications sur cet appareil, même lorsque TrackLin.es es
 msgid "Get the app"
 msgstr "Obtenir l'appli"
 
+#: components/landing/features.ts
+msgid "Get the recipe →"
+msgstr "Obtenir la recette →"
+
+#: components/landing/features.ts
+msgid "Get the terminal app →"
+msgstr "Obtenir l’application terminal →"
+
 #: components/roadmap/subscribe.tsx
 msgid "Get this roadmap’s updates by email."
 msgstr "Recevez les mises à jour de cette feuille de route par e-mail."
@@ -4796,6 +4984,10 @@ msgstr "Préparation de l’affichage en temps réel des modifications des autre
 #: components/onboarding/guide.tsx
 msgid "Getting started"
 msgstr "Premiers pas"
+
+#: app/page.tsx
+msgid "Give an agent its own API key and it can read the board, claim the highest-priority ticket, move it along and leave a comment when it’s done. Every change shows who made it, person or agent."
+msgstr "Donnez à un agent sa propre clé API et il peut lire le tableau, prendre le ticket le plus prioritaire, le faire avancer et laisser un commentaire une fois terminé. Chaque modification indique qui l’a faite, personne ou agent."
 
 #: components/board/ticket-dialog.tsx
 msgid "Give the work a clear title. Details are optional."
@@ -4867,10 +5059,18 @@ msgstr "Google Chat n’est pas configuré sur ce serveur."
 msgid "Google still lets TrackLin.es read your calendars."
 msgstr "Google autorise toujours TrackLin.es à lire vos agendas."
 
+#: app/page.tsx
+msgid "Got an idea or found a bug?"
+msgstr "Vous avez une idée ou trouvé un bug ?"
+
 #: components/onboarding/guide.tsx
 #: components/onboarding/setup.tsx
 msgid "Got it"
 msgstr "Compris"
+
+#: components/landing/features.ts
+msgid "Group work across teams and boards into an epic. Its progress adds itself up, and linking it to a roadmap milestone keeps the roadmap current with nothing to update by hand."
+msgstr "Regroupez le travail de plusieurs équipes et tableaux dans une epic. Sa progression se calcule toute seule, et la lier à un jalon de la feuille de route garde celle-ci à jour sans rien mettre à jour à la main."
 
 #: components/onboarding/guide.tsx
 #: components/settings/guide.tsx
@@ -4984,6 +5184,14 @@ msgstr "Dans quel délai il faut le faire. Du plus urgent au moins urgent : Urge
 msgid "How the board works. Saved with Save, except the current sprint, which changes straight away."
 msgstr "Le fonctionnement du tableau. Enregistré avec Enregistrer, sauf le sprint en cours, qui change aussitôt."
 
+#: components/legal/delete-account.tsx
+msgid "How to delete it"
+msgstr "Comment le supprimer"
+
+#: app/delete-account/page.tsx
+msgid "How to delete your TrackLines account, and what happens to your data."
+msgstr "Comment supprimer votre compte TrackLines, et ce qu’il advient de vos données."
+
 #: app/settings/webhooks/page.tsx
 msgid "How webhooks work"
 msgstr "Comment fonctionnent les webhooks"
@@ -5038,6 +5246,7 @@ msgstr "Dans flags.gg, créez un webhook d’entreprise avec cette URL et sélec
 msgid "In Google, as a Workspace admin, open <0>Security → Access and data control → API controls → Manage Domain Wide Delegation</0> (you need to be a super admin), choose <1>Add new</1> and paste:"
 msgstr "Dans Google, en tant qu’administrateur Workspace, ouvrez <0>Sécurité → Accès et contrôle des données → Commandes des API → Gérer la délégation au niveau du domaine</0> (vous devez être super-administrateur), choisissez <1>Ajouter</1> et collez :"
 
+#: components/landing/board-preview.tsx
 #: components/roadmap/item-editor.tsx
 #: components/roadmap/report.tsx
 #: components/roadmap/timeline.tsx
@@ -5351,6 +5560,10 @@ msgstr "Clés qui agissent en votre nom, pour vos propres scripts, écrans et ag
 msgid "kind must be ai, service or personal"
 msgstr "kind doit valoir ai, service ou personal"
 
+#: components/landing/features.ts
+msgid "Knows who’s on holiday"
+msgstr "Sait qui est en congé"
+
 #: components/board/label-filter.tsx
 #: components/settings/csv-import.tsx
 #: components/ticket/labels.tsx
@@ -5405,6 +5618,10 @@ msgstr "Dernière apparition"
 msgid "Last synced:"
 msgstr "Dernière synchronisation :"
 
+#: components/legal/legal-page.tsx
+msgid "Last updated {date}"
+msgstr "Dernière mise à jour : {date}"
+
 #. placeholder {0}: dates(i18n, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(k.last_used_at))
 #: components/settings/api-keys.tsx
 msgid "last used {0}"
@@ -5445,6 +5662,10 @@ msgstr "Offre de lancement : un an de Pro offert"
 #: components/settings/organization.tsx
 msgid "Leader"
 msgstr "Responsable"
+
+#: app/boards/[id]/edit/page.tsx
+msgid "Leave"
+msgstr "Quitter"
 
 #: components/live/hosted-bar.tsx
 msgid "Leave refinement"
@@ -5594,6 +5815,10 @@ msgstr "Mises à jour en direct indisponibles"
 msgid "Load more"
 msgstr "Charger plus"
 
+#: components/ui/spinner.tsx
+msgid "Loading"
+msgstr "Chargement"
+
 #: app/settings/agent-instructions/page.tsx
 msgid "Loading agent instructions…"
 msgstr "Chargement des instructions pour les agents…"
@@ -5622,10 +5847,6 @@ msgstr "Chargement du tableau…"
 #: components/sprint/velocity.tsx
 msgid "Loading charts…"
 msgstr "Chargement des graphiques…"
-
-#: components/settings/webhooks.tsx
-msgid "Loading deliveries…"
-msgstr "Chargement des livraisons…"
 
 #: app/settings/file-cleanup/loading.tsx
 #: app/settings/file-cleanup/page.tsx
@@ -5738,34 +5959,25 @@ msgid "Loading your work…"
 msgstr "Chargement de votre travail…"
 
 #: app/account/page.tsx
-#: components/board/import-review.tsx
 #: components/flags/flags.tsx
 #: components/intake/intake-settings.tsx
 #: components/intake/request-form.tsx
 #: components/layout/help-bot.tsx
 #: components/layout/page-skeletons.tsx
 #: components/onboarding/setup.tsx
-#: components/project/archived-boards.tsx
 #: components/project/move-to-board.tsx
-#: components/project/refinement.tsx
-#: components/project/repositories.tsx
 #: components/settings/agent-instructions.tsx
 #: components/settings/audit-log.tsx
 #: components/settings/embedding.tsx
 #: components/settings/jira-import.tsx
 #: components/settings/linear-import.tsx
 #: components/settings/manage-projects.tsx
-#: components/settings/webhooks.tsx
 #: components/settings/working-week.tsx
-#: components/sprint/next-sprints.tsx
-#: components/staff/downtime.tsx
-#: components/staff/help-editor.tsx
-#: components/staff/launch-offers.tsx
-#: components/staff/mcp-prompt.tsx
 #: components/staff/staff-shell.tsx
 #: components/staff/stats.tsx
 #: components/ticket/quick-add-ticket.tsx
 #: components/work/dashboard-work.tsx
+#: components/work/my-work.tsx
 #: components/work/notifications-bell.tsx
 msgid "Loading…"
 msgstr "Chargement…"
@@ -5826,6 +6038,10 @@ msgstr "Faire de {0} la colonne de revue"
 #: components/live/hosted-bar.tsx
 msgid "Make {name} the host"
 msgstr "Désigner {name} comme hôte"
+
+#: components/intake/intake-settings.tsx
+msgid "Make a new link"
+msgstr "Créer un nouveau lien"
 
 #: components/intake/intake-settings.tsx
 msgid "Make a new link? The current one stops working, so anyone using it will need the new one."
@@ -5968,6 +6184,10 @@ msgstr "Fusionnée"
 msgid "merged pull request {pr}"
 msgstr "a fusionné la pull request {pr}"
 
+#: components/landing/contact-form.tsx
+msgid "Message"
+msgstr "Message"
+
 #: components/reports/report-view.tsx
 #: components/reports/rollup-view.tsx
 msgid "Met"
@@ -6103,6 +6323,8 @@ msgstr "Mon travail"
 
 #: app/boards/[id]/edit/page.tsx
 #: app/projects/[id]/edit/page.tsx
+#: components/common/name-dialog.tsx
+#: components/landing/contact-form.tsx
 #: components/settings/api-keys.tsx
 msgid "Name"
 msgstr "Nom"
@@ -6290,6 +6512,7 @@ msgstr "Aucun sprint clôturé pour le moment, il n’y a donc pas de limite."
 msgid "No closed tickets in the backlog."
 msgstr "Aucun ticket fermé dans le backlog."
 
+#: components/landing/board-preview.tsx
 #: components/ticket/comments.tsx
 msgid "No comments yet."
 msgstr "Aucun commentaire pour le moment."
@@ -6335,6 +6558,7 @@ msgstr "Aucune epic pour le moment. Ajoutez-en une au backlog avec le type Epic,
 msgid "No estimates"
 msgstr "Aucune estimation"
 
+#: components/landing/board-preview.tsx
 #: components/ticket/attachments.tsx
 msgid "No files attached."
 msgstr "Aucun fichier joint."
@@ -6756,6 +6980,10 @@ msgstr "Rien ne s’est passé pour ceux-ci pendant plus de 6 mois avant l’imp
 msgid "Nothing in the log for these filters."
 msgstr "Rien dans le journal pour ces filtres."
 
+#: components/legal/legal-history.tsx
+msgid "Nothing in the text."
+msgstr "Aucune modification du texte."
+
 #: components/settings/file-cleanup.tsx
 msgid "Nothing is due to be deleted."
 msgstr "Rien n’est à supprimer."
@@ -6960,6 +7188,14 @@ msgstr "Une clé par agent IA (tl_ai_…). Les agents peuvent se voir assigner d
 #: components/sprint/sprint-bar.tsx
 msgid "One line the team is working towards. It shows on the board and in standup."
 msgstr "Une phrase vers laquelle l’équipe travaille. Elle apparaît sur le tableau et pendant le standup."
+
+#: components/landing/features.ts
+msgid "One person hosts and everyone follows along live on their own screen: the same board, filters and turn, and the ticket the host opens. Plan the next sprints against your team’s real pace, with sign-off before taking on more."
+msgstr "Une personne anime et tout le monde suit en direct sur son propre écran : le même tableau, les mêmes filtres, le même tour de parole et le ticket qu’ouvre l’animateur. Planifiez les prochains sprints selon le rythme réel de votre équipe, avec validation avant d’en prendre davantage."
+
+#: app/page.tsx
+msgid "One project and up to 20 members, with unlimited boards, tickets and roadmaps."
+msgstr "Un projet et jusqu’à 20 membres, avec tableaux, tickets et feuilles de route illimités."
 
 #: lib/api/error-codes.ts
 msgid "only an organization admin or whoever uploaded it can keep this file"
@@ -7177,10 +7413,6 @@ msgstr "Ouvrir {name}"
 msgid "Open a report from a board’s past sprints, a project, or organization settings."
 msgstr "Ouvrez un rapport depuis les sprints passés d’un tableau, un projet ou les paramètres de l’organisation."
 
-#: app/tickets/[id]/page.tsx
-msgid "Open board"
-msgstr "Ouvrir le tableau"
-
 #: components/sprint/flow-charts.tsx
 msgid "Open by column"
 msgstr "Ouverts par colonne"
@@ -7239,6 +7471,7 @@ msgid "organization"
 msgstr "organisation"
 
 #: app/settings/organization/page.tsx
+#: components/settings/organization.tsx
 #: components/staff/downtime.tsx
 #: components/staff/launch-offers.tsx
 msgid "Organization"
@@ -7276,6 +7509,8 @@ msgstr "l’organisation n’a aucun membre à nommer administrateur"
 msgid "organization membership is not active yet"
 msgstr "l’adhésion à l’organisation n’est pas encore active"
 
+#: app/dashboard/page.tsx
+#: app/reports/page.tsx
 #: components/layout/user-menu.tsx
 #: components/staff/help-editor.tsx
 msgid "Organization settings"
@@ -7392,6 +7627,7 @@ msgstr "Pause"
 msgid "paused"
 msgstr "en pause"
 
+#: components/settings/organization.tsx
 #: components/settings/webhooks.tsx
 msgid "Pending"
 msgstr "En attente"
@@ -7467,6 +7703,10 @@ msgstr "Planifier dans un sprint"
 msgid "plan must be pro or enterprise"
 msgstr "plan doit valoir pro ou enterprise"
 
+#: app/page.tsx
+msgid "Plan on simple boards with your team, hand tickets to your AI agents, and share a roadmap with anyone, no account needed to read it."
+msgstr "Planifiez sur des tableaux simples avec votre équipe, confiez des tickets à vos agents IA et partagez une feuille de route avec qui vous voulez, sans compte nécessaire pour la lire."
+
 #: components/project/refinement.tsx
 msgid "Plan sprint {nextNumber}"
 msgstr "Planifier le sprint {nextNumber}"
@@ -7511,6 +7751,10 @@ msgstr "Veuillez ajouter un titre."
 #: components/intake/request-form.tsx
 msgid "Please add the email on your account so the team can find and delete it."
 msgstr "Ajoutez l’e-mail de votre compte pour que l’équipe puisse le retrouver et le supprimer."
+
+#: components/landing/contact-form.tsx
+msgid "Please give your name, a valid email address and a message."
+msgstr "Veuillez indiquer votre nom, une adresse e-mail valide et un message."
 
 #: app/roadmaps/page.tsx
 #: components/layout/load-error.tsx
@@ -7677,6 +7921,22 @@ msgstr "Priorité : {name}"
 msgid "Privacy"
 msgstr "Confidentialité"
 
+#: components/legal/legal-page.tsx
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+#: app/privacy/page.tsx
+msgid "Privacy policy · TrackLin.es"
+msgstr "Politique de confidentialité · TrackLin.es"
+
+#: app/privacy/[version]/page.tsx
+msgid "Privacy policy (earlier version) · TrackLin.es"
+msgstr "Politique de confidentialité (version précédente) · TrackLin.es"
+
+#: app/privacy/history/page.tsx
+msgid "Privacy policy: every version · TrackLin.es"
+msgstr "Politique de confidentialité : toutes les versions · TrackLin.es"
+
 #: components/billing/launch-offer.tsx
 msgid "Pro is free until {until}. To keep Pro after that, add a card before then; otherwise your organization moves to Free. We’ll remind you 30 days and 7 days before."
 msgstr "Pro est offert jusqu’au {until}. Pour garder Pro ensuite, ajoutez une carte avant cette date ; sinon votre organisation passe en Free. Nous vous le rappellerons 30 et 7 jours avant."
@@ -7696,6 +7956,7 @@ msgstr "projet"
 #: components/reports/rollup-view.tsx
 #: components/settings/audit-log.tsx
 #: components/settings/manage-projects.tsx
+#: components/settings/organization.tsx
 #: components/staff/help-editor.tsx
 #: components/ticket/quick-add-ticket.tsx
 msgid "Project"
@@ -7800,9 +8061,21 @@ msgstr "les notifications push ne sont pas configurées sur ce serveur"
 msgid "Put this project’s public roadmaps or its request form on your own site. A widget runs on your page and calls TrackLin.es, so every site it runs on must be listed here first — otherwise the browser blocks it. Adding a site is what turns embedding on, for this project only."
 msgstr "Mettez les roadmaps publiques ou le formulaire de demandes de ce projet sur votre propre site. Un widget s’exécute sur votre page et appelle TrackLin.es : chaque site où il s’exécute doit d’abord figurer ici, sinon le navigateur le bloque. Ajouter un site active l’intégration, pour ce projet seulement."
 
+#: components/landing/features.ts
+msgid "Put your open tickets on a TRMNL e-ink display on your desk, using a read-only key that can’t change anything."
+msgstr "Affichez vos tickets ouverts sur un écran e-ink TRMNL posé sur votre bureau, avec une clé en lecture seule qui ne peut rien modifier."
+
 #: components/staff/help-editor.tsx
 msgid "Question"
 msgstr "Question"
+
+#: app/contact/page.tsx
+msgid "Questions about TrackLin.es, billing, privacy or deleting your data."
+msgstr "Questions sur TrackLin.es, la facturation, la confidentialité ou la suppression de vos données."
+
+#: components/landing/contact-form.tsx
+msgid "Questions about TrackLin.es, billing, privacy, or getting a copy of or deleting your data? Send us a message and we'll get back to you. For product ideas and bugs, our <0>request form</0> goes straight to the team's board."
+msgstr "Des questions sur TrackLin.es, la facturation, la confidentialité, ou pour obtenir une copie de vos données ou les supprimer ? Envoyez-nous un message et nous vous répondrons. Pour les idées de produit et les bugs, notre <0>formulaire de demande</0> arrive directement sur le tableau de l’équipe."
 
 #: app/boards/[id]/page.tsx
 msgid "Quick filter by assignee"
@@ -7926,6 +8199,15 @@ msgid "Remove {name}"
 msgstr "Supprimer {name}"
 
 #: app/settings/organization/page.tsx
+msgid "Remove {who} as an organization admin? They can no longer manage members, teams or billing."
+msgstr "Retirer {who} des administrateurs de l’organisation ? Cette personne ne pourra plus gérer les membres, les équipes ni la facturation."
+
+#. placeholder {0}: team.name
+#: components/settings/organization.tsx
+msgid "Remove {who} from the {0} team?"
+msgstr "Retirer {who} de l’équipe {0} ?"
+
+#: app/settings/organization/page.tsx
 msgid "Remove admin"
 msgstr "Retirer les droits d’administrateur"
 
@@ -7994,6 +8276,10 @@ msgstr "a retiré les étiquettes {removed}"
 #: lib/org/audit.ts
 msgid "Removed the webhook to {host}"
 msgstr "A supprimé le webhook vers {host}"
+
+#: components/legal/legal-history.tsx
+msgid "Removed:"
+msgstr "Retiré :"
 
 #: components/settings/google-chat.tsx
 msgid "Removed."
@@ -8071,6 +8357,10 @@ msgstr "Signalé par Bugfixes"
 #: components/settings/integrations.tsx
 msgid "Reporting"
 msgstr "Rapports"
+
+#: components/landing/features.ts
+msgid "Reports for project managers"
+msgstr "Des rapports pour les chefs de projet"
 
 #: app/projects/[id]/edit/page.tsx
 #: components/project/repositories.tsx
@@ -8185,6 +8475,10 @@ msgstr "Révoquer"
 msgid "Revoke \"{name}\"? Anything using it stops working immediately."
 msgstr "Révoquer « {name} » ? Tout ce qui l’utilise cesse immédiatement de fonctionner."
 
+#: components/settings/organization.tsx
+msgid "Revoked"
+msgstr "Révoquée"
+
 #: lib/org/audit.ts
 msgid "Revoked the {kind} “{name}”"
 msgstr "A révoqué la {kind} « {name} »"
@@ -8295,6 +8589,10 @@ msgstr "Animation du standup"
 #: components/staff/help-editor.tsx
 msgid "Save"
 msgstr "Enregistrer"
+
+#: app/boards/[id]/edit/page.tsx
+msgid "Save anyway"
+msgstr "Enregistrer quand même"
 
 #: components/reports/export-menu.tsx
 #: components/roadmap/report.tsx
@@ -8418,6 +8716,12 @@ msgid "scope must be organization, team, or project"
 msgstr "scope doit valoir organization, team ou project"
 
 #: components/settings/csv-import.tsx
+#: components/settings/jira-import.tsx
+#: components/settings/linear-import.tsx
+msgid "Scrap"
+msgstr "Supprimer"
+
+#: components/settings/csv-import.tsx
 msgid "Scrap this import"
 msgstr "Annuler cet import"
 
@@ -8430,6 +8734,10 @@ msgstr "Annuler cet import ? Tout ce qu’il a créé sera supprimé."
 #: components/settings/csv-import.tsx
 msgid "Scrapped: everything the import made is gone."
 msgstr "Annulé : tout ce que l’import a créé a disparu."
+
+#: components/layout/scroll-to-top.tsx
+msgid "Scroll to top"
+msgstr "Remonter en haut"
 
 #: components/ticket/ticket-search.tsx
 msgid "Search"
@@ -8479,6 +8787,18 @@ msgstr "Recherche…"
 #: components/settings/webhooks.tsx
 msgid "secret ends …{0}"
 msgstr "le secret se termine par …{0}"
+
+#: components/landing/features.ts
+msgid "See how each board, project or your whole organization delivered: predictability, velocity, scope change and goals met, with charts. Export a presentation-ready PDF, or Markdown for your wiki. Team numbers only, never a leaderboard."
+msgstr "Voyez comment chaque tableau, projet ou toute votre organisation a livré : prévisibilité, vélocité, changements de périmètre et objectifs atteints, avec des graphiques. Exportez un PDF prêt à présenter, ou du Markdown pour votre wiki. Uniquement des chiffres d’équipe, jamais de classement."
+
+#: app/page.tsx
+msgid "See our roadmap"
+msgstr "Voir notre feuille de route"
+
+#: components/landing/features.ts
+msgid "See our roadmap →"
+msgstr "Voir notre feuille de route →"
 
 #: components/settings/audit-log.tsx
 msgid "See who did what across your organization. Comes with the Pro and Enterprise plans."
@@ -8541,6 +8861,10 @@ msgstr "L’envoyer"
 msgid "send length_days and/or goal"
 msgstr "envoyez length_days et/ou goal"
 
+#: components/landing/contact-form.tsx
+msgid "Send message"
+msgstr "Envoyer le message"
+
 #: components/staff/launch-offers.tsx
 msgid "Send offer to {count} organizations"
 msgstr "Envoyer l’offre à {count} organisations"
@@ -8577,6 +8901,10 @@ msgstr "Envoyez les événements de tickets, de sprints et de feuilles de route 
 msgid "Send to backlog"
 msgstr "Envoyer au backlog"
 
+#: app/page.tsx
+msgid "Send us a suggestion"
+msgstr "Envoyez-nous une suggestion"
+
 #. placeholder {0}: result.confirm || t`that sent this link`
 #: components/settings/chat-dm.tsx
 msgid "Send your TrackLin.es notifications to the Google Chat account <0>{0}</0>?"
@@ -8585,6 +8913,7 @@ msgstr "Envoyer vos notifications TrackLin.es au compte Google Chat <0>{0}</0> ?
 #: app/settings/organization/page.tsx
 #: components/board/review.tsx
 #: components/intake/request-form.tsx
+#: components/landing/contact-form.tsx
 #: components/settings/google-chat.tsx
 msgid "Sending…"
 msgstr "Envoi…"
@@ -8672,12 +9001,19 @@ msgstr "a fixé l’échéance au {b}"
 msgid "Set up {0}"
 msgstr "Configurer {0}"
 
+#: components/landing/features.ts
+msgid "Set up Google Chat →"
+msgstr "Configurer Google Chat →"
+
+#: components/landing/features.ts
+msgid "Set up TRMNL →"
+msgstr "Configurer TRMNL →"
+
 #: components/onboarding/setup.tsx
 msgid "Set up your team’s first board. You can leave and continue later."
 msgstr "Configurez le premier tableau de votre équipe. Vous pouvez partir et reprendre plus tard."
 
 #: app/boards/[id]/edit/page.tsx
-#: app/dashboard/page.tsx
 #: app/settings/agent-instructions/page.tsx
 #: app/settings/api-keys/page.tsx
 #: app/settings/audit/page.tsx
@@ -8699,6 +9035,10 @@ msgstr "Settings → Developer → Edit Config, puis ajoutez ceci à <0>claude_d
 #: components/settings/api-keys.tsx
 msgid "Setup steps"
 msgstr "Étapes de configuration"
+
+#: components/landing/features.ts
+msgid "Share a request form and a public roadmap; no account needed. They send bugs and ideas, see what’s coming, and hear back when something won’t be done."
+msgstr "Partagez un formulaire de demande et une feuille de route publique ; aucun compte nécessaire. Vos clients envoient bugs et idées, voient ce qui arrive et sont prévenus quand quelque chose ne sera pas fait."
 
 #: components/ticket/comments.tsx
 msgid "Share an update or ask a question…"
@@ -8757,9 +9097,14 @@ msgid "Shows who’s on holiday, from their Out of office events in Google Calen
 msgstr "Indique qui est en congé, d’après leurs événements Absent du bureau dans Google Agenda : dans le sélecteur d’assigné, sur leurs tickets et pendant le standup. Seules les dates sont conservées, jamais le contenu de l’événement."
 
 #: app/layout.tsx
+#: app/page.tsx
 #: app/r/[id]/locked.tsx
 msgid "Sign in"
 msgstr "Se connecter"
+
+#: app/sign-in/[[...sign-in]]/page.tsx
+msgid "Sign in · TrackLin.es"
+msgstr "Se connecter · TrackLin.es"
 
 #: lib/api/error-codes.ts
 msgid "sign in as an organization admin to do this"
@@ -8797,6 +9142,10 @@ msgstr "connectez-vous pour activer les notifications sur un appareil"
 msgid "Sign in to view this roadmap"
 msgstr "Connectez-vous pour voir cette feuille de route"
 
+#: app/page.tsx
+msgid "Sign up, then create an API key for each agent in Your settings → API keys; every change it makes shows its name."
+msgstr "Inscrivez-vous, puis créez une clé API pour chaque agent dans Vos paramètres → Clés API ; chaque modification qu’il fait affiche son nom."
+
 #: lib/api/error-codes.ts
 msgid "signed-in account must have the invited verified email address"
 msgstr "le compte connecté doit avoir l’adresse e-mail vérifiée invitée"
@@ -8816,6 +9165,10 @@ msgstr "Tickets similaires dans ce projet :"
 #: components/board/template-picker.tsx
 msgid "Simple"
 msgstr "Simple"
+
+#: app/page.tsx
+msgid "Simple pricing"
+msgstr "Des tarifs simples"
 
 #: components/settings/embedding.tsx
 msgid "Site origin"
@@ -9060,6 +9413,10 @@ msgstr "Instructions standard, pour toutes les organisations"
 msgid "Standup"
 msgstr "Standup"
 
+#: components/landing/features.ts
+msgid "Standup and refinement, no screen sharing"
+msgstr "Standup et affinage, sans partage d’écran"
+
 #: components/live/standup.tsx
 msgid "Start"
 msgstr "Démarrer"
@@ -9087,6 +9444,14 @@ msgstr "Date de début <0>(facultatif)</0>"
 #: components/onboarding/setup.tsx
 msgid "Start empty"
 msgstr "Commencer avec un tableau vide"
+
+#: app/page.tsx
+msgid "Start free"
+msgstr "Commencer gratuitement"
+
+#: app/page.tsx
+msgid "Start free, upgrade any time"
+msgstr "Commencez gratuitement, passez à l’offre supérieure à tout moment"
 
 #: components/project/new-board.tsx
 msgid "Start from a template; you can change columns and settings afterwards."
@@ -9181,6 +9546,10 @@ msgstr "status doit valoir pending, promoted ou dismissed"
 #: components/board/column-list.tsx
 msgid "Stays in place"
 msgstr "Reste en place"
+
+#: components/project/backlog.tsx
+msgid "Steps to reproduce, links, context…"
+msgstr "Étapes pour reproduire, liens, contexte…"
 
 #: components/live/hosted-bar.tsx
 msgid "Stop following"
@@ -9302,6 +9671,7 @@ msgid "team"
 msgstr "équipe"
 
 #: app/settings/organization/page.tsx
+#: components/settings/organization.tsx
 msgid "Team"
 msgstr "Équipe"
 
@@ -9359,6 +9729,10 @@ msgstr "Équipes"
 msgid "Teams connect members to project boards."
 msgstr "Les équipes relient les membres aux tableaux des projets."
 
+#: app/page.tsx
+msgid "Tell us on our own request form, no account needed, and see what’s coming on our public roadmap. They’re the same form and roadmap you can share with your customers, so you’ll see exactly what they see."
+msgstr "Dites-le-nous sur notre propre formulaire de demande, sans compte, et voyez ce qui arrive sur notre feuille de route publique. Ce sont le même formulaire et la même feuille de route que vous pouvez partager avec vos clients, vous verrez donc exactement ce qu’ils voient."
+
 #: app/settings/webhooks/page.tsx
 msgid "Tell your own tools when work changes: TrackLin.es sends each event to your endpoint as it happens."
 msgstr "Prévenez vos propres outils quand le travail change : TrackLin.es envoie chaque événement à votre point de terminaison dès qu’il se produit."
@@ -9375,6 +9749,22 @@ msgstr "modèle introuvable"
 msgid "Terms"
 msgstr "Conditions"
 
+#: components/legal/legal-page.tsx
+msgid "Terms of service"
+msgstr "Conditions d’utilisation"
+
+#: app/terms/page.tsx
+msgid "Terms of service · TrackLin.es"
+msgstr "Conditions d’utilisation · TrackLin.es"
+
+#: app/terms/[version]/page.tsx
+msgid "Terms of service (earlier version) · TrackLin.es"
+msgstr "Conditions d’utilisation (version précédente) · TrackLin.es"
+
+#: app/terms/history/page.tsx
+msgid "Terms of service: every version · TrackLin.es"
+msgstr "Conditions d’utilisation : toutes les versions · TrackLin.es"
+
 #: components/work/notification-icon.tsx
 msgid "Terms or Privacy policy updated"
 msgstr "Conditions ou politique de confidentialité mises à jour"
@@ -9387,13 +9777,17 @@ msgstr "Tester la connexion"
 msgid "Test message sent: check the space."
 msgstr "Message de test envoyé : vérifiez l’espace."
 
-#: app/settings/page.tsx
-msgid "Thanks — your plan is upgraded. It can take a moment to show up here."
-msgstr "Merci — votre offre a été mise à niveau. Cela peut prendre un moment avant d’apparaître ici."
-
 #: components/intake/request-form.tsx
 msgid "Thanks, we've got it"
 msgstr "Merci, nous l’avons bien reçu"
+
+#: components/landing/contact-form.tsx
+msgid "Thanks, your message is on its way. We'll reply to the email address you gave."
+msgstr "Merci, votre message est en route. Nous répondrons à l’adresse e-mail que vous avez indiquée."
+
+#: app/settings/page.tsx
+msgid "Thanks, your plan is upgraded. It can take a moment to show up here."
+msgstr "Merci, votre offre a été mise à niveau. Cela peut prendre un moment avant d’apparaître ici."
 
 #: components/settings/integrations.tsx
 msgid "That account isn’t in any Bitbucket workspaces."
@@ -9470,6 +9864,10 @@ msgstr "C’est trop long : les instructions supplémentaires peuvent contenir j
 msgid "The {kind} “{name}” expired"
 msgstr "La {kind} « {name} » a expiré"
 
+#: components/legal/delete-account.tsx
+msgid "The <0>privacy policy</0> has the full details."
+msgstr "La <0>politique de confidentialité</0> contient tous les détails."
+
 #: components/staff/help-editor.tsx
 msgid "The answers in the help panel, in this order: the first ones for a page are suggested there before anyone types."
 msgstr "Les réponses de l’aide, dans cet ordre : les premières d’une page y sont suggérées avant toute saisie."
@@ -9509,6 +9907,10 @@ msgstr "Le tableau a besoin d’un nom."
 #: app/boards/[id]/edit/page.tsx
 msgid "The board’s columns, in order, with their WIP limits."
 msgstr "Les colonnes du tableau, dans l’ordre, avec leurs limites WIP."
+
+#: components/landing/features.ts
+msgid "The Chat app tells you when you’re assigned, mentioned or asked to review, with buttons to start the ticket, comment, approve or send it back without opening TrackLin.es."
+msgstr "L’app Chat vous prévient quand on vous assigne un ticket, vous mentionne ou vous demande une revue, avec des boutons pour démarrer le ticket, commenter, l’approuver ou le renvoyer sans ouvrir TrackLin.es."
 
 #: lib/api/error-codes.ts
 msgid "the columns don't match this board: reload and try again"
@@ -9718,8 +10120,8 @@ msgid "there's no subscription to change: upgrade with checkout, or this plan wa
 msgstr "il n’y a aucun abonnement à modifier : passez à une offre supérieure via le paiement, ou cette offre a été accordée manuellement"
 
 #: components/billing/plan-card.tsx
-msgid "There’s no subscription to manage yet — upgrade first."
-msgstr "Il n’y a pas encore d’abonnement à gérer — passez d’abord à une offre supérieure."
+msgid "There’s no subscription to manage yet. Upgrade first."
+msgstr "Il n’y a pas encore d’abonnement à gérer. Passez d’abord à une offre supérieure."
 
 #: app/boards/[id]/edit/page.tsx
 msgid "These act straight away."
@@ -9788,6 +10190,10 @@ msgstr "Impossible de charger cette étape. Réessayez ou fermez la visite."
 #: lib/api/error-codes.ts
 msgid "this integration isn't configured on the server"
 msgstr "cette intégration n’est pas configurée sur le serveur"
+
+#: components/legal/delete-account.tsx
+msgid "This is for your account in TrackLines, on the web at TrackLin.es and in the TrackLines Android app."
+msgstr "Ceci concerne votre compte TrackLines, sur le web à TrackLin.es et dans l’app Android TrackLines."
 
 #: components/onboarding/guide.tsx
 msgid "This is your organization’s GitHub connection. Use Connect GitHub to authorize your account; link repositories from Edit project."
@@ -9938,6 +10344,7 @@ msgstr "l’historique de ce ticket ne peut pas être chargé pour le moment : r
 msgid "Ticket assigned (“assigned TL-12 to Sam”)"
 msgstr "Ticket assigné (« a assigné TL-12 à Sam »)"
 
+#: components/landing/board-preview.tsx
 #: components/ticket/comments.tsx
 msgid "Ticket conversation"
 msgstr "Conversation du ticket"
@@ -10129,8 +10536,10 @@ msgstr "Les heures sont en UTC, comme sur la <0>page d’état</0>. Plus d’une
 #: app/roadmaps/[id]/edit/page.tsx
 #: components/board/ticket-dialog.tsx
 #: components/intake/request-form.tsx
+#: components/project/backlog.tsx
 #: components/roadmap/item-editor.tsx
 #: components/settings/csv-import.tsx
+#: components/ticket/quick-add-ticket.tsx
 msgid "Title"
 msgstr "Titre"
 
@@ -10146,6 +10555,10 @@ msgstr "À"
 #: components/staff/downtime.tsx
 msgid "To (UTC)"
 msgstr "À (UTC)"
+
+#: components/landing/board-preview.tsx
+msgid "To do"
+msgstr "À faire"
 
 #: components/project/refinement.tsx
 msgid "To plan"
@@ -10166,6 +10579,10 @@ msgstr "token est requis ; base_url doit être une adresse https comme https://b
 #: lib/api/error-codes.ts
 msgid "too many embed origins for this project"
 msgstr "trop d’origines d’intégration pour ce projet"
+
+#: components/landing/contact-form.tsx
+msgid "Too many messages from your connection. Please try again in a minute."
+msgstr "Trop de messages depuis votre connexion. Veuillez réessayer dans une minute."
 
 #: lib/api/error-codes.ts
 msgid "too many requests from you; please try again later"
@@ -10204,13 +10621,21 @@ msgstr "TrackLin.es est sur Android"
 msgid "TrackLin.es is run by {company}."
 msgstr "TrackLin.es est exploité par {company}."
 
+#: app/dashboard/page.tsx
 #: app/error.tsx
 #: app/global-error.tsx
 #: components/staff/stats.tsx
 #: components/ticket/comments.tsx
 #: components/ticket/ticket-search.tsx
+#: components/work/dashboard-work.tsx
+#: components/work/mentions.tsx
+#: components/work/my-work.tsx
 msgid "Try again"
 msgstr "Réessayer"
+
+#: components/landing/features.ts
+msgid "Try our request form →"
+msgstr "Essayez notre formulaire de demande →"
 
 #: components/onboarding/guide.tsx
 msgid "Try the terminal app"
@@ -10227,6 +10652,10 @@ msgstr "Désactiver"
 #: components/work/notifications-bell.tsx
 msgid "Turn on"
 msgstr "Activer"
+
+#: components/landing/features.ts
+msgid "Turn on review for a board and an agent’s finished ticket waits for a person to approve it or send it back with a note."
+msgstr "Activez la revue sur un tableau et le ticket terminé d’un agent attend qu’une personne l’approuve ou le renvoie avec une note."
 
 #: lib/api/error-codes.ts
 msgid "turn on the launch-offer flag before sending the offer"
@@ -10256,6 +10685,7 @@ msgstr "non assigné"
 #: app/boards/[id]/page.tsx
 #: components/board/ticket-card.tsx
 #: components/board/ticket-view.tsx
+#: components/landing/board-preview.tsx
 #: components/ticket/assignee-select.tsx
 #: components/ticket/ticket-search.tsx
 #: lib/work/people.ts
@@ -10309,6 +10739,10 @@ msgstr "membres illimités"
 #: lib/org/plans.ts
 msgid "Unlimited projects"
 msgstr "Projets illimités"
+
+#: app/page.tsx
+msgid "Unlimited projects and members, for the whole company, with an audit log kept for as long as you’re with us."
+msgstr "Projets et membres illimités, pour toute l’entreprise, avec un journal d’audit conservé aussi longtemps que vous êtes avec nous."
 
 #: components/project/repositories.tsx
 #: components/settings/chat-dm.tsx
@@ -10519,6 +10953,14 @@ msgstr "Version {currentVersion}, publiée <0/>."
 msgid "Version {done} published."
 msgstr "Version {done} publiée."
 
+#: components/legal/legal-history.tsx
+msgid "Version from {date}"
+msgstr "Version du {date}"
+
+#: components/legal/legal-history.tsx
+msgid "Version from {date} (current)"
+msgstr "Version du {date} (actuelle)"
+
 #: components/staff/mcp-prompt.tsx
 msgid "Versions"
 msgstr "Versions"
@@ -10584,6 +11026,10 @@ msgstr "Non autorisé : {route} ({why})"
 #: components/work/mentions.tsx
 msgid "Watch again"
 msgstr "Suivre à nouveau"
+
+#: components/landing/contact-form.tsx
+msgid "We couldn’t send your message. Please try again."
+msgstr "Impossible d’envoyer votre message. Veuillez réessayer."
 
 #: components/roadmap/subscribe.tsx
 msgid "We’ll email you when this roadmap has a new update. You can unsubscribe from any email."
@@ -10666,6 +11112,10 @@ msgstr "Ce que l’arrivée dans {0} fait au flag d’un ticket"
 msgid "What changed"
 msgstr "Ce qui a changé"
 
+#: components/legal/legal-history.tsx
+msgid "What changed since {since}"
+msgstr "Ce qui a changé depuis {since}"
+
 #: components/reports/report-view.tsx
 msgid "What each sprint planned at its start, and what it finished, in points."
 msgstr "Ce que chaque sprint a planifié à son démarrage, et ce qu’il a terminé, en points."
@@ -10702,6 +11152,10 @@ msgstr "Ce qui s’est passé, ce que vous attendiez, et comment le reproduire."
 msgid "What is it?"
 msgstr "De quoi s’agit-il ?"
 
+#: app/page.tsx
+msgid "What makes it different"
+msgstr "Ce qui fait la différence"
+
 #: components/board/review.tsx
 msgid "What needs doing <0>(added as a comment)</0>"
 msgstr "Ce qu’il reste à faire <0>(ajouté en commentaire)</0>"
@@ -10725,6 +11179,14 @@ msgstr "Ce que l’import crée"
 #: app/projects/[id]/edit/page.tsx
 msgid "What the project is called, its ticket keys and the days its team works."
 msgstr "Le nom du projet, ses clés de tickets et les jours où son équipe travaille."
+
+#: components/legal/delete-account.tsx
+msgid "What we erase"
+msgstr "Ce que nous effaçons"
+
+#: components/legal/delete-account.tsx
+msgid "What we keep"
+msgstr "Ce que nous conservons"
 
 #: components/roadmap/item-editor.tsx
 msgid "What will be included in this milestone?"
@@ -10762,6 +11224,10 @@ msgstr "quand un sprint se termine"
 #: app/boards/[id]/edit/page.tsx
 msgid "When a sprint ends"
 msgstr "Quand un sprint se termine"
+
+#: components/landing/features.ts
+msgid "When a ticket depends on another that isn’t finished, nobody can pick it up, person or agent, until that work is done. The work it’s waiting on carries on as normal."
+msgstr "Quand un ticket dépend d’un autre qui n’est pas terminé, personne ne peut le prendre, humain ou agent, tant que ce travail n’est pas fait. Le travail dont il dépend continue normalement."
 
 #: app/settings/working-week/page.tsx
 msgid "When your organization works. A project can set its own in Edit project."
@@ -10858,6 +11324,10 @@ msgstr "Répartition du travail"
 msgid "Work mix, whole period"
 msgstr "Répartition du travail, toute la période"
 
+#: app/page.tsx
+msgid "Work moves forward. Everyone can see where."
+msgstr "Le travail avance. Tout le monde voit où il en est."
+
 #: components/settings/working-week.tsx
 msgid "Work starts"
 msgstr "Début de journée"
@@ -10931,6 +11401,10 @@ msgstr "Vous n’avez encore créé aucun ticket."
 msgid "You haven’t created any tickets."
 msgstr "Vous n’avez créé aucun ticket."
 
+#: app/page.tsx
+msgid "You stay in charge: on boards with review turned on, an agent’s finished work waits for a person to approve it before it counts as done."
+msgstr "Vous gardez la main : sur les tableaux où la revue est activée, le travail terminé d’un agent attend qu’une personne l’approuve avant d’être compté comme terminé."
+
 #: components/ticket/assignee-select.tsx
 msgid "You’re {away}."
 msgstr "Vous êtes {away}."
@@ -10983,6 +11457,14 @@ msgstr "Vous avez déjà envoyé quelques demandes. Veuillez réessayer dans une
 msgid "you@example.com"
 msgstr "vous@exemple.fr"
 
+#: components/legal/delete-account.tsx
+msgid "Your account details (name, email address and language), your notifications, device notification subscriptions, mentions, time away and the invitations you accepted. Your API keys stop working."
+msgstr "Les informations de votre compte (nom, adresse e-mail et langue), vos notifications, abonnements aux notifications de l’appareil, mentions, absences et les invitations que vous avez acceptées. Vos clés API cessent de fonctionner."
+
+#: app/page.tsx
+msgid "Your agents pick up tickets like teammates"
+msgstr "Vos agents prennent des tickets comme des coéquipiers"
+
 #: components/billing/launch-offer.tsx
 msgid "Your free year of Pro"
 msgstr "Votre année de Pro offerte"
@@ -11005,8 +11487,8 @@ msgid "Your organization has been offered Pro free for a year, with no card need
 msgstr "Votre organisation s’est vu offrir Pro gratuitement pendant un an, sans carte. Activez-le et vous passez en Pro immédiatement."
 
 #: components/billing/plan-card.tsx
-msgid "Your organization is already subscribed — use Manage billing to change the plan."
-msgstr "Votre organisation est déjà abonnée — utilisez Gérer la facturation pour changer d’offre."
+msgid "Your organization is already subscribed. Use Manage billing to change the plan."
+msgstr "Votre organisation a déjà un abonnement. Utilisez Gérer la facturation pour changer d’offre."
 
 #: components/billing/upgrade-dialog.tsx
 msgid "Your organization’s {name} plan includes {projects}"
@@ -11071,6 +11553,14 @@ msgstr "Votre secret de signature. Copiez-le maintenant : il ne sera plus affich
 msgid "Your tickets across every board and project, most recently changed first — assigned to you, or raised by you."
 msgstr "Vos tickets sur tous les tableaux et projets, les plus récemment modifiés en premier — qui vous sont assignés, ou que vous avez soumis."
 
+#: components/landing/features.ts
+msgid "Your tickets on a TRMNL"
+msgstr "Vos tickets sur un TRMNL"
+
 #: lib/live/standup.ts
 msgid "Your turn"
 msgstr "À vous"
+
+#: components/landing/features.ts
+msgid "Your work in the terminal"
+msgstr "Votre travail dans le terminal"

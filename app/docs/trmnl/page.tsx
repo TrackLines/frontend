@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { B, Guide, H2, Items, P, Steps } from '@/components/docs/prose';
+import { TRMNL_RECIPE } from '@/lib/site/our-links';
 
 export const metadata: Metadata = {
   title: 'TRMNL · TrackLin.es docs',
   description: 'Show your open TrackLin.es tickets on a TRMNL e-ink display.',
 };
-
-// TRMNL_RECIPE: the published TrackLin.es plugin on TRMNL.
-export const TRMNL_RECIPE = 'https://trmnl.com/recipes/tracklin-es-511430';
 
 // TRMNL: your open tickets (the same list as My work) on a TRMNL e-ink display, with a read-only
 // personal key (TL-450).

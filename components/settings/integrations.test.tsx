@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test';
-import { render as renderToStaticMarkup } from '@/test/i18n';
+import { render as renderI18n } from '@/test/i18n';
+import { ConfirmProvider } from '@/components/common/confirm-dialog';
+
+// components that ask before destructive actions need the app's ConfirmProvider (TL-919)
+const renderToStaticMarkup = (node: React.ReactNode) => renderI18n(<ConfirmProvider>{node}</ConfirmProvider>);
 import { FeatureFlags } from '@/components/layout/feature-flags';
 import { BugfixesTokenForm, IntegrationsSettings, ProviderCardView } from './integrations';
 
@@ -41,7 +45,7 @@ test('Bugfixes connects with a token, never shown', () => {
 test('settings offer GitHub and Bitbucket with no flag (TL-285), under Repositories, open first; Bugfixes and Google Chat have tabs (TL-389)', () => {
   const html = renderToStaticMarkup(<FeatureFlags><IntegrationsSettings token="tok" /></FeatureFlags>);
   for (const name of ['Repositories', 'Communication', 'Reporting', 'GitHub', 'Bitbucket']) expect(html).toContain(name);
-  expect(html).not.toContain('aria-label="Bugfixes"'); // its card waits in the Reporting tab
+  expect(html).not.toContain('id="bugfixes-heading"'); // its card waits in the Reporting tab
 });
 
 test('GitHub: every connected account, each disconnected on its own, and another can be added (TL-281)', () => {

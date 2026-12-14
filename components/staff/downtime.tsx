@@ -3,6 +3,8 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { I18n } from '@lingui/core';
 import { useEffect, useState, type ReactNode } from 'react';
+import { useConfirm } from '@/components/common/confirm-dialog';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 import { useAct } from '@/components/settings/jira-import';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -44,7 +46,7 @@ export function StaffDowntime() {
   const reload = () => { if (token) staff.outages(token).then(setList, () => setFailed(true)); };
   useEffect(reload, [token !== null]);
   if (failed) return <p role="alert" className="text-sm text-destructive"><Trans>Couldn’t load the outages.</Trans></p>;
-  if (!list || !token) return <p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>;
+  if (!list || !token) return <ListSkeleton />;
   const chosen = list.find((o) => o.id === open);
   return (
     <div className="grid gap-8">
@@ -86,6 +88,7 @@ function RecordOutage({ token, onRecorded }: { token: string; onRecorded: (o: Ou
 
 export function OutageList({ list, open, onOpen, onDelete, token }: { list: Outage[]; open: string | null; onOpen: (id: string) => void; onDelete: (o: Outage) => void; token: string }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const { busy, error, act } = useAct();
   if (list.length === 0) return <p className="text-sm text-muted-foreground"><Trans>No outages recorded.</Trans></p>;
   return (
@@ -119,8 +122,8 @@ export function OutageList({ list, open, onOpen, onDelete, token }: { list: Outa
                 <div className="flex justify-end gap-1">
                   <Button size="sm" variant="outline" onClick={() => onOpen(o.id)}><Trans>Preview</Trans></Button>
                   {o.credited === 0 && (
-                    <Button size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={() => {
-                      if (window.confirm(t`Delete this outage? Only for one recorded by mistake.`)) void act(async () => { await staff.deleteOutage(o.id, token); onDelete(o); });
+                    <Button size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={async () => {
+                      if (await ask(t`Delete this outage? Only for one recorded by mistake.`, { action: <Trans>Delete</Trans> })) void act(async () => { await staff.deleteOutage(o.id, token); onDelete(o); });
                     }}><Trans>Delete</Trans></Button>
                   )}
                 </div>

@@ -30,6 +30,7 @@ export function MyWork({ token, initialMode = 'assigned' }: { token: string; ini
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [failed, setFailed] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [project, setProject] = useState('');
   const [board, setBoard] = useState('');
   const [priorities, setPriorities] = useState<string[]>([]);
@@ -44,6 +45,7 @@ export function MyWork({ token, initialMode = 'assigned' }: { token: string; ini
   async function load(nextPage: number) {
     const request = ++latest.current;
     setFailed(false);
+    setLoadingMore(nextPage > 1);
     try {
       const { tickets: found, total: all } = await tickets.searchPage({ ...workQuery(mode), status: includeDone ? undefined : 'open',
         project: project || undefined, board: board || undefined, priorities, limit: PAGE, page: nextPage,
@@ -55,6 +57,8 @@ export function MyWork({ token, initialMode = 'assigned' }: { token: string; ini
       if (nextPage === 1 && !board) setBoards(boardOptions(found));
     } catch {
       if (request === latest.current) setFailed(true);
+    } finally {
+      if (request === latest.current) setLoadingMore(false);
     }
   }
   useEffect(() => { setItems(null); void load(1); }, [mode, project, board, priorities.join(','), includeDone, sort]);
@@ -96,12 +100,13 @@ export function MyWork({ token, initialMode = 'assigned' }: { token: string; ini
           <Trans>Include done</Trans>
         </Button>
       </div>
-      <MyWorkView items={items} failed={failed} filtered={!!project || !!board || priorities.length > 0}
+      <MyWorkView items={items} failed={failed} onRetry={() => void load(1)} filtered={!!project || !!board || priorities.length > 0}
         empty={mode === 'created' ? t`You haven’t created any tickets yet.` : t`Nothing assigned to you right now.`} />
       {items && countLabel(i18n, items.length, total) && (
         <div className="flex items-center gap-3">
-          <Button variant="outline" onClick={() => void load(page + 1)}><Trans>Load more</Trans></Button>
+          <Button variant="outline" disabled={loadingMore} onClick={() => void load(page + 1)}>{loadingMore ? <Trans>Loading…</Trans> : <Trans>Load more</Trans>}</Button>
           <span className="text-sm text-muted-foreground">{countLabel(i18n, items.length, total)}</span>
+          {failed && <span role="alert" className="text-sm text-destructive"><Trans>Couldn’t load more. Please try again.</Trans></span>}
         </div>
       )}
     </div>
@@ -109,11 +114,19 @@ export function MyWork({ token, initialMode = 'assigned' }: { token: string; ini
 }
 
 // MyWorkView: my tickets grouped by project and board (pure, for tests).
-export function MyWorkView({ items, failed, filtered, empty }: {
-  items: TicketSearchResult[] | null; failed: boolean; filtered: boolean; empty?: string;
+// A failed first page replaces the list; a failed Load more keeps what's shown (MyWork says so by the button).
+export function MyWorkView({ items, failed, filtered, empty, onRetry }: {
+  items: TicketSearchResult[] | null; failed: boolean; filtered: boolean; empty?: string; onRetry?: () => void;
 }) {
   const { t, i18n } = useLingui();
-  if (failed) return <p role="alert" className="text-sm text-destructive"><Trans>Couldn&apos;t load your work. Please try again.</Trans></p>;
+  if (failed && items === null) {
+    return (
+      <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">
+        <Trans>Couldn&apos;t load your work. Please try again.</Trans>
+        {onRetry && <Button type="button" size="sm" variant="outline" onClick={onRetry}><Trans>Try again</Trans></Button>}
+      </div>
+    );
+  }
   if (items === null) return <p role="status" className="text-sm text-muted-foreground"><Trans>Loading your work…</Trans></p>;
   if (items.length === 0) {
     return (

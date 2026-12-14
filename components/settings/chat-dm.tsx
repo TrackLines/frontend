@@ -9,6 +9,7 @@ import { MessageSquareIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { SettingsCard } from '@/components/settings/settings-card';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { ApiError, chatApp, type ChatLink } from '@/lib/api';
 
 // ChatDmCard: your own notifications in Google Chat (TL-289), from the Tracklines Chat app. Shown only
@@ -16,12 +17,13 @@ import { ApiError, chatApp, type ChatLink } from '@/lib/api';
 // whether you're linked, and unlink.
 export function ChatDmCard({ token }: { token: string }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const [link, setLink] = useState<ChatLink | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { chatApp.status(token).then(setLink, () => {}); }, []); // token refreshes must not refetch
   async function unlink() {
-    if (!confirm(t`Stop getting your notifications in Google Chat?`)) return;
+    if (!(await ask(t`Stop getting your notifications in Google Chat?`, { action: <Trans>Unlink</Trans> }))) return;
     setBusy(true);
     setError('');
     try {

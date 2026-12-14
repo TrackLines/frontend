@@ -9,7 +9,7 @@ const i18n = i18nFor('en');
 test('billing errors are actionable', () => {
   expect(billingError(i18n, new ApiError(503, 'billing is not configured'), 'checkout')).toBe('Billing isn’t set up on this server yet.');
   expect(billingError(i18n, new ApiError(409, 'x'), 'checkout')).toContain('already subscribed');
-  expect(billingError(i18n, new ApiError(409, 'x'), 'portal')).toContain('upgrade first');
+  expect(billingError(i18n, new ApiError(409, 'x'), 'portal')).toContain('Upgrade first');
   expect(billingError(i18n, new Error('network'), 'portal')).toBe('Couldn’t reach billing. Please try again.');
 });
 

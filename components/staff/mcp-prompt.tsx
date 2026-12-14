@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { When } from '@/components/common/when';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 import { MarkdownTextarea } from '@/components/common/markdown';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -55,7 +56,7 @@ export function McpPromptEditor() {
     }
   }
 
-  if (!versions) return <p role={error ? 'alert' : 'status'} className="text-sm text-muted-foreground">{error || <Trans>Loading…</Trans>}</p>;
+  if (!versions) return error ? <p role="alert" className="text-sm text-destructive">{error}</p> : <ListSkeleton />;
   return (
     <div className="grid gap-8">
       <section className="grid gap-3">

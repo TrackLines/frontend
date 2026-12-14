@@ -8,7 +8,7 @@ const t = (over: Partial<TicketSearchResult>) => ({
   project_name: 'Shop', board_id: 'b', board_name: 'Web', column_name: 'In progress', done: false, snippet: '', blocked: false,
   updated_at: '2026-10-11T09:00:00Z', ...over,
 }) as TicketSearchResult;
-const view = (items: TicketSearchResult[] | null, failed = false, filtered = false) => renderToStaticMarkup(<MyWorkView items={items} failed={failed} filtered={filtered} />);
+const view = (items: TicketSearchResult[] | null, failed = false, filtered = false) => renderToStaticMarkup(<MyWorkView items={items} failed={failed} filtered={filtered} onRetry={() => {}} />);
 
 test('grouped by project and board, with status, priority and a link', () => {
   const html = view([t({}), t({ id: 'b2', key: 'TL-2', title: 'Write docs', project_name: 'Docs', board_id: null, board_name: null, column_name: null, priority: 'medium' })]);
@@ -23,7 +23,11 @@ test('blocked and done work is marked', () => {
 
 test('loading, error and empty states', () => {
   expect(view(null)).toContain('Loading your work');
-  expect(view([], true)).toContain('Couldn&#x27;t load your work');
+  expect(view(null, true)).toContain('Couldn&#x27;t load your work');
+  expect(view(null, true)).toContain('Try again'); // TL-920
+  // a failed Load more keeps the list shown (MyWork says so by its button)
+  expect(view([t({})], true)).toContain('Fix login');
+  expect(view([t({})], true)).not.toContain('role="alert"');
   expect(view([])).toContain('Nothing assigned to you right now');
   expect(view([], false, true)).toContain('Nothing of yours matches these filters');
 });

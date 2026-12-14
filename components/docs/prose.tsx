@@ -1,12 +1,12 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { DocsLink } from '@/components/docs/docs-link';
 
 // The pieces every docs guide is made of, so they read the same.
 export function Guide({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
       <article className="max-w-3xl">
-        <Link href="/docs" className="text-sm text-muted-foreground hover:underline">← Docs</Link>
+        <DocsLink />
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
         <P>{intro}</P>
         {children}

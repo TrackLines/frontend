@@ -31,8 +31,9 @@ export default function Dashboard() {
   const [atLimit, setAtLimit] = useState(false);
 
   const loaded = token !== null;
+  const load = () => { setFailed(false); projects.list(token).then(setList, () => setFailed(true)); };
   useEffect(() => {
-    if (loaded) projects.list(token).then(setList, () => setFailed(true));
+    if (loaded) load();
   }, [loaded]); // load once; token refreshes must not refetch
 
   async function create(name: string) {
@@ -48,8 +49,6 @@ export default function Dashboard() {
     }
   }
 
-  if (failed) return <p className="p-8 text-destructive" role="alert"><Trans>Couldn&apos;t load your projects. Please refresh to try again.</Trans></p>;
-
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -59,16 +58,23 @@ export default function Dashboard() {
         </div>
         <div className="flex items-center gap-2">
           <Link href="/roadmaps" className={buttonVariants({ variant: 'ghost' })}><Trans>Roadmaps</Trans></Link>
-          <Link href="/settings" className={buttonVariants({ variant: 'ghost' })}><Trans>Settings</Trans></Link>
+          <Link href="/settings" className={buttonVariants({ variant: 'ghost' })}><Trans>Organization settings</Trans></Link>
           {canCreate && <Button data-guide="new-project" onClick={() => setCreating(true)}><PlusIcon /><Trans>New project</Trans></Button>}
         </div>
       </header>
       {token && <DashboardWork token={token} />}
-      {!list ? (
+      {/* a failed refresh keeps the last-seen list (TL-920) */}
+      {failed && (
+        <div role="alert" className="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-destructive/30 p-3 text-sm text-destructive">
+          <Trans>Couldn’t load your projects. Please try again.</Trans>
+          <Button type="button" size="sm" variant="outline" onClick={load}><Trans>Try again</Trans></Button>
+        </div>
+      )}
+      {!list ? (failed ? null : (
         <Loading label={t`Loading projects…`} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((i) => <Skeleton key={i} className="h-44 rounded-xl" />)}
         </Loading>
-      ) : list.length === 0 ? (
+      )) : list.length === 0 ? (
         <NoProjects onCreate={canCreate ? () => setCreating(true) : null} />
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

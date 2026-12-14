@@ -4,6 +4,7 @@ import type { I18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 import { useAct } from '@/components/settings/jira-import';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -48,7 +49,7 @@ export function StaffLaunchOffers() {
   const reload = () => { if (token) staff.launchOffers(token).then(setData, () => setFailed(true)); };
   useEffect(reload, [token !== null]);
   if (failed) return <p role="alert" className="text-sm text-destructive"><Trans>Couldn’t load the organizations.</Trans></p>;
-  if (!data || !token) return <p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>;
+  if (!data || !token) return <ListSkeleton />;
   return <LaunchOffersView orgs={data.organizations} flagOn={data.flag_on}
     onSend={async (ids) => { const r = await staff.sendLaunchOffers(ids, token); reload(); return r; }} />;
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,6 +19,7 @@ const NONE = '-'; // a Select value for "not used"
 // name the project, map its columns, preview what it makes and what it leaves out, run it, and scrap
 // it if it wasn't what you wanted.
 export function CSVImport() {
+  const ask = useConfirm();
   const token = useToken();
   const { t } = useLingui();
   const [file, setFile] = useState<{ name: string; text: string } | null>(null);
@@ -110,16 +112,16 @@ export function CSVImport() {
 
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {job && token && <ImportStatus job={job} busy={busy} blocked={blocked} onRun={() => void act(async () => setJob(await importsApi.run(job.id, token)))}
-        {...importActions(job, token, act, setJob, t`Scrap this import? Everything it made is deleted.`)} />}
+        {...importActions(job, token, act, setJob, () => ask(t`Scrap this import? Everything it made is deleted.`, { action: <Trans>Scrap</Trans> }))} />}
     </div>
   );
 }
 
 // importActions: cancelling a running import and scrapping a finished one (asking first), for ImportStatus.
-export function importActions(job: ImportJob, token: string, act: (f: () => Promise<void>) => Promise<void>, setJob: (j: ImportJob) => void, confirmScrap: string) {
+export function importActions(job: ImportJob, token: string, act: (f: () => Promise<void>) => Promise<void>, setJob: (j: ImportJob) => void, confirmScrap: () => Promise<boolean>) {
   return {
     onCancel: () => void act(async () => { await importsApi.cancel(job.id, token); setJob(await importsApi.get(job.id, token)); }),
-    onScrap: () => window.confirm(confirmScrap) && void act(async () => { await importsApi.scrap(job.id, token); setJob(await importsApi.get(job.id, token)); }),
+    onScrap: async () => { if (await confirmScrap()) void act(async () => { await importsApi.scrap(job.id, token); setJob(await importsApi.get(job.id, token)); }); },
   };
 }
 

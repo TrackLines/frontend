@@ -119,7 +119,7 @@ export function ReportView({ report }: { report: BoardReport }) {
                 {sprints.filter((s) => s.goal).map((s) => (
                   <li key={s.number} className="flex items-start gap-2 text-sm">
                     {s.goal_met == null ? <span className="mt-0.5 size-4 shrink-0" />
-                      : s.goal_met ? <CheckIcon aria-label={t`Met`} className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+                      : s.goal_met ? <CheckIcon aria-label={t`Met`} className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       : <XIcon aria-label={t`Not met`} className="mt-0.5 size-4 shrink-0 text-destructive" />}
                     <span><span className="font-medium">{label(s)}:</span> {s.goal}{s.goal_met == null && <span className="text-muted-foreground"> <Trans>(in progress)</Trans></span>}</span>
                   </li>

@@ -1,5 +1,8 @@
 'use client';
 
+import type { MessageDescriptor } from '@lingui/core';
+import { msg } from '@lingui/core/macro';
+import { Trans, useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { BotIcon, PaperclipIcon, PencilIcon } from 'lucide-react';
 import { PriorityBadge } from '@/components/board/priority-badge';
@@ -35,8 +38,9 @@ const sample = (key: string, t: Omit<Ticket, 'id' | 'key' | 'column_id' | 'posit
   return { ticket: { id: key, key, column_id: '', position: 0, created_at: hoursAgo(hours), ...rest }, ...extra };
 };
 
-const COLUMNS: { name: string; tickets: Sample[] }[] = [
-  { name: 'To do', tickets: [
+// ponytail: the sample tickets' own words stay English (they're sample content); the board's chrome is translated
+const COLUMNS: { name: MessageDescriptor; tickets: Sample[] }[] = [
+  { name: msg`To do`, tickets: [
     sample('SHOP-42', {
       title: 'Checkout fails on expired cards', type: 'bug', priority: 'urgent', labels: ['payments'], estimate: '3', created_by: 'Bugfixes', hours: 2,
       external_source: 'bugfixes',
@@ -58,7 +62,7 @@ const COLUMNS: { name: string; tickets: Sample[] }[] = [
       comments: [{ author: 'Alex', hours: 50, body: 'Marked as blocked by SHOP-38: nothing to render with until that lands.' }],
     }),
   ] },
-  { name: 'In progress', tickets: [
+  { name: msg`In progress`, tickets: [
     sample('SHOP-37', {
       title: 'Paginate the backlog', type: 'task', priority: 'high', labels: ['perf'], estimate: '2', assigned_to: 'claude', created_by: 'Alex', hours: 26,
       description: 'The backlog loads every ticket at once; big projects take seconds.\n\n- 50 per page\n- Filters and sort still apply across pages',
@@ -77,7 +81,7 @@ const COLUMNS: { name: string; tickets: Sample[] }[] = [
       comments: [{ author: 'Sam', hours: 20, body: 'Dropdown is in; working on remembering it per board.' }],
     }),
   ] },
-  { name: 'Done', tickets: [
+  { name: msg`Done`, tickets: [
     sample('SHOP-31', {
       title: 'Org-owned projects', type: 'feature', estimate: '8', assigned_to: 'Alex', created_by: 'Alex', hours: 170, done_at: hoursAgo(30),
       description: 'Projects belong to the organization, not the person who made them, so they stay when someone leaves.',
@@ -88,18 +92,19 @@ const COLUMNS: { name: string; tickets: Sample[] }[] = [
 ];
 
 export function BoardPreview() {
+  const { i18n } = useLingui();
   const [open, setOpen] = useState<{ s: Sample; column: string } | null>(null);
   return (
     <>
-      <div className="mt-14 grid gap-4 rounded-2xl border bg-muted/40 p-4 sm:grid-cols-3">
+      <div className="mt-14 grid gap-4 rounded-lg border bg-muted/40 p-4 sm:grid-cols-3">
         {COLUMNS.map((c) => (
-          <div key={c.name} className="grid content-start gap-3">
-            <p className="px-1 text-sm font-semibold">{c.name} <span className="font-normal text-muted-foreground">{c.tickets.length}</span></p>
-            {c.tickets.map((s) => <PreviewCard key={s.ticket.id} s={s} onOpen={() => setOpen({ s, column: c.name })} />)}
+          <div key={c.name.id} className="grid content-start gap-3">
+            <p className="px-1 text-sm font-semibold">{i18n._(c.name)} <span className="font-normal text-muted-foreground">{c.tickets.length}</span></p>
+            {c.tickets.map((s) => <PreviewCard key={s.ticket.id} s={s} onOpen={() => setOpen({ s, column: i18n._(c.name) })} />)}
           </div>
         ))}
       </div>
-      <p className="mt-2 text-center text-xs text-muted-foreground">A sample board: click a ticket to see its details.</p>
+      <p className="mt-2 text-center text-xs text-muted-foreground"><Trans>A sample board: click a ticket to see its details.</Trans></p>
       {open && (
         <TicketView open onOpenChange={(o) => { if (!o) setOpen(null); }} ticket={open.s.ticket} columnName={open.column} sample={<SampleSections s={open.s} />} />
       )}
@@ -109,9 +114,11 @@ export function BoardPreview() {
 
 // PreviewCard mirrors TicketCard (keep them in step); the whole card opens it, the title for keyboards.
 function PreviewCard({ s, onOpen }: { s: Sample; onOpen: () => void }) {
+  const { t: tr } = useLingui();
   const t = s.ticket;
+  const estimate = t.estimate;
   return (
-    <Card className="w-full min-w-0 cursor-pointer gap-2 py-3 shadow-xs transition-shadow hover:shadow-md" onClick={onOpen}>
+    <Card className="w-full min-w-0 cursor-pointer gap-2 py-3 shadow-xs transition-colors hover:border-foreground/20" onClick={onOpen}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3">
         <TicketKey value={t.key} />
         {t.type && t.type !== 'task' && <TypeBadge type={t.type} />}
@@ -119,7 +126,7 @@ function PreviewCard({ s, onOpen }: { s: Sample; onOpen: () => void }) {
         {t.blocked && <BlockedBadge />}
         {t.external_source === 'bugfixes' && <Badge variant="outline">Bugfixes</Badge>}
         <span className="ml-auto flex shrink-0 items-center gap-1">
-          {t.estimate && <Badge variant="outline" className="size-6 justify-center rounded-full p-0" aria-label={`Estimate ${t.estimate}`}>{t.estimate}</Badge>}
+          {t.estimate && <Badge variant="outline" className="size-6 justify-center rounded-full p-0" aria-label={tr`Estimate ${estimate}`}>{t.estimate}</Badge>}
           <span aria-hidden className="grid size-7 place-items-center text-muted-foreground"><PencilIcon className="size-3.5" /></span>
         </span>
       </div>
@@ -130,9 +137,9 @@ function PreviewCard({ s, onOpen }: { s: Sample; onOpen: () => void }) {
       <TicketLabels labels={t.labels} className="px-3" max={2} />
       <div className="mt-auto flex items-center justify-between gap-2 px-3 pt-2 text-xs text-muted-foreground">
         <span className="flex items-center gap-1 truncate">
-          {t.assigned_to ? <>{t.assigned_to === 'claude' && <BotIcon className="size-3" aria-hidden />}{t.assigned_to}</> : <span className="italic">Unassigned</span>}
+          {t.assigned_to ? <>{t.assigned_to === 'claude' && <BotIcon className="size-3" aria-hidden />}{t.assigned_to}</> : <span className="italic"><Trans>Unassigned</Trans></span>}
         </span>
-        <span className="truncate">by {t.created_by}, <When iso={t.created_at!} /></span>
+        <span className="truncate"><Trans>by {t.created_by}, <When iso={t.created_at!} /></Trans></span>
       </div>
     </Card>
   );
@@ -141,6 +148,7 @@ function PreviewCard({ s, onOpen }: { s: Sample; onOpen: () => void }) {
 // SampleSections stand in for the modal's live sections (Bugfixes, attachments, conversation),
 // with their real look but nothing to change.
 export function SampleSections({ s }: { s: Sample }) {
+  const { t } = useLingui();
   const comments: TicketComment[] = [];
   for (const [i, c] of (s.comments ?? []).entries()) {
     comments.push({ id: `${s.ticket.id}-${i}`, ticket_id: s.ticket.id, parent_comment_id: c.reply && i > 0 ? `${s.ticket.id}-${i - 1}` : null, body: c.body, author: c.author, created_at: hoursAgo(c.hours) });
@@ -148,8 +156,8 @@ export function SampleSections({ s }: { s: Sample }) {
   return (
     <>
       {s.bugfixes && <BugfixesPanelView data={s.bugfixes} />}
-      <section aria-label="Attachments" className="grid gap-3">
-        <h2 className="flex items-center gap-1.5 text-sm font-semibold"><PaperclipIcon className="size-4" aria-hidden /> Attachments ({s.files?.length ?? 0})</h2>
+      <section aria-label={t`Attachments`} className="grid gap-3">
+        <h2 className="flex items-center gap-1.5 text-sm font-semibold"><PaperclipIcon className="size-4" aria-hidden /> <Trans>Attachments ({s.files?.length ?? 0})</Trans></h2>
         {s.files?.length ? (
           <ul className="divide-y rounded-lg border">
             {s.files.map((f) => (
@@ -159,12 +167,12 @@ export function SampleSections({ s }: { s: Sample }) {
               </li>
             ))}
           </ul>
-        ) : <p className="text-sm text-muted-foreground">No files attached.</p>}
+        ) : <p className="text-sm text-muted-foreground"><Trans>No files attached.</Trans></p>}
       </section>
       {s.prs && <PullRequestsPanelView prs={s.prs} />}
-      <section aria-label="Ticket conversation" className="grid min-w-0 gap-4 border-t pt-4">
-        <h2 className="font-semibold">Conversation</h2>
-        {comments.length ? <CommentList comments={comments} /> : <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">No comments yet.</p>}
+      <section aria-label={t`Ticket conversation`} className="grid min-w-0 gap-4 border-t pt-4">
+        <h2 className="font-semibold"><Trans>Conversation</Trans></h2>
+        {comments.length ? <CommentList comments={comments} /> : <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground"><Trans>No comments yet.</Trans></p>}
       </section>
     </>
   );

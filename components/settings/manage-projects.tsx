@@ -5,6 +5,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { ArchiveIcon, ChevronDownIcon } from 'lucide-react';
 import { When } from '@/components/common/when';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -24,6 +25,7 @@ type Data = { active: Project[]; archived: Project[]; teams: Team[]; owners: Rec
 // ManageProjects: the org's projects for admins (TL-908): archive, restore, delete, and which teams own each.
 export function ManageProjects({ token }: { token: string }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
@@ -49,11 +51,11 @@ export function ManageProjects({ token }: { token: string }) {
     }
   }
 
-  function onAction(p: Project) {
+  async function onAction(p: Project) {
     const name = p.name;
     const action = projectAction(p);
-    if (action === 'delete' && !confirm(t`Delete “${name}”? It has never been used, so nothing is lost.`)) return;
-    if (action === 'archive' && !confirm(t`Archive “${name}”? It leaves the project list and its sprints close, but its history is kept and you can restore it here.`)) return;
+    if (action === 'delete' && !(await ask(t`Delete “${name}”? It has never been used, so nothing is lost.`, { action: <Trans>Delete</Trans> }))) return;
+    if (action === 'archive' && !(await ask(t`Archive “${name}”? It leaves the project list and its sprints close, but its history is kept and you can restore it here.`, { action: <Trans>Archive</Trans> }))) return;
     const call = action === 'delete' ? projectApi.remove : action === 'archive' ? projectApi.archive : projectApi.restore;
     void run(p.id, () => call(p.id, token),
       action === 'delete' ? t`Couldn’t delete ${name}. Please try again.` : action === 'archive' ? t`Couldn’t archive ${name}. Please try again.` : t`Couldn’t restore ${name}. Please try again.`);
@@ -63,7 +65,7 @@ export function ManageProjects({ token }: { token: string }) {
     void run(p.id, () => owns ? teamApi.removeProject(p.id, team.id, token) : teamApi.addProject(p.id, team.id, token), t`Couldn’t change the project’s teams. Please try again.`);
   }
 
-  return <ManageProjectsView data={data} error={error} busy={busy} onAction={onAction} onToggleTeam={onToggleTeam} />;
+  return <ManageProjectsView data={data} error={error} busy={busy} onAction={(p) => void onAction(p)} onToggleTeam={onToggleTeam} />;
 }
 
 // ManageProjectsView: pure, for tests.

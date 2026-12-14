@@ -1,5 +1,10 @@
 import { expect, test } from 'bun:test';
-import { FEATURES } from './features';
+import { FEATURES as SOURCE } from './features';
+import { i18nFor } from '@/lib/i18n';
+
+// the cards in English, as a visitor reads them
+const i18n = i18nFor('en');
+const FEATURES = SOURCE.map((f) => ({ ...f, title: i18n._(f.title), body: i18n._(f.body), links: f.links?.map((l) => ({ href: l.href, label: i18n._(l.label) })) }));
 
 test('the homepage highlights following the host live in standup and refinement', () => {
   const card = FEATURES.find((f) => f.title === 'Standup and refinement, no screen sharing');

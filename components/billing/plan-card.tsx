@@ -6,6 +6,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { CreditCardIcon } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SettingsCard } from '@/components/settings/settings-card';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { useEffect, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,8 +20,8 @@ export function billingError(i18n: I18n, err: unknown, action: 'checkout' | 'por
     if (err.status === 503) return i18n._(msg`Billing isn’t set up on this server yet.`);
     if (err.status === 403) return i18n._(msg`Only organization admins can change the plan.`);
     if (err.status === 409) return action === 'checkout'
-      ? i18n._(msg`Your organization is already subscribed — use Manage billing to change the plan.`)
-      : i18n._(msg`There’s no subscription to manage yet — upgrade first.`);
+      ? i18n._(msg`Your organization is already subscribed. Use Manage billing to change the plan.`)
+      : i18n._(msg`There’s no subscription to manage yet. Upgrade first.`);
   }
   return i18n._(msg`Couldn’t reach billing. Please try again.`);
 }
@@ -57,6 +58,7 @@ export function planText(i18n: I18n, s: Subscription): string {
 // customer portal).
 export function PlanCard({ token }: { token: string }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [plan, setPlan] = useState<Subscription | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -80,7 +82,7 @@ export function PlanCard({ token }: { token: string }) {
   // Pro → Enterprise: the same subscription, prorated by Stripe; the new limit applies straight away
   async function change(to: 'pro' | 'enterprise') {
     const name = PLAN_NAMES[to];
-    if (!confirm(t`Move your organization to ${name}? Stripe adjusts this billing period's charge to match.`)) return;
+    if (!(await ask(t`Move your organization to ${name}? Stripe adjusts this billing period's charge to match.`, { action: <Trans>Change plan</Trans>, destructive: false }))) return;
     setBusy(true);
     setError('');
     try {
@@ -93,7 +95,10 @@ export function PlanCard({ token }: { token: string }) {
     }
   }
 
-  if (failed) return <li><p role="alert" className="text-sm text-destructive"><Trans>Couldn&apos;t load your plan. Please refresh to try again.</Trans></p></li>;
+  if (failed) return (
+    <SettingsCard icon={CreditCardIcon} title={t`Plan`}
+      description={<span role="alert" className="text-destructive"><Trans>Couldn&apos;t load your plan. Please refresh to try again.</Trans></span>} />
+  );
   if (!plan) return <li><Skeleton role="status" aria-label={t`Loading plan…`} className="h-44 rounded-xl" /></li>;
 
   return (

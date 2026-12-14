@@ -1,7 +1,10 @@
 import { afterEach, expect, test } from 'bun:test';
 import { mockDialog } from '@/test/mock-dialog';
 mockDialog();
-const { render } = await import('@/test/i18n');
+const { render: renderI18n } = await import('@/test/i18n');
+const { ConfirmProvider } = await import('@/components/common/confirm-dialog');
+// the outage list asks before deleting, so it needs the app's ConfirmProvider (TL-919)
+const render = (node: React.ReactNode) => renderI18n(<ConfirmProvider>{node}</ConfirmProvider>);
 const { CreditsView, OutageList, fromUTCInput, toCredit } = await import('./downtime');
 const { staff } = await import('@/lib/api');
 const { notificationLine } = await import('@/lib/work/notifications');

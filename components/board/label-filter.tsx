@@ -78,7 +78,7 @@ export function LabelFilter({ options, labels, onLabelsChange, syncUrl = true }:
         <DropdownMenuGroup>
         <DropdownMenuLabel><Trans>Filter by label</Trans></DropdownMenuLabel>
         {options === null ? (
-          <div className="text-sm text-muted-foreground px-2 py-1"><Trans>Loading labels…</Trans></div>
+          <div role="status" className="text-sm text-muted-foreground px-2 py-1"><Trans>Loading labels…</Trans></div>
         ) : options.length === 0 ? (
           <div className="text-sm text-muted-foreground px-2 py-1"><Trans>No labels on these tickets yet.</Trans></div>
         ) : (

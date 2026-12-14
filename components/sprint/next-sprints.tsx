@@ -5,6 +5,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { PlannedSprintCard } from '@/components/project/refinement';
 import { ApiError, plannedSprints, type Board, type PlannedSprint } from '@/lib/api';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 
 // NextSprints: the board's planned sprints (TL-584), each with its goal, how full it is and its
 // tickets, the same cards as refinement. Planned tickets stay in the backlog until their sprint
@@ -44,7 +45,7 @@ export function NextSprintsView({ board, plans, error, canManage, busy, token, a
         <Trans>Tickets planned for this board’s next sprints. They join the board when their sprint starts. Plan more with <Link href={`/projects/${board.project_id}`} className="underline">Refine</Link> on the project’s backlog.</Trans>
       </p>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      {plans === null ? (!error && <p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>)
+      {plans === null ? (!error && <ListSkeleton />)
         : plans.length === 0 ? <p className="rounded-lg border border-dashed p-6 text-sm text-muted-foreground"><Trans>No sprints are planned yet.</Trans></p>
         : (
           <div className="grid gap-4 md:grid-cols-2">

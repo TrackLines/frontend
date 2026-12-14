@@ -6,7 +6,9 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { staff, type StaffCount, type SystemStats } from '@/lib/api';
+import { Skeleton } from '@/components/ui/skeleton';
+import { KIND_LABEL } from '@/components/settings/api-keys';
+import { staff, type ApiKeyKind, type StaffCount, type SystemStats } from '@/lib/api';
 import { useToken } from '@/lib/hooks/use-token';
 
 const TAGS: Record<string, string> = { en: 'en-GB', pt: 'pt-BR', tlh: 'en-GB' };
@@ -44,7 +46,12 @@ export function StatsView({ stats, failed, onRetry }: { stats: SystemStats | nul
       </div>
     );
   }
-  if (!stats) return <p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>;
+  if (!stats) return (
+    <div role="status" aria-busy="true" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <span className="sr-only"><Trans>Loading…</Trans></span>
+      {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} aria-hidden className="h-28 rounded-xl" />)}
+    </div>
+  );
   const n = (x: number) => number(i18n, x);
   const plans = stats.plans;
   const keys = Object.entries(stats.api_keys).sort(([a], [b]) => a.localeCompare(b));
@@ -59,7 +66,7 @@ export function StatsView({ stats, failed, onRetry }: { stats: SystemStats | nul
       <Tile title={t`Tickets`} count={stats.tickets} n={n} detail={t`${n(stats.done_tickets)} done · ${n(stats.tickets.total - stats.done_tickets)} open`} />
       <Tile title={t`Comments`} count={stats.comments} n={n} />
       <Tile title={t`Attachments`} count={stats.attachments} n={n} detail={t`${size(i18n, stats.attachment_bytes)} stored`} />
-      <Tile title={t`API keys`} value={n(keyTotal)} detail={keys.length ? keys.map(([k, v]) => `${k} ${n(v)}`).join(' · ') : t`None yet`} />
+      <Tile title={t`API keys`} value={n(keyTotal)} detail={keys.length ? keys.map(([k, v]) => `${k in KIND_LABEL ? i18n._(KIND_LABEL[k as ApiKeyKind]) : k} ${n(v)}`).join(', ') : t`None yet`} />
       <Tile title={t`Right now`} value={t`${n(stats.open_sprints)} open sprints`} detail={t`${n(stats.live_sessions)} live sessions`} />
       <Tile title={t`Database`} value={size(i18n, stats.database_bytes)} />
     </div>

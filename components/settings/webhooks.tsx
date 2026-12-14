@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { CopyButton } from '@/components/common/copy-link';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { When } from '@/components/common/when';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -31,6 +33,7 @@ const host = (url: string) => { try { return new URL(url).host; } catch { return
 // WebhooksSettings: the org's outbound webhooks (TL-636): add an endpoint and pick its events, see the
 // signing secret once, turn it off and on, rotate the secret, send a test, and read the delivery log.
 export function WebhooksSettings() {
+  const ask = useConfirm();
   const token = useToken();
   const { t } = useLingui();
   const [list, setList] = useState<WebhookEndpoint[] | null>(null);
@@ -68,7 +71,7 @@ export function WebhooksSettings() {
       <Trans>Webhooks come with the Pro and Enterprise plans. <Link href="/settings" className="font-medium text-foreground underline">Change your plan</Link> to use them.</Trans>
     </p>
   );
-  if (!list) return <p role="status" className="text-sm text-muted-foreground">{error || <Trans>Loading…</Trans>}</p>;
+  if (!list) return error ? <p role="alert" className="text-sm text-destructive">{error}</p> : <ListSkeleton rows={2} />;
   return (
     <div className="grid gap-8">
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
@@ -89,14 +92,14 @@ export function WebhooksSettings() {
                 {w.enabled ? <Badge variant="secondary"><Trans>On</Trans></Badge> : <Badge variant="outline" className="text-muted-foreground"><Trans>Off</Trans></Badge>}
               </div>
               {w.disabled_reason === 'failures' && <p role="alert" className="text-sm text-destructive"><Trans>Turned off after repeated failed deliveries. Fix the endpoint, then turn it back on.</Trans></p>}
-              <p className="text-xs text-muted-foreground">{w.events.join(' · ')} · <Trans>secret ends …{w.secret_hint}</Trans> · <Trans>added <When iso={w.created_at} /></Trans></p>
+              <p className="flex flex-wrap gap-x-3 text-xs text-muted-foreground"><span>{w.events.join(', ')}</span><span><Trans>secret ends …{w.secret_hint}</Trans></span><span><Trans>added <When iso={w.created_at} /></Trans></span></p>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="outline" onClick={() => act(async () => replace(await webhooks.update(w.id, { enabled: !w.enabled }, token!)))}>{w.enabled ? <Trans>Turn off</Trans> : <Trans>Turn on</Trans>}</Button>
                 <Button size="sm" variant="outline" disabled={!w.enabled} onClick={() => act(async () => { await webhooks.test(w.id, token!); setOpen(w.id); })}><Trans>Send a test</Trans></Button>
                 <Button size="sm" variant="outline" onClick={() => act(async () => setSecret({ id: w.id, value: (await webhooks.rotate(w.id, token!)).secret }))}><Trans>New secret</Trans></Button>
                 <Button size="sm" variant="ghost" onClick={() => setOpen(open === w.id ? null : w.id)}>{open === w.id ? <Trans>Hide deliveries</Trans> : <Trans>Deliveries</Trans>}</Button>
-                <Button size="sm" variant="ghost" className="text-destructive" onClick={() => {
-                  if (window.confirm(t`Delete the webhook to ${host(w.url)}? Nothing more will be sent to it.`)) void act(async () => { await webhooks.remove(w.id, token!); setList((l) => l?.filter((x) => x.id !== w.id) ?? l); });
+                <Button size="sm" variant="ghost" className="text-destructive" onClick={async () => {
+                  if (await ask(t`Delete the webhook to ${host(w.url)}? Nothing more will be sent to it.`, { action: <Trans>Delete</Trans> })) void act(async () => { await webhooks.remove(w.id, token!); setList((l) => l?.filter((x) => x.id !== w.id) ?? l); });
                 }}><Trans>Delete</Trans></Button>
               </div>
               {open === w.id && token && <Deliveries endpoint={w.id} token={token} />}
@@ -152,7 +155,7 @@ export function Deliveries({ endpoint, token, initial }: { endpoint: string; tok
     if (initial) return;
     webhooks.deliveries(endpoint, page, token).then((r) => { setList((l) => (page === 1 ? r.deliveries : [...(l ?? []), ...r.deliveries])); setMore(r.more); }, () => setList([]));
   }, [endpoint, page]);
-  if (!list) return <p role="status" className="text-sm text-muted-foreground"><Trans>Loading deliveries…</Trans></p>;
+  if (!list) return <ListSkeleton rows={2} />;
   if (list.length === 0) return <p className="text-sm text-muted-foreground"><Trans>Nothing sent in the last 30 days.</Trans></p>;
   return (
     <div className="grid gap-2">

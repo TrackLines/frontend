@@ -175,7 +175,7 @@ export function EmbeddingView({ data, busy, error, onAdd, onRemove, origin }: {
               <li key={o.id} className="flex items-center justify-between gap-3 px-3 py-2">
                 <code className="min-w-0 break-all font-mono text-xs">{o.origin}</code>
                 {canManage && (
-                  <Button type="button" size="xs" variant="ghost" className="text-destructive" disabled={busy} onClick={() => onRemove(o.id)}><Trans>Remove</Trans></Button>
+                  <Button type="button" size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={() => onRemove(o.id)}><Trans>Remove</Trans></Button>
                 )}
               </li>
             ))}
@@ -252,7 +252,7 @@ export function EmbedsView({ data, usage, busy, error, onCreate, onDelete, onSho
             <li key={k.id} className="grid gap-2 rounded-lg border p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium">{k.label || t`Untitled embed`}</span>
-                {canManage && <Button type="button" size="xs" variant="ghost" className="text-destructive" disabled={busy} onClick={() => onDelete(k.id)}><Trans>Delete</Trans></Button>}
+                {canManage && <Button type="button" size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={() => onDelete(k.id)}><Trans>Delete</Trans></Button>}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <code className="min-w-0 break-all rounded bg-muted px-2 py-1 font-mono text-xs select-all">{k.key}</code>
@@ -271,7 +271,7 @@ export function EmbedsView({ data, usage, busy, error, onCreate, onDelete, onSho
                     ))}
                   </ul>
                 ) : (
-                  <Button type="button" size="xs" variant="ghost" className="justify-self-start" onClick={() => onShowUsage(k.id)}><Trans>View sites</Trans></Button>
+                  <Button type="button" size="sm" variant="ghost" className="justify-self-start" onClick={() => onShowUsage(k.id)}><Trans>View sites</Trans></Button>
                 )
               )}
               <Snippet label={t`Roadmap`} hint={t`Replace YOUR_ROADMAP_ID with the roadmap’s id (its share link, /r/<id>).`} code={`<script src="${site}/embed.js" data-roadmap="YOUR_ROADMAP_ID" data-key="${k.key}"></script>`} />

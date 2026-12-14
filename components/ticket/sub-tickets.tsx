@@ -107,7 +107,7 @@ export function SubTickets({ ticket, token, onChanged }: { ticket: TicketDetail;
         <div className="grid gap-3">
           {byBoard(i18n, children).map((g) => (
             <div key={g.board} className="grid gap-1">
-              <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{g.board}</h3>
+              <h3 className="text-xs font-medium text-muted-foreground">{g.board}</h3>
               <ul className="grid gap-1">
                 {g.children.map((c) => <DepRow key={c.id} d={c} removeLabel={detach(c.title)} onRemove={saving ? undefined : () => setParent(c.id, null)} />)}
               </ul>

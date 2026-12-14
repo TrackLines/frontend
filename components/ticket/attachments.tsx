@@ -15,6 +15,7 @@ import { usePeople } from '@/lib/hooks/use-people';
 import { FOLLOW_REFRESH_MS, HostPreview } from '@/lib/live/hosted';
 import { dates } from '@/lib/i18n';
 import { AttachFilesButton } from './attach-files-button';
+import { useConfirm } from '@/components/common/confirm-dialog';
 
 export function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -27,6 +28,7 @@ export function formatSize(bytes: number): string {
 // following: a live session's follower: files only to look at, kept current, and the host's preview (shown) opens by itself.
 export function Attachments({ ticketId, token, locked = false, following }: { ticketId: string; token: string; locked?: boolean; following?: { shown: string | null } }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const [list, setList] = useState<Attachment[] | null>(null);
   const [error, setError] = useState('');
   const people = usePeople(token);
@@ -49,7 +51,7 @@ export function Attachments({ ticketId, token, locked = false, following }: { ti
 
   async function remove(a: Attachment) {
     const name = a.name;
-    if (!confirm(t`Remove “${name}”? The file is deleted too.`)) return;
+    if (!(await ask(t`Remove “${name}”? The file is deleted too.`, { action: <Trans>Remove</Trans> }))) return;
     try {
       await attachments.remove(a.id, token);
       setList((l) => l && l.filter((x) => x.id !== a.id));
