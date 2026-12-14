@@ -11,6 +11,16 @@ import { OUR_REQUEST_FORM, OUR_ROADMAP } from '@/lib/site/our-links';
 import { billing, type PlanInfo } from '@/lib/api';
 import { formatPrice } from '@/lib/org/plans';
 import { serverI18n } from '@/lib/i18n/server-i18n';
+import { siteOrigin } from '@/lib/server/origin';
+
+// who we are, for agents and search (schema.org Organization + WebSite)
+const siteIdentity = (origin: string) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'TrackLin.es', url: origin, logo: `${origin}/logo-tile.png`, sameAs: ['https://github.com/TrackLines'] },
+    { '@type': 'WebSite', '@id': `${origin}/#website`, name: 'TrackLin.es', url: origin, publisher: { '@id': `${origin}/#organization` } },
+  ],
+}).replace(/</g, '\\u003c');
 
 export default async function Home() {
   const { userId } = await auth();
@@ -19,8 +29,12 @@ export default async function Home() {
   const i18n = await serverI18n();
   const prices = Object.fromEntries((await billing.plans().catch(() => [] as PlanInfo[])).map((p) => [p.id, formatPrice(i18n, p.price)]));
 
+  const origin = await siteOrigin();
+
   return (
     <main>
+      <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteIdentity(origin) }} />
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-12 md:pt-20">
         <p className="mb-4 text-sm font-semibold uppercase tracking-[.14em] text-primary">Boards, backlog and roadmaps</p>
         <h1 className="max-w-3xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">

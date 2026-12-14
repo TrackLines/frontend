@@ -16,10 +16,10 @@
   "capabilities": {
     "tools": {}
   },
-  "authentication": {
+  "auth": {
+    "type": "bearer",
     "required": true,
-    "schemes": [
-      "bearer"
-    ]
+    "description": "A TrackLin.es API key (tl_ai_… for agents) as a Bearer token; make one in Settings → API keys.",
+    "documentationUrl": "https://tracklin.es/docs/mcp"
   }
 }
