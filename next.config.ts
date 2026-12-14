@@ -3,7 +3,8 @@ import { SECURITY_HEADERS } from './lib/server/security-headers';
 
 export const AGENT_LINKS = [
   '</.well-known/api-catalog>; rel="api-catalog"',
-  '<https://api.tracklin.es/api/openapi.json>; rel="service-desc"; type="application/json"',
+  '</.well-known/ai-catalog.json>; rel="ai-catalog"',
+  '</openapi.json>; rel="service-desc"; type="application/json"',
   '</docs/api>; rel="service-doc"',
   '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
 ].join(', ');
@@ -18,6 +19,8 @@ const nextConfig: NextConfig = {
   // app/global-not-found.tsx: unmatched URLs skip the root layout (and its Clerk calls) (TL-298);
   // Lingui's macros (t`…`, <Trans>) compile to message lookups at build time (TL-550)
   experimental: { globalNotFound: true, swcPlugins: [['@lingui/swc-plugin', {}]] },
+  // the OpenAPI document where agents look for it; /api/… is proxied to the backend
+  rewrites: async () => ['/openapi.json', '/.well-known/openapi'].map((source) => ({ source, destination: '/api/openapi.json' })),
   headers: async () => [
     { source: '/:path*', headers: SECURITY_HEADERS },
     // the Google Chat avatar: public/ files default to max-age=0, so Google's image proxy fetches it for every view

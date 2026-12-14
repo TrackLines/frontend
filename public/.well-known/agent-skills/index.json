@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "tracklines",
+      "type": "skill-md",
+      "description": "Work tickets on TrackLin.es boards through its MCP server or HTTP API.",
+      "url": "/.well-known/agent-skills/tracklines/SKILL.md",
+      "digest": "sha256:a901ade77109f5cc45942e2ae57baea907ecfc820af00f7b06695ecb1108cc5e"
+    }
+  ]
+}
