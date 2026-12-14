@@ -13,8 +13,10 @@ export default function IntegrationsPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <Link href="/settings" className="text-sm text-muted-foreground hover:underline">← <Trans>Settings</Trans></Link>
-      <h1 className="mt-2 mb-2 text-3xl font-bold tracking-tight"><Trans>Integrations</Trans></h1>
-      <p className="mb-6 text-muted-foreground"><Trans>Connect your organization to the tools it uses. Link repositories to a project from the project&apos;s page.</Trans></p>
+      <header className="mt-2 mb-8">
+        <h1 className="text-3xl font-bold tracking-tight"><Trans>Integrations</Trans></h1>
+        <p className="mt-1 text-sm text-muted-foreground"><Trans>Connect your organization to the tools it uses. Link repositories to a project from the project&apos;s page.</Trans></p>
+      </header>
       <IntegrationsSettings token={token} />
     </main>
   );

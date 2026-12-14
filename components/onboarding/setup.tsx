@@ -1,6 +1,6 @@
 'use client';
 
-import { useAuth } from '@clerk/nextjs';
+import { OrganizationList, useAuth } from '@clerk/nextjs';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -10,13 +10,31 @@ import { useFlags } from '@flags-gg/react-library';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { boardTemplates, invitations, onboarding, projects, type BoardTemplate, type OnboardingState, type Project } from '@/lib/api';
+import { ListPageSkeleton, ListSkeleton } from '@/components/layout/page-skeletons';
+import { ApiError, boardTemplates, invitations, onboarding, projects, type BoardTemplate, type OnboardingState, type Project } from '@/lib/api';
 import { useToken } from '@/lib/hooks/use-token';
 import { boardDestination } from '@/lib/org/onboarding';
+import { JOYRIDE_COLOURS } from '@/components/onboarding/guide';
 
 export function OnboardingSetup({ nonce }: { nonce?: string }) {
-  const { orgId, userId } = useAuth();
-  return orgId && userId ? <Setup key={`${orgId}:${userId}`} nonce={nonce} /> : null;
+  const { isLoaded, orgId, userId } = useAuth();
+  const { t } = useLingui();
+  if (!isLoaded) return <ListPageSkeleton label={t`Loading…`} />;
+  if (orgId && userId) return <Setup key={`${orgId}:${userId}`} nonce={nonce} />;
+  return <NoOrganization />;
+}
+
+// NoOrganization: setup belongs to an organization, so choose one or make one first.
+export function NoOrganization() {
+  return (
+    <main className="mx-auto grid max-w-2xl gap-6 px-6 py-10">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight"><Trans>Welcome to TrackLin.es</Trans></h1>
+        <p className="mt-2 text-muted-foreground"><Trans>Boards and projects belong to an organization. Choose yours, or create one, to set up your first board.</Trans></p>
+      </div>
+      <OrganizationList hidePersonal afterSelectOrganizationUrl="/onboarding" afterCreateOrganizationUrl="/onboarding" />
+    </main>
+  );
 }
 
 function Setup({ nonce }: { nonce?: string }) {
@@ -55,7 +73,7 @@ function Setup({ nonce }: { nonce?: string }) {
   async function action(task: () => Promise<void>) {
     if (busy) return;
     setBusy(true); setError('');
-    try { await task(); } catch (e) { setError(e instanceof Error ? e.message : t`Something went wrong. Please try again.`); }
+    try { await task(); } catch (e) { setError(e instanceof ApiError && e.status < 500 ? e.message : t`Something went wrong. Please try again.`); }
     finally { setBusy(false); }
   }
 
@@ -74,10 +92,10 @@ function Setup({ nonce }: { nonce?: string }) {
   }
 
   return <main className="mx-auto max-w-2xl px-6 py-10">
-    <h1 className="text-3xl font-bold"><Trans>Welcome to TrackLin.es</Trans></h1>
+    <h1 className="text-3xl font-bold tracking-tight"><Trans>Welcome to TrackLin.es</Trans></h1>
     <p className="mt-2 mb-6 text-muted-foreground"><Trans>Set up your team’s first board. You can leave and continue later.</Trans></p>
     {error && <p role="alert" className="mb-4 text-destructive">{error}</p>}
-    {!loaded || !state ? <><p role="status"><Trans>Loading…</Trans></p>{error && <Button onClick={() => window.location.reload()}><Trans>Retry</Trans></Button>}</> : <>
+    {!loaded || !state ? (error ? <Button onClick={() => window.location.reload()}><Trans>Retry</Trans></Button> : <ListSkeleton rows={2} />) : <>
       <Button variant="ghost" size="sm" onClick={() => setTip(true)}><Trans>Show me around</Trans></Button>
       <section id="setup-stage" className="mt-4 rounded-xl border p-6">
         {state.step === 'project' || !state.board_id ? <>
@@ -102,7 +120,7 @@ function Setup({ nonce }: { nonce?: string }) {
           </div>}
           {existing.some((p) => p.boards?.length) && <div className="mt-6 grid gap-2 border-t pt-4">
             <h3 className="font-medium"><Trans>Continue with an existing board</Trans></h3>
-            {existing.flatMap((p) => (p.boards ?? []).filter((b) => !b.archived_at).map((b) => <Button key={b.id} variant="outline" disabled={busy} onClick={() => void action(async () => setState(await onboarding.setup({ board_id: b.id }, token)))}>{p.name} · {b.name}</Button>))}
+            {existing.flatMap((p) => (p.boards ?? []).filter((b) => !b.archived_at).map((b) => <Button key={b.id} variant="outline" disabled={busy} onClick={() => void action(async () => setState(await onboarding.setup({ board_id: b.id }, token)))}>{p.name}<span className="text-muted-foreground">{b.name}</span></Button>))}
           </div>}
         </> : <>
           <h2 className="text-xl font-semibold"><Trans>Invite your teammates</Trans></h2>
@@ -121,7 +139,7 @@ function Setup({ nonce }: { nonce?: string }) {
         { target: '[data-guide="setup-template"]', skipBeacon: true, content: t`Choose an empty board or a template, or import your existing work. Imported projects count towards your plan’s project limit.` },
         { target: '[data-guide="setup-submit"]', skipBeacon: true, content: t`Use Create project and board to save your choices and continue to invitations.` },
       ] : [{ target: '#setup-stage', skipBeacon: true, content: t`Inviting teammates is optional. Continue to your board whenever you’re ready.` }]}
-        onEvent={(e) => { if (e.type === 'tour:end') setTip(false); }} locale={{ last: t`Got it`, close: t`Close`, next: t`Next`, back: t`Back` }} options={{ closeButtonAction: 'skip', disableFocusTrap: true, blockTargetInteraction: false, primaryColor: '#4f46e5', textColor: '#111827', backgroundColor: '#ffffff' }} />
+        onEvent={(e) => { if (e.type === 'tour:end') setTip(false); }} locale={{ last: t`Got it`, close: t`Close`, next: t`Next`, back: t`Back` }} options={{ closeButtonAction: 'skip', disableFocusTrap: true, blockTargetInteraction: false, ...JOYRIDE_COLOURS }} />
     </>}
   </main>;
 }

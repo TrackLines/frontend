@@ -64,7 +64,7 @@ test('what changed: added and removed paragraphs, the rest kept', () => {
 });
 
 test('the pages: Last updated links to every version; each version shows itself and what changed', () => {
-  const live = renderToStaticMarkup(<LegalPage title="Terms of service" body={TERMS} doc="terms" />);
+  const live = renderToStaticMarkup(<LegalPage body={TERMS} doc="terms" />);
   expect(live).toContain('Last updated 17 October 2026');
   expect(live).toContain('href="/terms/history"');
   const list = renderToStaticMarkup(<HistoryList doc="privacy" />);

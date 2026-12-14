@@ -3,6 +3,7 @@
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { CopyButton } from '@/components/common/copy-link';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { intake, type IntakeSettings } from '@/lib/api';
 
@@ -12,13 +13,14 @@ export const requestLink = (token: string, origin = typeof window === 'undefined
 // link to share, and a new link when the old one is out in the wild.
 export function IntakeSettingsSection({ projectId, token }: { projectId: string; token: string }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const [settings, setSettings] = useState<IntakeSettings | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { intake.settings(projectId, token).then(setSettings, () => setError(t`Couldn’t load the request form settings.`)); }, [projectId]);
 
   async function change(open: boolean, rotate = false) {
-    if (rotate && !confirm(t`Make a new link? The current one stops working, so anyone using it will need the new one.`)) return;
+    if (rotate && !(await ask(t`Make a new link? The current one stops working, so anyone using it will need the new one.`, { action: <Trans>Make a new link</Trans> }))) return;
     setBusy(true);
     setError('');
     try {

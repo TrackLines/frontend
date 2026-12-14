@@ -8,7 +8,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/h
 export const PRIORITY: Record<string, { label: MessageDescriptor; className: string }> = {
   low: { label: msg`Low`, className: 'border-border text-muted-foreground' },
   medium: { label: msg`Medium`, className: 'border-border text-muted-foreground' },
-  high: { label: msg`High`, className: 'border-amber-500/40 text-amber-600 dark:text-amber-400' },
+  high: { label: msg`High`, className: 'border-amber-500/40 text-amber-700 dark:text-amber-400' }, // amber-600 is about 3:1 on white (TL-921)
   urgent: { label: msg`Urgent`, className: 'border-destructive/40 bg-destructive/10 text-destructive' },
 };
 

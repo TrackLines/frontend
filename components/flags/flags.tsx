@@ -6,6 +6,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { FlagIcon, PlusIcon, SlidersHorizontalIcon, Trash2Icon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { CopyButton } from '@/components/common/copy-link';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -37,6 +38,7 @@ export function flagError(i18n: I18n, err: unknown, fallback: string): string {
 // disconnect; everyone sees whether it's connected and the applications it can reach.
 export function FlagsSettings({ token, canManage }: { token: string; canManage: boolean }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [status, setStatus] = useState<FlagsStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -58,7 +60,7 @@ export function FlagsSettings({ token, canManage }: { token: string; canManage: 
     <>
       <FlagsSettingsView status={status} canManage={canManage} busy={busy} error={error}
         onConnect={(key) => run(() => flags.connect({ token: key }, token), t`Couldn’t connect flags.gg.`)}
-        onDisconnect={() => confirm(t`Disconnect flags.gg? Tickets’ flags stop following them until it’s connected again.`) && run(() => flags.disconnect(token), t`Couldn’t disconnect flags.gg.`)} />
+        onDisconnect={async () => (await ask(t`Disconnect flags.gg? Tickets’ flags stop following them until it’s connected again.`, { action: <Trans>Disconnect</Trans> })) && run(() => flags.disconnect(token), t`Couldn’t disconnect flags.gg.`)} />
       {status?.connected && <FlagsWebhookSettings key={status.webhook_path} token={token} status={status} canManage={canManage} onSaved={(next) => setStatus((current) => current ? { ...current, ...next } : current)} />}
     </>
   );
@@ -116,6 +118,7 @@ function FlagsWebhookSettings({ token, status, canManage, onSaved }: {
   onSaved: (next: { webhook_configured: boolean; webhook_path: string }) => void;
 }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [secret, setSecret] = useState('');
   const [url, setUrl] = useState('');
   const [busy, setBusy] = useState(false);
@@ -163,7 +166,7 @@ function FlagsWebhookSettings({ token, status, canManage, onSaved }: {
           <Button type="submit" disabled={busy || !secret.trim() || !url}>{busy ? <Trans>Saving…</Trans> : <Trans>Save</Trans>}</Button>
           <p className="text-xs text-muted-foreground sm:col-span-2"><Trans>The secret is stored encrypted and never shown again. Saving a new secret replaces the existing one.</Trans></p>
         </form>
-        {status.webhook_configured && <Button type="button" variant="outline" className="justify-self-start" disabled={busy} onClick={() => { if (confirm(t`Disable flag updates from flags.gg?`)) void save(''); }}><Trans>Disable webhook</Trans></Button>}
+        {status.webhook_configured && <Button type="button" variant="outline" className="justify-self-start" disabled={busy} onClick={async () => { if (await ask(t`Disable flag updates from flags.gg?`, { action: <Trans>Disable webhook</Trans> })) void save(''); }}><Trans>Disable webhook</Trans></Button>}
       </> : <p className="text-sm text-muted-foreground"><Trans>Only organization admins can change this.</Trans></p>}
       {note && <p role={note.ok ? 'status' : 'alert'} className={`text-sm ${note.ok ? 'text-muted-foreground' : 'text-destructive'}`}>{note.text}</p>}
     </section>
@@ -258,6 +261,7 @@ export function NeedsFlagField({ needs, name, placeholder, locked, onNeeds, onNa
 // or off where it has arrived, or remove it once the code no longer checks it.
 export function TicketFlagPanel({ ticket, token, onRemoved }: { ticket: Pick<Ticket, 'id' | 'needs_flag' | 'flag_name' | 'flag_error'>; token: string; onRemoved?: () => void }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [flag, setFlag] = useState<TicketFlag | null | 'none'>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -284,7 +288,7 @@ export function TicketFlagPanel({ ticket, token, onRemoved }: { ticket: Pick<Tic
   return (
     <TicketFlagView name={ticket.flag_name ?? ''} flag={flag} problem={ticket.flag_error ?? ''} error={error} busy={busy}
       onChange={(env, change) => run(() => flags.change(ticket.id, env, change, token), t`Couldn’t change the flag.`)}
-      onRemove={() => confirm(t`Remove this flag? Code must no longer check it: it’s archived in flags.gg in every environment.`) &&
+      onRemove={async () => (await ask(t`Remove this flag? Code must no longer check it: it’s archived in flags.gg in every environment.`, { action: <Trans>Remove flag</Trans> })) &&
         run(async () => { await flags.remove(ticket.id, token); onRemoved?.(); }, t`Couldn’t remove the flag.`)} />
   );
 }

@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test';
-import { render as renderToStaticMarkup } from '@/test/i18n';
+import { render as renderI18n } from '@/test/i18n';
+import { ConfirmProvider } from '@/components/common/confirm-dialog';
+
+// components that ask before destructive actions need the app's ConfirmProvider (TL-919)
+const renderToStaticMarkup = (node: React.ReactNode) => renderI18n(<ConfirmProvider>{node}</ConfirmProvider>);
 import { ApiError, type CalendarStatus } from '@/lib/api';
 import { i18nFor } from '@/lib/i18n';
 import { calendarError, DELEGATION_URL, GoogleCalendarView, UK_HOLIDAYS } from './google-calendar';

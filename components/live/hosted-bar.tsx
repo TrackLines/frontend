@@ -58,11 +58,11 @@ export function HostedPeople({ session, role, people, onHandOver, noun }: BarPro
   return (
     <section aria-label={standup ? t`Who's in the standup` : t`Who's in the refinement`} className="grid gap-5 text-sm">
       <div className="grid gap-2">
-        <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"><Trans>Host</Trans></h3>
+        <h3 className="text-xs font-medium text-muted-foreground"><Trans>Host</Trans></h3>
         <ul aria-label={t`Host`}><PersonRow id={session.host} people={people} detail={standup ? t`Running the standup` : t`Running the refinement`} badge /></ul>
       </div>
       <div className="grid gap-2">
-        <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"><Trans>Following ({following})</Trans></h3>
+        <h3 className="text-xs font-medium text-muted-foreground"><Trans>Following ({following})</Trans></h3>
         {others.length === 0
           ? <p className="text-muted-foreground"><Trans>Nobody else has joined yet.</Trans></p>
           : <ul aria-label={t`Following`} className="divide-y rounded-lg border">

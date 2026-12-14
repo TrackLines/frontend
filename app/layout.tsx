@@ -21,6 +21,7 @@ import { OrgSwitcher } from '@/components/layout/org-switcher';
 import { FeatureFlags } from '@/components/layout/feature-flags';
 import { I18n } from '@/components/layout/i18n-provider';
 import { Toaster } from '@/components/ui/sonner';
+import { ConfirmProvider } from '@/components/common/confirm-dialog';
 import { ErrorReporter } from '@/components/layout/error-reporter';
 import { msg } from '@lingui/core/macro';
 import type { Locale } from '@/lib/i18n';
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <ClerkProvider dynamic appearance={{ theme: shadcn }} localization={CLERK[locale]}>
         <FeatureFlags>
         <I18n locale={locale}>
+        <ConfirmProvider>
           <LanguageSync current={locale} />
           <CacheGuard />
           <AndroidAppBanner />
@@ -89,6 +91,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {/* bottom left: the hosted drawer and its buttons are on the right */}
           <Toaster position="bottom-left" offset={8} mobileOffset={8} />
           <ErrorReporter />
+        </ConfirmProvider>
         </I18n>
         </FeatureFlags>
         </ClerkProvider>

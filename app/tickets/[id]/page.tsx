@@ -149,7 +149,7 @@ export default function TicketPage() {
         )}
       </header>
       {token && (
-        <div className="grid gap-2" aria-label={t`Edit ticket labels`}>
+        <div className="grid gap-2">
           <LabelDrawer projectId={tk.project_id} token={token} labels={labels} onChange={setLabels} disabled={savingLabels} onSave={saveLabels} saveLabel={savingLabels ? t`Saving labels…` : t`Save labels`} />
           {labelError && <p role="alert" className="text-sm text-destructive">{labelError}</p>}
         </div>
@@ -193,8 +193,7 @@ export default function TicketPage() {
       <div className="flex flex-wrap gap-2">
         {tk.board_id && (
           <>
-            <Link href={`/boards/${tk.board_id}`} className={buttonVariants()}><Trans>Open board</Trans></Link>
-            <Link href={`/boards/${tk.board_id}?ticket=${tk.id}`} className={buttonVariants({ variant: 'outline' })}><Trans>Open in board</Trans></Link>
+            <Link href={`/boards/${tk.board_id}?ticket=${tk.id}`} className={buttonVariants()}><Trans>Open in board</Trans></Link>
           </>
         )}
         <Link href={`/projects/${tk.project_id}`} className={buttonVariants({ variant: 'outline' })}><Trans>Open project</Trans></Link>

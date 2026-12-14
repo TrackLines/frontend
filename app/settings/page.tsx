@@ -78,7 +78,7 @@ function Plan() {
 // Stripe sends people back here with ?billing=success|cancelled (backend PORTAL_URL).
 function ReturnBanner() {
   const result = useSearchParams().get('billing');
-  if (result === 'success') return <p role="status" className="mb-6 rounded-xl border border-primary/40 bg-primary/5 p-4"><Trans>Thanks — your plan is upgraded. It can take a moment to show up here.</Trans></p>;
-  if (result === 'cancelled') return <p role="status" className="mb-6 rounded-xl border p-4 text-muted-foreground"><Trans>Checkout cancelled — nothing was charged.</Trans></p>;
+  if (result === 'success') return <p role="status" className="mb-6 rounded-xl border border-primary/40 bg-primary/5 p-4"><Trans>Thanks, your plan is upgraded. It can take a moment to show up here.</Trans></p>;
+  if (result === 'cancelled') return <p role="status" className="mb-6 rounded-xl border p-4 text-muted-foreground"><Trans>Checkout cancelled. Nothing was charged.</Trans></p>;
   return null;
 }

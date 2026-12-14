@@ -61,8 +61,7 @@ export default async function RoadmapPage({ params }: Props) {
         </nav>
       )}
       <header className="mb-12">
-        <p className="text-sm font-bold uppercase tracking-[.14em] text-primary">{i18n._(msg`Roadmap`)}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-4xl font-bold tracking-tight">{r.title}</h1>
           {latest && <HealthBadge health={latest.health} />}
         </div>

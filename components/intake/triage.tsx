@@ -7,6 +7,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { TypeBadge } from '@/components/ticket/ticket-type';
 import { When } from '@/components/common/when';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { Markdown } from '@/components/common/markdown';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,7 @@ const EMPTY: Record<Status, MessageDescriptor> = {
 // (as an unassigned ticket) or dismissed.
 export function Triage({ projectId, token }: { projectId: string; token: string }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const [status, setStatus] = useState<Status>('pending');
   const [items, setItems] = useState<IntakeSubmission[] | null>(null);
   const [error, setError] = useState('');
@@ -40,8 +42,8 @@ export function Triage({ projectId, token }: { projectId: string; token: string 
   async function decide(s: IntakeSubmission, promote: boolean) {
     const title = s.title;
     const ok = promote
-      ? confirm(s.type === 'bug' ? t`Add “${title}” to the backlog as an unassigned bug?` : s.type === 'account_deletion' ? t`Add “${title}” to the backlog as an unassigned task? Deleting the account is up to you.` : t`Add “${title}” to the backlog as an unassigned feature?`)
-      : confirm(t`Dismiss “${title}”? It won't become a ticket.`);
+      ? await ask(s.type === 'bug' ? t`Add “${title}” to the backlog as an unassigned bug?` : s.type === 'account_deletion' ? t`Add “${title}” to the backlog as an unassigned task? Deleting the account is up to you.` : t`Add “${title}” to the backlog as an unassigned feature?`, { action: <Trans>Add to backlog</Trans>, destructive: false })
+      : await ask(t`Dismiss “${title}”? It won't become a ticket.`, { action: <Trans>Dismiss</Trans> });
     if (!ok) return;
     setBusy(s.id);
     setError('');

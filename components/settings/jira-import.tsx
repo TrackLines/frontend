@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { ImportStatus, importActions } from '@/components/settings/csv-import';
 import { ApiError, importsApi, jira, projects as projectsApi, teams as teamsApi, type ImportJob, type JiraConnection, type JiraProject, type Team } from '@/lib/api';
 import { dates } from '@/lib/i18n';
@@ -57,6 +58,7 @@ export function JiraImport() {
 // JiraConnectionPanel: the site, email and API token an import reads Jira with; once connected, whose
 // it is and when it's deleted, with Extend (30 more days) and Delete.
 export function JiraConnectionPanel({ conn, token, onChange }: { conn: JiraConnection | null; token: string; onChange: (c: JiraConnection | null) => void }) {
+  const ask = useConfirm();
   const { t, i18n } = useLingui();
   const { busy, error, act } = useAct();
   const [site, setSite] = useState('');
@@ -72,8 +74,8 @@ export function JiraConnectionPanel({ conn, token, onChange }: { conn: JiraConne
         {error && <p role="alert" className="text-destructive">{error}</p>}
         <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="outline" disabled={busy} onClick={() => void act(async () => onChange(await jira.extend(token)))}><Trans>Keep it 30 more days</Trans></Button>
-          <Button size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={() => {
-            if (window.confirm(t`Delete the Jira connection? Its API token is forgotten.`)) void act(async () => { await jira.disconnect(token); onChange(null); });
+          <Button size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={async () => {
+            if (await ask(t`Delete the Jira connection? Its API token is forgotten.`, { action: <Trans>Delete</Trans> })) void act(async () => { await jira.disconnect(token); onChange(null); });
           }}><Trans>Delete</Trans></Button>
         </div>
       </section>
@@ -105,6 +107,7 @@ export function JiraConnectionPanel({ conn, token, onChange }: { conn: JiraConne
 
 // JiraPicker: which Jira projects to import, the preview (with prefixes and teams to choose), and the run.
 function JiraPicker({ token }: { token: string }) {
+  const ask = useConfirm();
   const { t } = useLingui();
   const { busy, error, act } = useAct();
   const [list, setList] = useState<JiraProject[] | null>(null);
@@ -159,7 +162,7 @@ function JiraPicker({ token }: { token: string }) {
       )}
       {job && <ImportStatus job={job} busy={busy} summary={false} blocked={stale || (job.problems?.length ?? 0) > 0}
         onRun={() => void act(async () => setJob(await importsApi.run(job.id, token)))}
-        {...importActions(job, token, act, setJob, t`Scrap this import? Everything it made is deleted.`)} />}
+        {...importActions(job, token, act, setJob, () => ask(t`Scrap this import? Everything it made is deleted.`, { action: <Trans>Scrap</Trans> }))} />}
     </div>
   );
 }

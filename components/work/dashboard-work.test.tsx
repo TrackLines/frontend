@@ -41,6 +41,10 @@ test('loading and failed keep the cards', () => {
   const loading = renderToStaticMarkup(<DashboardWorkView assigned={null} created={null} mentioned={null} people={[]} />);
   expect(loading).toContain('Loading…');
   expect(renderToStaticMarkup(<DashboardWorkView assigned="failed" created={[]} mentioned={[]} people={[]} />)).toContain('role="alert"');
+  // TL-920: a failed list offers Try again, not "refresh the page"
+  const failed = renderToStaticMarkup(<DashboardWorkView assigned="failed" created={[]} mentioned={[]} people={[]} onRetry={() => {}} />);
+  expect(failed).toContain('Try again');
+  expect(failed).not.toContain('refresh');
 });
 
 test('a tab that shows only some of my tickets says how many there are, and links to them all (TL-548)', () => {

@@ -1,5 +1,6 @@
 'use client';
 
+import type { I18n } from '@lingui/core';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useState } from 'react';
 import { CopyIcon, DownloadIcon, FileTextIcon, PrinterIcon } from 'lucide-react';
@@ -54,10 +55,19 @@ export function Export({ markdown: get, file }: { markdown: () => Promise<string
   );
 }
 
+// rangeDays: a report period's yyyy-mm-dd ends as dates in the reader's language. The strings are days,
+// not instants, so they're read and shown as UTC and can't slip a day in another time zone.
+export function rangeDays(i18n: I18n, range: Range): Range {
+  const day = dates(i18n, { dateStyle: 'medium', timeZone: 'UTC' });
+  const show = (d: string) => { const at = new Date(`${d}T00:00:00Z`); return Number.isNaN(at.getTime()) ? d : day.format(at); };
+  return { from: show(range.from), to: show(range.to) };
+}
+
 // PrintCover: the PDF's first page, only in print: the logo, what the report covers and when it was made.
 export function PrintCover({ title, kind, range, heading, generated = new Date() }: { title: string; kind: string; range: Range; heading?: string; generated?: Date }) {
   const { i18n } = useLingui();
   const when = dates(i18n, { dateStyle: 'long', timeStyle: 'short' }).format(generated);
+  const shown = rangeDays(i18n, range);
   return (
     <section className="hidden min-h-[80vh] flex-col justify-center gap-6 break-after-page print:flex" data-print-cover>
       {/* eslint-disable-next-line @next/next/no-img-element -- a plain img prints reliably */}
@@ -66,7 +76,7 @@ export function PrintCover({ title, kind, range, heading, generated = new Date()
         <p className="text-sm font-bold tracking-[.14em] uppercase">{heading ?? <Trans>Sprint report · {kind}</Trans>}</p>
         <h1 className="mt-2 text-5xl font-bold tracking-tight">{title}</h1>
       </div>
-      <p className="text-lg"><Trans>{range.from} to {range.to}</Trans></p>
+      <p className="text-lg"><Trans>{shown.from} to {shown.to}</Trans></p>
       <p className="text-sm text-muted-foreground"><Trans>Generated {when} by TrackLin.es</Trans></p>
     </section>
   );

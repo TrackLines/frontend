@@ -25,8 +25,7 @@ export default function FileCleanupPage() {
       setFailed(err instanceof ApiError && err.status === 403 ? t`Only organization admins can see the file clean-up.` : t`Couldn’t load the file clean-up. Please refresh to try again.`));
   }, [loaded]); // load once; token refreshes must not refetch
 
-  if (failed) return <p className="p-8 text-destructive" role="alert">{failed}</p>;
-  if (!report || !token) return <ListPageSkeleton label={t`Loading file clean-up…`} sections={2} />;
+  if (!failed && (!report || !token)) return <ListPageSkeleton label={t`Loading file clean-up…`} sections={2} />;
 
   async function keep(id: string) {
     setError('');
@@ -45,8 +44,9 @@ export default function FileCleanupPage() {
       <p className="mt-2 mb-6 text-sm text-muted-foreground">
         <Trans>A year after a file is added, or last kept, it’s due for deletion. Keep any you still need, and they stay another year.</Trans>
       </p>
+      {failed && <p role="alert" className="text-sm text-destructive">{failed}</p>}
       {error && <p role="alert" className="mb-4 text-sm text-destructive">{error}</p>}
-      <FileCleanupView report={report} people={people} onKeep={keep} />
+      {report && <FileCleanupView report={report} people={people} onKeep={keep} />}
     </main>
   );
 }

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { render as renderToStaticMarkup } from '@/test/i18n';
 import { SHOW_AFTER, ScrollToTop, shouldShow } from './scroll-to-top';
 
 test('scroll to top shows only once you’ve scrolled down a long page, on every page (TL-412)', async () => {

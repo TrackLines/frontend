@@ -144,7 +144,7 @@ export function NotificationsBell() {
       <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon" className="relative" aria-label={count ? t`Notifications, ${count} unread` : t`Notifications`} />}>
         <BellIcon aria-hidden />
         {count > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-4 rounded-full bg-destructive px-1 text-center text-[10px] leading-4 font-medium text-white">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[1.125rem] rounded-full bg-red-600 px-1 text-center text-[11px] leading-[1.125rem] font-medium text-white">
             {count > 99 ? '99+' : count}
           </span>
         )}
@@ -200,7 +200,8 @@ export function NotificationsList({ items, people, failed, unread, showRead = fa
               <li key={n.id} data-urgent={n.urgent && !n.read_at ? '' : undefined}
                 className={`group flex items-start hover:bg-muted ${n.urgent && !n.read_at ? 'bg-amber-50 dark:bg-amber-950/40' : ''}`}>
                 <button type="button" onClick={() => onOpen(n)} className={`flex min-w-0 flex-1 gap-2 py-2.5 pl-3 text-left text-sm ${n.read_at ? 'text-muted-foreground' : ''}`}>
-                  <span aria-label={n.read_at ? undefined : t`Unread`} className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? '' : 'bg-primary'}`} />
+                  <span aria-hidden className={`mt-1.5 size-2 shrink-0 rounded-full ${n.read_at ? '' : 'bg-primary'}`} />
+                  {!n.read_at && <span className="sr-only"><Trans>Unread</Trans></span>}
                   <NotificationIcon kind={n.kind} />
                   <span className="grid min-w-0 gap-0.5">
                     <span className="break-words">{notificationLine(i18n, n, people)}</span>

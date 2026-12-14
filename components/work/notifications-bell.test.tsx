@@ -26,7 +26,7 @@ test('the bell shows unread ones, with who did it and a clear button; read ones 
 test('showing read ones offers Clear read', () => {
   const html = view({ items: [n({}), read], unread: 1, showRead: true, onShowRead: () => {}, onClearRead: () => {} });
   expect(html).toContain('Claude finished TL-2: X, and it needs your review');
-  expect(html.match(/aria-label="Unread"/g)?.length).toBe(1);
+  expect(html.match(/<span class="sr-only">Unread<\/span>/g)?.length).toBe(1); // screen-reader text, not an aria-label on a span (TL-921)
   expect(html).toContain('Hide read');
   expect(html).toContain('Clear read');
 });

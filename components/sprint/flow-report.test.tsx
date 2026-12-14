@@ -18,7 +18,7 @@ test('the flow report: a print cover, headlines, every chart and the Export menu
   const html = render(<FlowReport board={board} flow={flow} token="t" />);
   for (const s of ['Flow report', 'Web Ops', 'Tickets done', 'Median cycle time', '2.0 days', '85th percentile', '5.4 days', 'Weekly throughput', 'Cycle time', 'aria-label="Open by column"', 'aria-label="Done by type"', '>Export<']) expect(html).toContain(s);
   expect(html).toContain('print:flex'); // the cover is print only
-  expect(html).toContain('2026-08-03 to'); // the period starts with the first week
+  expect(html).toContain('3 Aug 2026 to'); // the period starts with the first week, as a date in the reader's language (TL-920) // the period starts with the first week
 });
 
 test('donuts: open tickets by column (empty columns left out) and done by type', () => {

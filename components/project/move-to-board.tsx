@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ApiError, boards as boardsApi, plannedSprints, sprints, tickets, type Board, type PlannedSprint, type Velocity } from '@/lib/api';
 import { scaleValues, type EstimateScale } from '@/lib/board/estimates';
 import { fullness, moveTargets, overNote } from '@/lib/ticket/move-to-board';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 type Loaded = { board: Board; velocity?: Velocity; planned: PlannedSprint[] }; // no velocity: a kanban board
 
@@ -82,18 +83,20 @@ export function MoveToBoard({ ticket, boards, token, onMoved, onCancel, fromBoar
         <SelectTrigger aria-label={t`Board`} className="w-full"><SelectValue placeholder={t`Choose a board…`} /></SelectTrigger>
         <SelectContent>{boards.map((b) => <SelectItem key={b.id} value={b.id}>{b.name}</SelectItem>)}</SelectContent>
       </Select>
-      {boardId && !loaded && !error && <p className="text-muted-foreground"><Trans>Loading…</Trans></p>}
+      {boardId && !loaded && !error && <p role="status" className="text-muted-foreground"><Trans>Loading…</Trans></p>}
       {loaded && sprintBoard && targets.length === 0 && <p className="text-muted-foreground"><Trans>No sprint is open on this board: it goes to the first column.</Trans></p>}
       {targets.length > 0 && (
         <fieldset className="grid gap-2">
           <legend className="mb-1 font-medium"><Trans>Sprint</Trans></legend>
+          <RadioGroup value={targetId} onValueChange={(v) => setTargetId(String(v))}>
           {targets.map((x) => (
             <label key={x.id} className="flex items-center gap-2">
-              <input type="radio" name="move-target" value={x.id} checked={targetId === x.id} onChange={() => setTargetId(x.id)} />
+              <RadioGroupItem value={x.id} />
               <span>{x.label}</span>
               <span className={x.over ? 'text-destructive' : 'text-muted-foreground'}>{fullness(x, i18n)}</span>
             </label>
           ))}
+          </RadioGroup>
         </fieldset>
       )}
       {loaded && scale !== 'none' && (

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { CopyButton } from '@/components/common/copy-link';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { ApiError, googleChat, type ChatKind, type ChatSpace } from '@/lib/api';
 import { CHAT_KINDS } from '@/lib/org/google-chat';
 
@@ -24,6 +25,7 @@ export const CHAT_AVATAR_URL = 'https://tracklin.es/tracklines-github.png';
 // or the whole organization's. Admins set it up; everyone sees whether it is.
 export function GoogleChatSettings({ token, projectId, canManage }: { token: string; projectId?: string; canManage: boolean }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [space, setSpace] = useState<ChatSpace | null>(null);
   const [busy, setBusy] = useState('');
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -47,7 +49,7 @@ export function GoogleChatSettings({ token, projectId, canManage }: { token: str
     <GoogleChatView space={space} canManage={canManage} busy={busy} note={note} scope={projectId ? 'project' : 'organization'}
       onSave={(url, kinds) => run('save', () => googleChat.set({ project_id: projectId, url: url || undefined, kinds }, token), t`Saved.`, t`Couldn’t save. Please try again.`)}
       onTest={() => run('test', () => googleChat.test(token, projectId), t`Test message sent: check the space.`, t`Couldn’t send the test message.`)}
-      onRemove={() => confirm(t`Stop posting to this Google Chat space?`) && run('remove', () => googleChat.remove(token, projectId), t`Removed.`, t`Couldn’t remove it.`)} />
+      onRemove={async () => (await ask(t`Stop posting to this Google Chat space?`, { action: <Trans>Remove</Trans> })) && run('remove', () => googleChat.remove(token, projectId), t`Removed.`, t`Couldn’t remove it.`)} />
   );
 }
 

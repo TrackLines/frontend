@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
+import { msg } from '@lingui/core/macro';
 import { safeRedirect } from '@/lib/server/safe-redirect';
+import { serverI18n } from '@/lib/i18n/server-i18n';
 import { SignUp } from '@clerk/nextjs';
 
-export const metadata = { title: 'Create account | TrackLin.es' };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await serverI18n())._(msg`Create account · TrackLin.es`) };
+}
 
 type PageProps = { searchParams: Promise<{ redirect_url?: string | string[] }> };
 

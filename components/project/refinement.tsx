@@ -21,6 +21,8 @@ import { BacklogSortSelect } from './backlog-sort';
 import { TicketKey, ticketPath } from '@/components/ticket/ticket-key';
 import { Input } from '@/components/ui/input';
 import { GOAL_MAX } from '@/components/sprint/sprint-bar';
+import { useConfirm } from '@/components/common/confirm-dialog';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
 
 type Props = {
   projectId: string; boards: Board[]; token: string; onClose: () => void;
@@ -114,7 +116,7 @@ export function RefinementMode({ projectId, boards, token, onClose, version = 0,
       </div>
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {sprintBoards.length === 0 ? <p className="text-sm text-muted-foreground"><Trans>No sprint boards to plan for yet.</Trans></p>
-        : plans === null ? <p className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p> : (
+        : plans === null ? <ListSkeleton /> : (
         <div className="grid gap-6 md:grid-cols-2">
           <div className="grid content-start gap-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -186,6 +188,7 @@ export function PlannedSprintCard({ plan, scale, canManage, busy, token, act, on
   onOpen?: (ticket: Ticket) => void;
 }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const view = capacityView(plan.capacity, i18n);
   return (
     <div className="grid gap-3 rounded-lg border p-4 text-sm">
@@ -196,7 +199,7 @@ export function PlannedSprintCard({ plan, scale, canManage, busy, token, act, on
         {view.state === 'approved' && <Badge variant="secondary"><Trans>Approved</Trans></Badge>}
         {canManage && (
           <Button size="sm" variant="ghost" className="ml-auto text-muted-foreground" disabled={busy}
-            onClick={() => confirm(t`Remove planned sprint ${plan.number}? Its tickets go back to the backlog, unestimated.`) &&
+            onClick={async () => await ask(t`Remove planned sprint ${plan.number}? Its tickets go back to the backlog, unestimated.`, { action: <Trans>Remove</Trans> }) &&
               act(() => plannedSprints.remove(plan.id, token), t`Couldn’t remove the planned sprint. Please try again.`)}>
             <Trans>Remove</Trans>
           </Button>

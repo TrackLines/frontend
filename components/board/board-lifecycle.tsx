@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { ArchiveIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ApiError, boards, type Board } from '@/lib/api';
+import { useConfirm } from '@/components/common/confirm-dialog';
 
 // lifecycleAction: what can happen to a board. Never used → admins delete it; used → board managers
 // archive it (history kept); archived → restore.
@@ -18,6 +19,7 @@ export function lifecycleAction(board: Pick<Board, 'deletable' | 'archived_at'>,
 // BoardLifecycle: Delete or Archive in Edit board mode's settings strip.
 export function BoardLifecycle({ board, isAdmin, canManage, token }: { board: Board; isAdmin: boolean; canManage: boolean; token: string }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -27,8 +29,8 @@ export function BoardLifecycle({ board, isAdmin, canManage, token }: { board: Bo
   async function run() {
     const name = board.name;
     const ok = action === 'delete'
-      ? confirm(t`Delete “${name}”? It has never been used, so nothing is lost.`)
-      : confirm(t`Archive “${name}”? It leaves the project page but keeps its history, and you can restore it from Edit project → Archived boards.`);
+      ? await ask(t`Delete “${name}”? It has never been used, so nothing is lost.`, { action: <Trans>Delete board</Trans> })
+      : await ask(t`Archive “${name}”? It leaves the project page but keeps its history, and you can restore it from Edit project → Archived boards.`, { action: <Trans>Archive board</Trans>, destructive: false });
     if (!ok) return;
     setBusy(true);
     setError('');

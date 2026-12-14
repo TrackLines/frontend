@@ -23,6 +23,7 @@ import { canManageBoard } from '@/lib/board/board-access';
 import { devComplete, devCompleteOptions, dirty, draftOf, layout, layoutChanged, problem, settingsPatch, type Draft } from '@/lib/board/board-edit';
 import { SCALES, type EstimateScale } from '@/lib/board/estimates';
 import { useToken } from '@/lib/hooks/use-token';
+import { useConfirm } from '@/components/common/confirm-dialog';
 
 // EditBoardPage: /boards/<id>/edit (TL-470). The board's settings and its columns on their own page,
 // without its tickets. Nothing is saved until Save; Cancel (or leaving) drops the changes. The sprint's
@@ -33,6 +34,7 @@ export default function EditBoardPage() {
   const token = useToken();
   const { is } = useFlags();
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [board, setBoard] = useState<Board | null>(null);
   const [was, setWas] = useState<Draft | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -85,7 +87,7 @@ export default function EditBoardPage() {
     if (!draft || !was || !board) return;
     const why = problem(draft, i18n);
     if (why) return setError(why);
-    if (clearsEstimates && !confirm(t`Changing the estimate scale clears ${plural(estimated, { one: '# estimate', other: '# estimates' })} on open tickets. Save anyway?`)) return;
+    if (clearsEstimates && !(await ask(t`Changing the estimate scale clears ${plural(estimated, { one: '# estimate', other: '# estimates' })} on open tickets. Save anyway?`, { action: <Trans>Save anyway</Trans> }))) return;
     setSaving(true);
     setError('');
     try {
@@ -101,7 +103,7 @@ export default function EditBoardPage() {
       setSaving(false);
     }
   }
-  const leave = () => { if (!changed || confirm(t`Leave without saving your changes?`)) router.push(back); };
+  const leave = async () => { if (!changed || await ask(t`Leave without saving your changes?`, { action: <Trans>Leave</Trans> })) router.push(back); };
 
   const nameField = (
     <label className="grid gap-1.5 text-sm font-medium">

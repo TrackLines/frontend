@@ -5,6 +5,8 @@ import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { HelpItem } from '@/components/layout/help-bot';
 import { Pager } from '@/components/common/pager';
+import { ListSkeleton } from '@/components/layout/page-skeletons';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { useAct } from '@/components/settings/jira-import';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -53,6 +55,7 @@ const blank: HelpAnswerInput = { slug: '', question: { en: '' }, answer: { en: '
 
 // HelpEditor: the help panel's answers (TL-579): add, edit, reorder, publish and delete, in every language.
 export function HelpEditor() {
+  const ask = useConfirm();
   const token = useToken();
   const { t } = useLingui();
   const { busy, error, act } = useAct();
@@ -65,15 +68,15 @@ export function HelpEditor() {
     if (token) staff.help(token).then(setList, () => setFailed(true));
   }, [token !== null]);
   if (failed) return <p role="alert" className="text-sm text-destructive"><Trans>Couldn’t load the help answers.</Trans></p>;
-  if (!list || !token) return <p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>;
+  if (!list || !token) return <ListSkeleton />;
 
   const reorder = (i: number, by: -1 | 1) => act(async () => {
     const next = moved(list, i, by);
     await staff.orderHelp(next.map((a) => a.id), token);
     setList(next);
   });
-  const remove = (a: HelpAnswer) => {
-    if (window.confirm(t`Delete “${a.question.en}”? It’s gone from the help panel at once.`)) {
+  const remove = async (a: HelpAnswer) => {
+    if (await ask(t`Delete “${a.question.en}”? It’s gone from the help panel at once.`, { action: <Trans>Delete</Trans> })) {
       void act(async () => { await staff.deleteHelp(a.id, token); setList(list.filter((x) => x.id !== a.id)); });
     }
   };
@@ -126,8 +129,8 @@ export function HelpList({ items, total, reorder, busy, onMove, onEdit, onDelete
           <li key={a.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
             {reorder && (
               <div className="flex flex-col">
-                <Button size="icon-xs" variant="ghost" aria-label={t`Move up`} disabled={busy || i === 0} onClick={() => onMove(i, -1)}><ArrowUpIcon /></Button>
-                <Button size="icon-xs" variant="ghost" aria-label={t`Move down`} disabled={busy || i === total - 1} onClick={() => onMove(i, 1)}><ArrowDownIcon /></Button>
+                <Button size="icon-sm" variant="ghost" aria-label={t`Move up`} disabled={busy || i === 0} onClick={() => onMove(i, -1)}><ArrowUpIcon /></Button>
+                <Button size="icon-sm" variant="ghost" aria-label={t`Move down`} disabled={busy || i === total - 1} onClick={() => onMove(i, 1)}><ArrowDownIcon /></Button>
               </div>
             )}
             <div className="grid min-w-0 flex-1 gap-1">

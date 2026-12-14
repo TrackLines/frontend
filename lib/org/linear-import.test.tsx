@@ -1,5 +1,9 @@
 import { afterEach, expect, test } from 'bun:test';
-import { render } from '@/test/i18n';
+import { render as renderI18n } from '@/test/i18n';
+import { ConfirmProvider } from '@/components/common/confirm-dialog';
+
+// the connection panel asks before deleting, so it needs the app's ConfirmProvider (TL-919)
+const render = (node: React.ReactNode) => renderI18n(<ConfirmProvider>{node}</ConfirmProvider>);
 import { linear, type ImportJob, type LinearConnection } from '../api';
 import { LINEAR_KEYS, LinearConnectionPanel } from '@/components/settings/linear-import';
 import { ImportPreview } from '@/components/settings/jira-import';

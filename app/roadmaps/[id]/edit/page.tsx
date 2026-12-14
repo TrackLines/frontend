@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { ApiError, roadmaps, type Roadmap, type Visibility } from '@/lib/api';
 import { useIsAdmin } from '@/lib/hooks/use-is-admin';
 import { useToken } from '@/lib/hooks/use-token';
+import { useConfirm } from '@/components/common/confirm-dialog';
 
 export default function EditRoadmapPage() {
   const { t } = useLingui();
@@ -117,12 +118,13 @@ function Details({ roadmap, token, onSaved, canPublish }: { roadmap: Roadmap; to
 
 function DangerZone({ roadmap, token }: { roadmap: Roadmap; token: string }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function remove() {
     const name = roadmap.title;
-    if (!confirm(t`Delete “${name}”? Its link stops working for everyone.`)) return;
+    if (!(await ask(t`Delete “${name}”? Its link stops working for everyone.`, { action: <Trans>Delete</Trans> }))) return;
     setBusy(true);
     try {
       await roadmaps.remove(roadmap.id, token);

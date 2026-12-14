@@ -4,6 +4,7 @@ import { ListPageSkeleton } from '@/components/layout/page-skeletons';
 import Link from 'next/link';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState, type FormEvent } from 'react';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ApiError, billing, invitations, organization, teams as teamApi, type Invitation } from '@/lib/api';
 import { useToken } from '@/lib/hooks/use-token';
-import { OutcomeNote, ReceivedInvitations, TeamEditor } from '@/components/settings/organization';
+import { INVITE_SCOPE, INVITE_STATUS, OutcomeNote, ReceivedInvitations, TeamEditor } from '@/components/settings/organization';
 import { adminSource, fetchOrganization, type OrganizationData, inviteInput, memberCount, inviteReady, memberName, personIn, saveError, sectionOf, targetName, type Outcome } from '@/lib/org/organization-settings';
 import { dates } from '@/lib/i18n';
 
@@ -21,6 +22,7 @@ const NO_TARGET = '__none';
 export default function OrganizationSettingsPage() {
   const token = useToken();
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [data, setData] = useState<OrganizationData | null>(null);
   const [receivedInvites, setReceivedInvites] = useState<Invitation[]>([]);
   const [sentInvites, setSentInvites] = useState<Invitation[] | null>(null); // null while loading
@@ -68,6 +70,13 @@ export default function OrganizationSettingsPage() {
 
   const person = (userId: string) => personIn(data?.members ?? [], userId);
 
+  // toggleAdmin: making an admin is immediate; removing one asks first (TL-919).
+  async function toggleAdmin(userId: string, isAdmin: boolean) {
+    const who = person(userId);
+    if (isAdmin && !(await ask(t`Remove ${who} as an organization admin? They can no longer manage members, teams or billing.`, { action: <Trans>Remove admin</Trans> }))) return;
+    void run(`admin:${userId}`, () => isAdmin ? organization.revokeAdmin(userId, token!) : organization.grantAdmin(userId, token!), isAdmin ? t`Organization admin removed.` : t`Organization admin assigned.`);
+  }
+
   async function createTeam(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (await run('create-team', () => teamApi.create(newTeamName, newTeamDescription, token!), t`Team created.`)) {
@@ -113,7 +122,7 @@ export default function OrganizationSettingsPage() {
                   {administrators.has(member.user_id) && <Badge variant="secondary"><Trans>Admin</Trans></Badge>}
                   {leaderOf.map(({ team }) => <Badge key={team.id} variant="outline"><Trans>{team.name} leader</Trans></Badge>)}
                   {teams.filter(({ members }) => !members.some((item) => item.user_id === member.user_id && item.leader)).map(({ team }) => <Badge key={team.id} variant="outline">{team.name}</Badge>)}
-                  {data.isAdmin && <Button size="xs" variant="ghost" disabled={busy.includes(`admin:${member.user_id}`)} onClick={() => void run(`admin:${member.user_id}`, () => administrators.has(member.user_id) ? organization.revokeAdmin(member.user_id, token) : organization.grantAdmin(member.user_id, token), administrators.has(member.user_id) ? t`Organization admin removed.` : t`Organization admin assigned.`)}>{administrators.has(member.user_id) ? <Trans>Remove admin</Trans> : <Trans>Make admin</Trans>}</Button>}
+                  {data.isAdmin && <Button size="sm" variant="ghost" disabled={busy.includes(`admin:${member.user_id}`)} onClick={() => void toggleAdmin(member.user_id, administrators.has(member.user_id))}>{administrators.has(member.user_id) ? <Trans>Remove admin</Trans> : <Trans>Make admin</Trans>}</Button>}
                 </div>
               </li>;
             })}
@@ -159,8 +168,8 @@ export default function OrganizationSettingsPage() {
           <h3 className="mb-2 font-medium"><Trans>Invitations</Trans></h3>
           {sentInvites === null ? <Skeleton role="status" aria-label={t`Loading invitations…`} className="h-12 w-full" /> : sentInvites.length === 0 ? <p className="text-sm text-muted-foreground"><Trans>No invitations yet.</Trans></p> : <ul className="divide-y">
             {sentInvites.map((invite) => <li key={invite.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-              <div><p className="font-medium">{invite.email_address}</p><p className="text-muted-foreground">{invite.scope}{invite.target_id ? ` · ${targetName(i18n, data.teams.map(({ team }) => team), data.projects, invite)}` : ''} · <Trans>expires {dates(i18n, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(invite.expires_at))}</Trans></p></div>
-              <div className="flex items-center gap-2"><Badge variant={invite.status === 'pending' ? 'secondary' : 'outline'}>{invite.status}</Badge>
+              <div><p className="font-medium">{invite.email_address}</p><p className="flex flex-wrap gap-x-3 text-muted-foreground"><span>{i18n._(INVITE_SCOPE[invite.scope])}</span>{invite.target_id && <span>{targetName(i18n, data.teams.map(({ team }) => team), data.projects, invite)}</span>}<span><Trans>expires {dates(i18n, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(invite.expires_at))}</Trans></span></p></div>
+              <div className="flex items-center gap-2"><Badge variant={invite.status === 'pending' ? 'secondary' : 'outline'}>{i18n._(INVITE_STATUS[invite.status])}</Badge>
                 {invite.status === 'pending' && <Button size="sm" variant="outline" disabled={busy === `revoke:${invite.id}`} onClick={() => void run(`revoke:${invite.id}`, () => invitations.revoke(invite.id, token), t`Invitation revoked.`)}><Trans>Revoke</Trans></Button>}
                 {invite.accept_url && <a className="text-xs underline" href={invite.accept_url} target="_blank" rel="noreferrer"><Trans>Open invite</Trans></a>}
               </div>
@@ -171,7 +180,7 @@ export default function OrganizationSettingsPage() {
 
       {data.isAdmin && <section className={`${card} mt-6`}>
         <h2 className="text-lg font-semibold"><Trans>Organization admins</Trans></h2><p className="mb-3 text-sm text-muted-foreground"><Trans>The organization creator starts as its first admin.</Trans></p>
-        <ul className="divide-y">{data.admins.map((admin) => <li key={admin.user_id} className="py-2 text-sm">{person(admin.user_id)} <span className="text-muted-foreground">· {adminSource(i18n, admin.granted_by, person)}</span></li>)}</ul>
+        <ul className="divide-y">{data.admins.map((admin) => <li key={admin.user_id} className="flex flex-wrap gap-x-3 py-2 text-sm"><span>{person(admin.user_id)}</span><span className="text-muted-foreground">{adminSource(i18n, admin.granted_by, person)}</span></li>)}</ul>
       </section>}
     </main>
   );

@@ -7,6 +7,8 @@ import Link from 'next/link';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { ListPageSkeleton } from '@/components/layout/page-skeletons';
 import { AGENTS, McpInstructions } from '@/components/settings/mcp-connect';
+import { useConfirm } from '@/components/common/confirm-dialog';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -214,7 +216,7 @@ export function FreshKey({ fresh, copied, onCopy, onSetup }: { fresh: FreshKeyIn
   const kind = { ai: t`AI key`, service: t`Service key`, personal: t`Personal key` }[fresh.kind];
   return (
     <div role="status" className="rounded-xl border border-primary/40 bg-primary/5 p-4">
-      <p className="mb-2 font-medium"><Trans>{kind} for “{fresh.name}” — copy it now, it won&apos;t be shown again.</Trans></p>
+      <p className="mb-2 font-medium"><Trans>{kind} for “{fresh.name}”. Copy it now: it won&apos;t be shown again.</Trans></p>
       <div className="flex flex-wrap items-center gap-2">
         <code className="min-w-0 flex-1 overflow-x-auto rounded bg-background px-2 py-1.5 text-sm">{fresh.key}</code>
         <Button size="sm" onClick={onCopy}>{copied ? <Trans>Copied</Trans> : <Trans>Copy</Trans>}</Button>
@@ -267,8 +269,8 @@ export function ApiKeyList({ list, onRevoke, empty }: { list: ApiKey[]; onRevoke
       {list.map((k) => (
         <li key={k.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 p-4">
           <span className="font-medium" title={k.client ? t`Recorded as ${k.name}` : undefined}>{k.display ?? k.name}</span>
-          <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">{i18n._(KIND_LABEL[k.kind])}</span>
-          {k.read_only && <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground"><Trans>Read only</Trans></span>}
+          <Badge variant="outline" className="text-muted-foreground">{i18n._(KIND_LABEL[k.kind])}</Badge>
+          {k.read_only && <Badge variant="outline" className="text-muted-foreground"><Trans>Read only</Trans></Badge>}
           <code className="text-sm text-muted-foreground">{k.prefix}…</code>
           <span className="text-sm text-muted-foreground">{k.last_used_at ? <Trans>last used {dates(i18n, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(k.last_used_at))}</Trans> : <Trans>never used</Trans>}</span>
           {(() => {
@@ -288,8 +290,10 @@ export function ApiKeyList({ list, onRevoke, empty }: { list: ApiKey[]; onRevoke
 // can make and revoke, all of them by default (TL-462: only admins manage service keys).
 export function ApiKeysManager({ token, kinds, manage = kinds, back, intro }: { token: string; kinds: ApiKeyKind[]; manage?: ApiKeyKind[]; back: { href: string; label: string }; intro: ReactNode }) {
   const { t } = useLingui();
+  const ask = useConfirm();
   const [list, setList] = useState<ApiKey[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
   const [fresh, setFresh] = useState<FreshKeyInfo | null>(null); // shown once
   const [setupOpen, setSetupOpen] = useState(false);
@@ -297,26 +301,35 @@ export function ApiKeysManager({ token, kinds, manage = kinds, back, intro }: { 
   const [tab, setTab] = useState<ApiKeyKind>(kinds[0]);
   useEffect(() => { apiKeys.list(token).then(setList, () => setFailed(true)); }, []); // load once; token refreshes must not refetch
 
-  if (failed) return <p className="p-8 text-destructive" role="alert"><Trans>Couldn&apos;t load your API keys. Please refresh to try again.</Trans></p>;
+  const heading = (action: boolean) => (
+    <div>
+      <Link href={back.href} className="text-sm text-muted-foreground hover:underline">← {back.label}</Link>
+      <header className="mt-2 flex items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold tracking-tight"><Trans>API keys</Trans></h1>
+        {action && manage.length > 0 && <Button onClick={() => setCreating(true)}><Trans>New key</Trans></Button>}
+      </header>
+    </div>
+  );
+  if (failed) return <main className="mx-auto grid max-w-6xl gap-6 px-6 py-10">{heading(false)}<p className="text-sm text-destructive" role="alert"><Trans>Couldn&apos;t load your API keys. Please refresh to try again.</Trans></p></main>;
   if (!list) return <ListPageSkeleton label={t`Loading API keys…`} action />;
 
   async function revoke(k: ApiKey) {
     const name = k.display ?? k.name;
-    if (!confirm(t`Revoke "${name}"? Anything using it stops working immediately.`)) return;
-    await apiKeys.revoke(k.id, token);
-    setList((l) => l && l.filter((x) => x.id !== k.id));
+    if (!(await ask(t`Revoke "${name}"? Anything using it stops working immediately.`, { action: <Trans>Revoke</Trans> }))) return;
+    setError('');
+    try {
+      await apiKeys.revoke(k.id, token);
+      setList((l) => l && l.filter((x) => x.id !== k.id));
+    } catch {
+      setError(t`Couldn’t revoke "${name}". Please try again.`);
+    }
   }
 
   return (
     <main className="mx-auto grid max-w-6xl gap-6 px-6 py-10">
-      <div>
-        <Link href={back.href} className="text-sm text-muted-foreground hover:underline">← {back.label}</Link>
-        <header className="mt-2 flex items-center justify-between gap-4">
-          <h1 className="text-3xl font-bold tracking-tight"><Trans>API keys</Trans></h1>
-          {manage.length > 0 && <Button onClick={() => setCreating(true)}><Trans>New key</Trans></Button>}
-        </header>
-      </div>
+      {heading(true)}
       <p className="text-muted-foreground">{intro}</p>
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {fresh && <FreshKey fresh={fresh} copied={copied} onCopy={() => navigator.clipboard.writeText(fresh.key).then(() => setCopied(true))} onSetup={() => setSetupOpen(true)} />}
       <ApiKeyTabs list={list} tab={tab} onTab={setTab} onRevoke={(k) => void revoke(k)} kinds={kinds} manage={manage} />
       {fresh?.kind === 'ai' && <SetupDialog fresh={fresh} open={setupOpen} onOpenChange={setSetupOpen} />}

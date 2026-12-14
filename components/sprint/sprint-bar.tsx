@@ -16,6 +16,7 @@ import { EllipsisIcon } from 'lucide-react';
 import { PastSprints } from './past-sprints';
 import { ImportReview } from '../board/import-review';
 import { dates } from '@/lib/i18n';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 type Props = { board: Board; token: string; canManage: boolean; editMode?: boolean; onChanged: () => void };
 
@@ -134,14 +135,15 @@ function StartDialog({ open, onOpenChange, boardId, token, onStarted }: {
           </DialogHeader>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium"><Trans>Length</Trans></legend>
+            <RadioGroup value={String(choice)} onValueChange={(v) => setChoice(v === 'custom' ? 'custom' : Number(v))}>
             {LENGTH_PRESETS.map((p) => (
               <label key={p.days} className="flex items-center gap-2">
-                <input type="radio" name="length" checked={choice === p.days} onChange={() => setChoice(p.days)} className="accent-primary" />
+                <RadioGroupItem value={String(p.days)} />
                 {i18n._(p.label)}
               </label>
             ))}
             <label className="flex flex-wrap items-center gap-2">
-              <input type="radio" name="length" checked={choice === 'custom'} onChange={() => setChoice('custom')} className="accent-primary" />
+              <RadioGroupItem value="custom" />
               <Trans>Ends on</Trans>
               <Input
                 type="date" value={endDate} aria-label={t`Sprint end date`}
@@ -150,6 +152,7 @@ function StartDialog({ open, onOpenChange, boardId, token, onStarted }: {
               />
               {choice === 'custom' && valid && <span className="text-muted-foreground"><Plural value={days} one="# day" other="# days" /></span>}
             </label>
+            </RadioGroup>
           </fieldset>
           <GoalField value={goal} onChange={setGoal} />
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
@@ -201,8 +204,9 @@ function ChangeLengthDialog({ open, onOpenChange, sprint, token, onChanged }: {
           </DialogHeader>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium"><Trans>Length</Trans></legend>
+            <RadioGroup value={mode} onValueChange={(v) => setMode(v as 'days' | 'date')}>
             <label className="flex flex-wrap items-center gap-2">
-              <input type="radio" name="length-mode" checked={mode === 'days'} onChange={() => setMode('days')} className="accent-primary" />
+              <RadioGroupItem value="days" />
               <Input
                 type="number" min={1} max={365} value={days} aria-label={t`Length in days`} className="h-8 w-24"
                 onFocus={() => setMode('days')} onChange={(e) => { setMode('days'); setDays(e.target.value); }}
@@ -210,7 +214,7 @@ function ChangeLengthDialog({ open, onOpenChange, sprint, token, onChanged }: {
               <Trans>days</Trans>
             </label>
             <label className="flex flex-wrap items-center gap-2">
-              <input type="radio" name="length-mode" checked={mode === 'date'} onChange={() => setMode('date')} className="accent-primary" />
+              <RadioGroupItem value="date" />
               <Trans>Ends on</Trans>
               <Input
                 type="date" value={endDate} aria-label={t`Sprint end date`} className="h-8 w-auto"
@@ -219,6 +223,7 @@ function ChangeLengthDialog({ open, onOpenChange, sprint, token, onChanged }: {
               />
               {mode === 'date' && valid && <span className="text-muted-foreground"><Plural value={length} one="# day" other="# days" /></span>}
             </label>
+            </RadioGroup>
           </fieldset>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <DialogFooter>

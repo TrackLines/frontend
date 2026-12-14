@@ -42,6 +42,7 @@ import { parseLabels, parsePriorities, PriorityFilter, ticketFilterQuery } from 
 import { EpicFilter, epicQuery, parseEpic } from '@/components/board/epic-filter';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { TicketKey, ticketPath } from '@/components/ticket/ticket-key';
+import { useConfirm } from '@/components/common/confirm-dialog';
 
 type Props = { projectId: string; boards: Board[]; token: string };
 
@@ -50,6 +51,7 @@ const PER_PAGE = 10;
 // Backlog: tickets in the project that aren't on any board or sprint yet (e.g. triaged bugs).
 export function Backlog({ projectId, boards, token }: Props) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const searchParams = useSearchParams();
   const router = useRouter();
   const [data, setData] = useCachedState<BacklogPage>(`backlog-page:${projectId}`); // instant on revisit, refreshed on mount
@@ -193,7 +195,7 @@ export function Backlog({ projectId, boards, token }: Props) {
   }
 
   async function remove(tk: BacklogTicket) {
-    if (!confirm(t`Delete “${tk.title}”?`)) return;
+    if (!(await ask(t`Delete “${tk.title}”?`, { action: <Trans>Delete</Trans> }))) return;
     setBusy(tk.id);
     try {
       await tickets.remove(tk.id, token);
@@ -388,14 +390,20 @@ function AddDialog({ open, onOpenChange, projectId, token, onAdd }: {
           </DialogHeader>
           <TypePicker value={type} onChange={setType} />
           <LabelDrawer projectId={projectId} token={token} labels={labels} onChange={setLabels} disabled={saving} />
-          <Input data-guide="backlog-title" autoFocus required maxLength={200} placeholder={t`What's wrong / what's needed?`} value={title} onChange={(e) => setTitle(e.target.value)} />
+          <label className="grid gap-1.5 text-sm font-medium">
+            <Trans>Title</Trans>
+            <Input data-guide="backlog-title" autoFocus required maxLength={200} placeholder={t`What's wrong / what's needed?`} value={title} onChange={(e) => setTitle(e.target.value)} />
+          </label>
           <SimilarTickets suggestions={similar} description={description} />
-          <MarkdownTextarea
-            placeholder={t`Details, steps to reproduce… (optional)`}
-            value={description}
-            mentions={token}
-            onChange={(e) => setDescription(e.target.value)}
-          />
+          <label className="grid min-w-0 grid-cols-1 gap-1.5 text-sm font-medium">
+            <span><Trans>Details <span className="font-normal text-muted-foreground">(optional, Markdown supported)</span></Trans></span>
+            <MarkdownTextarea
+              placeholder={t`Steps to reproduce, links, context…`}
+              value={description}
+              mentions={token}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </label>
           <PendingAttachments files={files} onChange={setFiles} projectId={projectId} />
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <DialogFooter>

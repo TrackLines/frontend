@@ -4,6 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { ImportStatus, importActions } from '@/components/settings/csv-import';
 import { ImportPreview, useAct } from '@/components/settings/jira-import';
 import { importsApi, linear, projects as projectsApi, teams as teamsApi, type ImportJob, type LinearConnection, type Team } from '@/lib/api';
@@ -35,6 +36,7 @@ export function LinearImport() {
 // LinearConnectionPanel: the personal API key; once connected, the workspace, whose key, when it's
 // deleted, with Extend (30 more days) and Delete.
 export function LinearConnectionPanel({ conn, token, onChange }: { conn: LinearConnection | null; token: string; onChange: (c: LinearConnection | null) => void }) {
+  const ask = useConfirm();
   const { t, i18n } = useLingui();
   const { busy, error, act } = useAct();
   const [key, setKey] = useState('');
@@ -48,8 +50,8 @@ export function LinearConnectionPanel({ conn, token, onChange }: { conn: LinearC
         {error && <p role="alert" className="text-destructive">{error}</p>}
         <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="outline" disabled={busy} onClick={() => void act(async () => onChange(await linear.extend(token)))}><Trans>Keep it 30 more days</Trans></Button>
-          <Button size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={() => {
-            if (window.confirm(t`Delete the Linear connection? Its API key is forgotten.`)) void act(async () => { await linear.disconnect(token); onChange(null); });
+          <Button size="sm" variant="ghost" className="text-destructive" disabled={busy} onClick={async () => {
+            if (await ask(t`Delete the Linear connection? Its API key is forgotten.`, { action: <Trans>Delete</Trans> })) void act(async () => { await linear.disconnect(token); onChange(null); });
           }}><Trans>Delete</Trans></Button>
         </div>
       </section>
@@ -76,6 +78,7 @@ const WORKSPACE = 'workspace'; // the one project's key in the preview's prefix 
 
 // LinearPicker: the whole workspace in one go: preview (prefix, teams), import, follow, scrap.
 function LinearPicker({ token, workspace }: { token: string; workspace: string }) {
+  const ask = useConfirm();
   const { t } = useLingui();
   const { busy, error, act } = useAct();
   const [teamList, setTeamList] = useState<Team[]>([]);
@@ -113,7 +116,7 @@ function LinearPicker({ token, workspace }: { token: string; workspace: string }
       )}
       {job && <ImportStatus job={job} busy={busy} summary={false} blocked={stale || (job.problems?.length ?? 0) > 0}
         onRun={() => void act(async () => setJob(await importsApi.run(job.id, token)))}
-        {...importActions(job, token, act, setJob, t`Scrap this import? Everything it made is deleted.`)} />}
+        {...importActions(job, token, act, setJob, () => ask(t`Scrap this import? Everything it made is deleted.`, { action: <Trans>Scrap</Trans> }))} />}
     </div>
   );
 }

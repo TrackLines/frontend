@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useConfirm } from '@/components/common/confirm-dialog';
 import { GoogleCalendarSettings } from '@/components/settings/google-calendar';
 import { GoogleChatSettings } from '@/components/settings/google-chat';
 import { FlagsSettings } from '@/components/flags/flags';
@@ -50,8 +51,8 @@ export function IntegrationsSettings({ token }: { token: string }) {
             {tab.items.map((item) => item === 'flags' ? <FlagsSettings key={item} token={token} canManage={admin === true} />
               : item === 'google-calendar' ? <GoogleCalendarSettings key={item} token={token} canManage={admin === true} />
               : item === 'google-chat' ? (
-              <section key={item} aria-label="Google Chat" className="grid gap-3 rounded-xl border p-5">
-                <h2 className="text-lg font-semibold">Google Chat</h2>
+              <section key={item} aria-labelledby="google-chat-heading" className="grid gap-3 rounded-xl border p-5">
+                <h2 id="google-chat-heading" className="text-lg font-semibold">Google Chat</h2>
                 <p className="text-sm text-muted-foreground"><Trans>Post notifications for every project into one Google Chat space. A project can have its own space too, under Edit project.</Trans></p>
                 <GoogleChatSettings token={token} canManage={admin === true} />
               </section>
@@ -65,6 +66,7 @@ export function IntegrationsSettings({ token }: { token: string }) {
 
 function ProviderCard({ provider, token, canManage }: { provider: IntegrationProvider; token: string; canManage: boolean }) {
   const { t, i18n } = useLingui();
+  const ask = useConfirm();
   const [status, setStatus] = useState<IntegrationStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -93,9 +95,9 @@ function ProviderCard({ provider, token, canManage }: { provider: IntegrationPro
     window.location.assign(url); // the provider sends the admin back to /settings/integrations/<provider>
   }, t`Couldn’t start connecting ${name}.`);
   // GitHub: one account at a time (installation); its repos' PRs stop linking until it's connected again
-  const disconnect = (installation?: string, account?: string) => confirm(account
+  const disconnect = async (installation?: string, account?: string) => (await ask(account
     ? t`Disconnect the GitHub account ${account}? Pull requests from its repositories stop linking to tickets until it's connected again.`
-    : t`Disconnect ${name}? Its details stop showing until it's connected again.`) &&
+    : t`Disconnect ${name}? Its details stop showing until it's connected again.`, { action: <Trans>Disconnect</Trans> })) &&
     run(() => integrations.disconnect(provider, token, installation), t`Couldn’t disconnect ${account ?? name}.`);
 
   return (
@@ -118,9 +120,9 @@ export function ProviderCardView({ provider, status, canManage, busy, error, onC
   // GitHub connects several accounts (TL-281): each project links repos from whichever owns them
   const accounts = provider === 'github' ? status?.accounts ?? [] : [];
   return (
-    <section data-guide={provider === 'github' && status !== null ? 'github-integration' : undefined} aria-label={name} className="grid gap-3 rounded-xl border p-5">
+    <section data-guide={provider === 'github' && status !== null ? 'github-integration' : undefined} aria-labelledby={`${provider}-heading`} className="grid gap-3 rounded-xl border p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-semibold">{name}</h2>
+        <h2 id={`${provider}-heading`} className="text-lg font-semibold">{name}</h2>
         {status === null ? <Badge variant="secondary"><Trans>Checking…</Trans></Badge>
           : status.connected ? <Badge>{accounts.length === 0 && status.account ? <Trans>Connected as {status.account}</Trans> : <Trans>Connected</Trans>}</Badge>
           : <Badge variant="outline"><Trans>Not connected</Trans></Badge>}

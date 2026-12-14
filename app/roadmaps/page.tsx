@@ -10,6 +10,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { projects, roadmaps, type Project, type Roadmap } from '@/lib/api';
 import { useIsAdmin } from '@/lib/hooks/use-is-admin';
 import { useToken } from '@/lib/hooks/use-token';
+import { useConfirm } from '@/components/common/confirm-dialog';
 
 type RoadmapEntry = { roadmap: Roadmap; project?: Project };
 
@@ -17,6 +18,7 @@ const PER_PAGE = 10; // ponytail: pages in the browser; the list is the org's ro
 
 export default function RoadmapsPage() {
   const { t } = useLingui();
+  const ask = useConfirm();
   const token = useToken();
   const [entries, setEntries] = useState<RoadmapEntry[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -40,7 +42,7 @@ export default function RoadmapsPage() {
 
   async function remove(roadmap: Roadmap) {
     const name = roadmap.title;
-    if (!token || !confirm(t`Delete “${name}”? Its link stops working for everyone.`)) return;
+    if (!token || !(await ask(t`Delete “${name}”? Its link stops working for everyone.`, { action: <Trans>Delete</Trans> }))) return;
     setDeletingId(roadmap.id);
     setDeleteError('');
     try {

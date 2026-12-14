@@ -14,7 +14,7 @@ const html = (s: SystemStats | null, failed = false) => render(<StatsView stats=
 test('the stat tiles, with what was added in the last day and week (TL-578)', () => {
   const out = html(stats);
   for (const s of ['Organizations', '>12<', '+1 in 24 hours · +3 in 7 days', 'Free 9 · Pro 2 · Enterprise 1', '>1,234<',
-    '4 archived', '4,100 done · 1,100 open', '15.4 MB stored', 'ai 7 · service 2', '>9<', '11 open sprints', '1 live sessions', '2.3 GB']) {
+    '4 archived', '4,100 done · 1,100 open', '15.4 MB stored', 'AI agent 7, Server / API 2', '>9<', '11 open sprints', '1 live sessions', '2.3 GB']) {
     expect(out).toContain(s);
   }
 });

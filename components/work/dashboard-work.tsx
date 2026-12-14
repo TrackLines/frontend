@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { Button } from '@/components/ui/button';
 import { Pager } from '@/components/common/pager';
 import { DueBadge } from '@/components/ticket/due-badge';
 import { PriorityBadge } from '@/components/board/priority-badge';
@@ -37,6 +38,7 @@ export function DashboardWork({ token }: { token: string }) {
   const [latest, setLatest] = useState<Load<TicketSearchResult> | undefined>(undefined); // undefined: the Latest tab is off
   const [people, setPeople] = useState<Assignee[]>([]);
   const [totals, setTotals] = useState<Totals>({});
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     tickets.searchPage({ assignee: 'me', status: 'open', limit: SHOW }, token)
       .then((r) => { setAssigned(r.tickets); setTotals((t) => ({ ...t, assigned: r.total })); }, () => setAssigned('failed'));
@@ -49,8 +51,13 @@ export function DashboardWork({ token }: { token: string }) {
       tickets.latest(s.limit, s.per_project, token).then(setLatest, () => setLatest('failed'));
     }, () => {}); // no setting: no Latest tab
     tickets.assignees(token).then(setPeople, () => {});
-  }, []); // load once; token refreshes must not refetch
-  return <DashboardWorkView assigned={assigned} created={created} mentioned={mentioned} latest={latest} people={people} totals={totals} token={token} />;
+  }, [attempt]); // load once (and on Try again); token refreshes must not refetch
+  const retry = () => {
+    const again = <I,>(l: Load<I>) => (l === 'failed' ? null : l);
+    setAssigned(again); setCreated(again); setMentioned(again); setLatest((l) => (l === undefined ? l : again(l)));
+    setAttempt((a) => a + 1);
+  };
+  return <DashboardWorkView assigned={assigned} created={created} mentioned={mentioned} latest={latest} people={people} totals={totals} token={token} onRetry={retry} />;
 }
 
 // Totals: how many open tickets each My work tab has in all, when it shows only some (TL-548)
@@ -59,8 +66,8 @@ type Totals = { assigned?: number; created?: number };
 // DashboardWorkView: the cards (pure, for tests). The "My work" card is hidden once nothing is
 // assigned and nothing was created by me; "Mentions" is hidden once nobody has mentioned me, unless it
 // has the Latest tab (latest given: switched on in Your settings).
-export function DashboardWorkView({ assigned, created, mentioned, latest, people, totals = {}, token = '' }: {
-  assigned: Load<TicketSearchResult>; created: Load<TicketSearchResult>; mentioned: Load<Mention>; latest?: Load<TicketSearchResult>; people: Assignee[]; totals?: Totals; token?: string;
+export function DashboardWorkView({ assigned, created, mentioned, latest, people, totals = {}, token = '', onRetry }: {
+  assigned: Load<TicketSearchResult>; created: Load<TicketSearchResult>; mentioned: Load<Mention>; latest?: Load<TicketSearchResult>; people: Assignee[]; totals?: Totals; token?: string; onRetry?: () => void;
 }) {
   const { t, i18n } = useLingui();
   const ticketRow = (tk: TicketSearchResult) => (
@@ -106,7 +113,8 @@ export function DashboardWorkView({ assigned, created, mentioned, latest, people
 
   const mentionRow = (m: Mention) => (
     <Row key={m.ticket_id} href={`/tickets/${m.ticket_id}`} ticketKey={m.key} title={m.title} done={m.done} action={<WatchToggle mention={m} token={token} hover />}>
-      <span className="truncate">{actorName(i18n, m.actor, people)} · <When iso={m.mentioned_at} /></span>
+      <span className="truncate">{actorName(i18n, m.actor, people)}</span>
+      <span className="shrink-0"><When iso={m.mentioned_at} /></span>
       <span className="truncate">{m.project_name}</span>
     </Row>
   );
@@ -143,13 +151,13 @@ export function DashboardWorkView({ assigned, created, mentioned, latest, people
     showLatest && { value: 'latest', label: t`Latest`, body: latestList('latest-tickets-mobile') },
   ].filter((x) => !!x);
   return (
-    <>
+    <Retry.Provider value={onRetry}>
       {/* phones (TL-694): one tabbed panel instead of two cards stacked above the projects */}
       <div className="mb-8 md:hidden" data-mobile-work>
         <MobileWork tabs={tabs} />
       </div>
       <div className="mb-10 hidden gap-4 md:grid md:grid-cols-2">{myWork}{mentionsPanel}</div>
-    </>
+    </Retry.Provider>
   );
 }
 
@@ -175,9 +183,20 @@ function MobileWork({ tabs }: { tabs: WorkTab[] }) {
   );
 }
 
+// Retry: reloads the lists that failed, for each list's Try again (rather than threading it through every panel).
+const Retry = createContext<(() => void) | undefined>(undefined);
+
 // Items: the body of a list — its loading, failed, empty and populated states.
 function Items<I>({ items, empty, children }: { items: Load<I>; empty: string; children: (item: I) => ReactNode }) {
-  if (items === 'failed') return <p role="alert" className="px-4 py-6 text-sm text-destructive"><Trans>Couldn’t load this. Please refresh to try again.</Trans></p>;
+  const retry = useContext(Retry);
+  if (items === 'failed') {
+    return (
+      <div role="alert" className="flex flex-wrap items-center gap-2 px-4 py-6 text-sm text-destructive">
+        <Trans>Couldn’t load this. Please try again.</Trans>
+        {retry && <Button type="button" size="sm" variant="outline" onClick={retry}><Trans>Try again</Trans></Button>}
+      </div>
+    );
+  }
   if (items === null) return <p role="status" className="px-4 py-6 text-sm text-muted-foreground"><Trans>Loading…</Trans></p>;
   if (items.length === 0) return <p className="px-4 py-6 text-sm text-muted-foreground">{empty}</p>;
   return <ul className="divide-y">{items.map(children)}</ul>;

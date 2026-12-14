@@ -117,8 +117,7 @@ export function LabelEditor({ projectId, token, labels, onChange, disabled = fal
               aria-label={t`Remove label ${label}`}
               disabled={disabled}
               onClick={() => { onChange(removeLabel(labels, label)); setError(''); }}
-              className="ml-0.5 size-4 rounded-full text-muted-foreground"
-            >
+              className="relative ml-0.5 size-4 rounded-full text-muted-foreground after:absolute after:-inset-1"            >
               <XIcon className="size-3" aria-hidden />
             </Button>
           </Badge>

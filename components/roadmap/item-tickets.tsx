@@ -89,9 +89,9 @@ export function ItemTickets({ roadmapId, itemId, projectId, initial, progress: s
           {linked.map((tk) => (
             <li key={tk.id} className="flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs">
               {tk.type === 'epic' && <TypeBadge type="epic" />}
-              {tk.done && <CheckIcon className="size-3 text-emerald-600" aria-label={t`done`} />}
+              {tk.done && <CheckIcon className="size-3 text-emerald-600 dark:text-emerald-400" aria-label={t`done`} />}
               <Link href={`/tickets/${tk.id}`} className={`max-w-48 truncate hover:underline ${tk.done ? 'text-muted-foreground line-through' : ''}`}>{tk.title}</Link>
-              <Button type="button" variant="ghost" size="icon-xs" disabled={saving} onClick={() => save(linked.filter((x) => x.id !== tk.id))} className="size-4 rounded-full text-muted-foreground hover:text-destructive" aria-label={t`Unlink ${tk.title}`}>
+              <Button type="button" variant="ghost" size="icon-xs" disabled={saving} onClick={() => save(linked.filter((x) => x.id !== tk.id))} className="relative size-4 rounded-full text-muted-foreground after:absolute after:-inset-1 hover:text-destructive" aria-label={t`Unlink ${tk.title}`}>
                 <XIcon className="size-3" />
               </Button>
             </li>

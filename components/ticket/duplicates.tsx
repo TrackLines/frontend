@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TicketKey } from '@/components/ticket/ticket-key';
 import { ApiError, tickets, type TicketDetail, type TicketSearchResult } from '@/lib/api';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export function DuplicateLinks({ ticket }: { ticket: TicketDetail }) {
   const { t } = useLingui();
@@ -76,7 +77,7 @@ export function MarkDuplicate({ ticket, token, onChanged, open: startOpen = fals
   if (!open) {
     return (
       <section aria-labelledby={`duplicate-${ticket.id}`} className="grid gap-1.5">
-        <p id={`duplicate-${ticket.id}`} className="text-xs font-medium text-muted-foreground uppercase"><Trans>Duplicate</Trans></p>
+        <p id={`duplicate-${ticket.id}`} className="text-xs font-medium text-muted-foreground"><Trans>Duplicate</Trans></p>
         <Button type="button" size="sm" variant="outline" className="justify-self-start" onClick={() => setOpen(true)}><Trans>Mark as duplicate…</Trans></Button>
       </section>
     );
@@ -105,8 +106,8 @@ export function MarkDuplicate({ ticket, token, onChanged, open: startOpen = fals
       )}
       {selected && (
         <>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={copyLabels} onChange={(e) => setCopyLabels(e.target.checked)} /> <Trans>Copy labels to the original</Trans></label>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={copyComments} onChange={(e) => setCopyComments(e.target.checked)} /> <Trans>Copy comments to the original</Trans></label>
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={copyLabels} onCheckedChange={(c) => setCopyLabels(c === true)} /><Trans>Copy labels to the original</Trans></label>
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={copyComments} onCheckedChange={(c) => setCopyComments(c === true)} /><Trans>Copy comments to the original</Trans></label>
           <Button type="button" size="sm" className="justify-self-start" disabled={saving} onClick={mark}>{saving ? <Trans>Marking…</Trans> : <Trans>Mark as duplicate</Trans>}</Button>
         </>
       )}

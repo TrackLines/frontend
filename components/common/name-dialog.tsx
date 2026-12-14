@@ -54,7 +54,10 @@ export function NameDialog({ open, guide, onOpenChange, title, description, plac
             <DialogTitle>{title}</DialogTitle>
             {description && <DialogDescription>{description}</DialogDescription>}
           </DialogHeader>
-          <Input data-guide={guide && 'project-name'} autoFocus required maxLength={120} placeholder={placeholder} value={name} onChange={(e) => setName(e.target.value)} />
+          <label className="grid gap-1.5 text-sm font-medium">
+            <Trans>Name</Trans>
+            <Input data-guide={guide && 'project-name'} autoFocus required maxLength={120} placeholder={placeholder} value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
           {children}
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <DialogFooter>

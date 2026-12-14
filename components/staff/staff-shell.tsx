@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { ReactNode } from 'react';
+import { ListPageSkeleton } from '@/components/layout/page-skeletons';
 import { useStaff } from '@/lib/hooks/use-staff';
 import { cn } from '@/lib/utils';
 
@@ -16,8 +17,9 @@ export function StaffShell({ tab, children }: { tab: StaffTab; children: ReactNo
 }
 
 export function StaffGate({ staff, tab, children }: { staff: boolean | undefined; tab: StaffTab; children: ReactNode }) {
+  const { t } = useLingui();
   if (staff === false) notFound();
-  if (staff === undefined) return <main className="mx-auto max-w-6xl px-6 py-10"><p role="status" className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p></main>;
+  if (staff === undefined) return <ListPageSkeleton label={t`Loading…`} />;
   return <StaffFrame tab={tab}>{children}</StaffFrame>;
 }
 

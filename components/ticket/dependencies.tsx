@@ -28,7 +28,7 @@ export function DepRow({ d, here, onRemove, removeLabel }: { d: Dep; here?: stri
   const elsewhere = d.project_name && d.project_id !== here ? d.project_name : '';
   return (
     <li className="flex items-center gap-2 text-sm">
-      {d.done ? <CheckIcon className="size-4 text-emerald-600" aria-label={t`done`} /> : <span className="size-4 rounded-full border" aria-label={t`not done`} />}
+      {d.done ? <CheckIcon className="size-4 text-emerald-600 dark:text-emerald-400" aria-label={t`done`} /> : <span className="size-4 rounded-full border" aria-label={t`not done`} />}
       <Link href={`/tickets/${d.id}`} className={`min-w-0 flex-1 truncate hover:underline ${d.done ? 'text-muted-foreground line-through' : ''}`}>
         {elsewhere && <span className="text-muted-foreground">{elsewhere} - </span>}{d.title}
       </Link>
