@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test';
+import { expect, setSystemTime, test } from 'bun:test';
 import { render as renderToStaticMarkup } from '@/test/i18n';
 import { Gantt, Milestone, Timeline } from './timeline';
 import type { RoadmapItem } from '@/lib/api';
@@ -30,14 +30,19 @@ test('long roadmaps page 20 at a time', () => {
 });
 
 test('the Gantt chart: dated items as bars or milestones with progress, undated ones listed apart', () => {
-  const html = renderToStaticMarkup(<Gantt items={[
-    item('1', 'Search', { start_date: '2026-11-01', target_date: '2026-11-20', progress: { done: 1, total: 2 } }),
-    item('2', 'Launch', { target_date: '2026-12-01' }),
-    item('3', 'Someday', { start_date: '2027-02-01' }),
-  ]} />);
-  for (const s of ['Search: 1 Nov to 20 Nov', '1 of 2 tickets done', 'width:50%', 'Today', 'No target date', 'Someday', 'Starts 1 Feb']) expect(html).toContain(s);
-  expect(html).toMatch(/Launch: (milestone due 1 Dec|\d+ \w+ to 1 Dec)/);
-  expect(renderToStaticMarkup(<Gantt items={[item('9', 'Undated')]} />)).toContain('Add target dates');
+  setSystemTime(new Date('2026-11-15T12:00:00Z'));
+  try {
+    const html = renderToStaticMarkup(<Gantt items={[
+      item('1', 'Search', { start_date: '2026-11-01', target_date: '2026-11-20', progress: { done: 1, total: 2 } }),
+      item('2', 'Launch', { target_date: '2026-12-01' }),
+      item('3', 'Someday', { start_date: '2027-02-01' }),
+    ]} />);
+    for (const s of ['Search: 1 Nov to 20 Nov', '1 of 2 tickets done', 'width:50%', 'Today', 'No target date', 'Someday', 'Starts 1 Feb']) expect(html).toContain(s);
+    expect(html).toContain('aria-label="Launch: milestone due 1 Dec"');
+    expect(renderToStaticMarkup(<Gantt items={[item('9', 'Undated')]} />)).toContain('Add target dates');
+  } finally {
+    setSystemTime();
+  }
 });
 
 test('a milestone diamond fills from the bottom as its tickets get done; checked only when all are', () => {
