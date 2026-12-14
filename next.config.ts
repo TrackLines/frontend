@@ -1,6 +1,13 @@
 import type { NextConfig } from 'next';
 import { SECURITY_HEADERS } from './lib/server/security-headers';
 
+export const AGENT_LINKS = [
+  '</.well-known/api-catalog>; rel="api-catalog"',
+  '<https://api.tracklin.es/api/openapi.json>; rel="service-desc"; type="application/json"',
+  '</docs/api>; rel="service-doc"',
+  '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
+].join(', ');
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false, // don't advertise the framework in X-Powered-By (pen-2)
@@ -17,6 +24,9 @@ const nextConfig: NextConfig = {
     { source: '/tracklines-github.png', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     // app links (TL-364): Apple's file has no extension, so say it's JSON; Android's is .json already
     { source: '/.well-known/apple-app-site-association', headers: [{ key: 'Content-Type', value: 'application/json' }] },
+    // agent discovery (RFC 8288 / RFC 9727): the homepage points agents at the API catalog, spec and docs
+    { source: '/.well-known/api-catalog', headers: [{ key: 'Content-Type', value: 'application/linkset+json' }] },
+    { source: '/', headers: [{ key: 'Link', value: AGENT_LINKS }] },
   ],
 };
 export default nextConfig;
