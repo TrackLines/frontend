@@ -117,7 +117,7 @@ function Guide({ nonce, orgId, userId }: { nonce?: string; orgId: string; userId
       if (!offerGuide(fresh)) { setOpen(false); return; }
       const allowed = permittedChapters(fresh);
       if (chapter !== 'all' && !allowed.includes(chapter)) return;
-      const list = chapter === 'all' || chapter === 'project' || chapter === 'ticket' ? await projects.list(token) : [];
+      const list = chapter === 'all' || chapter === 'project' || chapter === 'ticket' || chapter === 'switch' ? await projects.list(token) : [];
       if (!requests.current.currentRead(request)) return;
       const current = path.match(/^\/projects\/([^/]+)/)?.[1];
       const projectId = [current, chosenProject.current, list[0]?.id].find((id) => id && list.some((p) => p.id === id)) ?? null;
@@ -134,6 +134,7 @@ function Guide({ nonce, orgId, userId }: { nonce?: string; orgId: string; userId
   const allowed = permittedChapters(state);
   const chapters = ([
     { id: 'project', label: t`Create a project` }, { id: 'ticket', label: t`Create your first ticket` },
+    { id: 'switch', label: t`Switch project` },
     { id: 'github', label: t`Connect GitHub` }, { id: 'tui', label: t`Try the terminal app` }, { id: 'mcp', label: t`Connect an AI agent` },
   ] as { id: Chapter; label: string }[]).filter((chapter) => allowed.includes(chapter.id));
   return <>
@@ -190,6 +191,7 @@ function TourStep({ nonce, tour, allowed, dispatch, onStop }: { nonce?: string; 
     'ticket-add': t`Click Add to backlog to create a ticket in this project.`,
     'ticket-title': t`Enter a ticket title, choose its type and add any details. Choose Next when you’re ready.`,
     'ticket-submit': t`Click Add to backlog to save your ticket. The guide waits for it to succeed.`,
+    switch: t`Jump straight to another project from here. It shows on a project’s page when you have more than one.`,
     github: t`This is your organization’s GitHub connection. Use Connect GitHub to authorize your account; link repositories from Edit project.`,
     tui: t`Install the terminal app using this command, then follow this page’s API key and configuration instructions.`,
     mcp: t`Use these connection settings to connect your agent over MCP with its own API key.`,
@@ -215,6 +217,6 @@ function TourStep({ nonce, tour, allowed, dispatch, onStop }: { nonce?: string; 
         {tour.stage === 'project-new' && tour.projectId && <Button size="sm" variant="outline" className="mt-3" onClick={() => dispatch({ type: 'use-existing' })}><Trans>Use an existing project</Trans></Button>}
       </> }]}
       onEvent={event} locale={{ last, close: t`Close`, back: t`Back` }}
-      options={{ buttons: step.action ? ['close'] : ['primary', 'close'], closeButtonAction: 'skip', dismissKeyAction: false, overlayClickAction: false, disableFocusTrap: true, blockTargetInteraction: false, hideOverlay: !!target.closest('[role="dialog"]'), zIndex: 10000, ...JOYRIDE_COLOURS }} />}
+      options={{ buttons: step.action ? ['close'] : ['primary', 'close'], closeButtonAction: 'skip', dismissKeyAction: false, overlayClickAction: false, disableFocusTrap: true, blockTargetInteraction: tour.stage === 'switch', /* its list would open under the overlay */ hideOverlay: !!target.closest('[role="dialog"]'), zIndex: 10000, ...JOYRIDE_COLOURS }} />}
   </>;
 }

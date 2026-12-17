@@ -5467,6 +5467,10 @@ msgstr "Jira-Site"
 msgid "Join standup"
 msgstr "Standup beitreten"
 
+#: components/onboarding/guide.tsx
+msgid "Jump straight to another project from here. It shows on a project’s page when you have more than one."
+msgstr "Von hier aus springst du direkt zu einem anderen Projekt. Die Auswahl erscheint auf der Projektseite, wenn du mehr als ein Projekt hast."
+
 #: lib/i18n/ago.ts
 msgid "just now"
 msgstr "gerade eben"
@@ -9615,6 +9619,7 @@ msgstr "Vorgeschlagene Labels"
 msgid "Suggested on"
 msgstr "Vorgeschlagen auf"
 
+#: components/onboarding/guide.tsx
 #: components/project/project-switcher.tsx
 msgid "Switch project"
 msgstr "Projekt wechseln"

@@ -2,7 +2,7 @@ import { onboarding, type OnboardingState } from '@/lib/api';
 import { CHAPTERS, type Chapter } from './guide-tour';
 
 // Publish deliberately with backend/internal/onboarding.GuideVersion, only for new features.
-export const GUIDE = { id: 'getting-started', version: 1 } as const;
+export const GUIDE = { id: 'getting-started', version: 2 } as const;
 
 export function needsSetup(state: OnboardingState) {
   return state.admin && state.step !== 'complete';

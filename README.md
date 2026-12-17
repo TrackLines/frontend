@@ -48,7 +48,7 @@ organization setup and each user's guide completion are persisted separately by 
 Members skip setup, imports reuse their created boards, and completing the tour hides its button
 across sessions and devices. Closing or skipping a tour does not mark it complete. All signed-in
 members can use the chapters permitted by the backend: project creation follows plan capacity,
-GitHub connection is admin-only, and ticket creation/TUI/MCP are available to members. The menu,
+switching projects needs a second active project, GitHub connection is admin-only, and ticket creation/TUI/MCP are available to members. The menu,
 full tour and completion check use that same filtered list. Capabilities refresh on navigation,
 window focus and before starting a chapter.
 
@@ -61,8 +61,8 @@ Each guide chapter navigates to the actual page and spotlights its controls. Cre
 opens Projects and follows the name dialog; Create your first ticket follows a project card,
 its Backlog tab, Add to backlog and the ticket form. The layout retains the active tour while
 navigating. Visible targets may mount asynchronously, and creation steps wait for successful API
-responses. Existing projects can be reused without consuming another plan slot. GitHub, TUI and
-MCP chapters open their real settings/documentation. The tour starts only on request. Covering all chapters or selecting **Mark complete** hides Guide until a new version or a manual reset.
+responses. Existing projects can be reused without consuming another plan slot. Switch project
+points at the header's project switcher. GitHub, TUI and MCP chapters open their real settings/documentation. The tour starts only on request. Covering all chapters or selecting **Mark complete** hides Guide until a new version or a manual reset.
 Stable `data-guide` attributes and `lib/org/guide-tour.ts` supply its navigation and action contract.
 
 To publish a guide for newly released features, update its steps in

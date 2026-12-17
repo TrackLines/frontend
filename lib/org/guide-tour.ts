@@ -1,7 +1,7 @@
 // The guide observes real UI actions. It never clicks submit or creates example data itself.
-export const CHAPTERS = ['project', 'ticket', 'github', 'tui', 'mcp'] as const;
+export const CHAPTERS = ['project', 'ticket', 'switch', 'github', 'tui', 'mcp'] as const;
 export type Chapter = typeof CHAPTERS[number];
-export type Stage = 'project-new' | 'project-name' | 'project-submit' | 'ticket-project' | 'ticket-backlog' | 'ticket-add' | 'ticket-title' | 'ticket-submit' | 'github' | 'tui' | 'mcp' | 'done';
+export type Stage = 'project-new' | 'project-name' | 'project-submit' | 'ticket-project' | 'ticket-backlog' | 'ticket-add' | 'ticket-title' | 'ticket-submit' | 'switch' | 'github' | 'tui' | 'mcp' | 'done';
 export type Tour = { chapters: Chapter[]; chapter: number; stage: Stage; projectId: string | null; completed: Chapter[] };
 export type GuideAction = { type: 'next' | 'new-project' | 'add-backlog' | 'backlog-tab' | 'project-dialog-closed' | 'ticket-dialog-closed' | 'ticket-created' | 'use-existing' } | { type: 'project-opened' | 'project-created'; projectId: string };
 export const GUIDE_ACTION = 'tracklines:guide-action';
@@ -10,7 +10,7 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function startTour(chapter: Chapter | 'all', projectId: string | null, completed: Chapter[] = [], allowed: readonly Chapter[] = CHAPTERS): Tour {
   const validProject = projectId && uuid.test(projectId) ? projectId : null;
   const requested = chapter === 'all' ? [...CHAPTERS] : chapter === 'ticket' && !validProject ? ['project', 'ticket'] as Chapter[] : [chapter];
-  const chapters = chapter === 'ticket' && !validProject && !allowed.includes('project') ? [] : requested.filter((c) => allowed.includes(c));
+  const chapters = chapter === 'ticket' && !validProject && !allowed.includes('project') ? [] : requested.filter((c) => allowed.includes(c) && (c !== 'switch' || validProject)); // the switcher shows on a project's page
   return { chapters, chapter: 0, stage: chapters.length ? first(chapters[0]) : 'done', projectId: validProject, completed };
 }
 
@@ -44,7 +44,7 @@ export function advanceTour(tour: Tour, action: GuideAction): Tour {
   };
   const transition = stages[stage];
   if (transition && action.type === transition[0]) return { ...tour, stage: transition[1] };
-  if (action.type === 'next' && (stage === 'github' || stage === 'tui' || stage === 'mcp')) return finishChapter(tour);
+  if (action.type === 'next' && (stage === 'switch' || stage === 'github' || stage === 'tui' || stage === 'mcp')) return finishChapter(tour);
   return tour;
 }
 
@@ -58,6 +58,7 @@ export function tourStep(tour: Tour): { path: string; target: string; action: bo
     'ticket-add': [`/projects/${tour.projectId}`, 'add-backlog', true],
     'ticket-title': [`/projects/${tour.projectId}`, 'backlog-title', false],
     'ticket-submit': [`/projects/${tour.projectId}`, 'backlog-submit', true],
+    switch: [`/projects/${tour.projectId}`, 'project-switcher', false],
     github: ['/settings/integrations', 'github-integration', false],
     tui: ['/docs/tui', 'tui-install', false],
     mcp: ['/docs/mcp', 'mcp-connect', false],

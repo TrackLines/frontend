@@ -42,7 +42,7 @@ export function ProjectSelect({ projects, currentId, onSwitch }: Props) {
       value={listed ? currentId : null}
       onValueChange={(v) => { if (v && v !== currentId) onSwitch(v); }}
     >
-      <SelectTrigger size="sm" className="min-w-0 max-w-48" aria-label={t`Switch project`}>
+      <SelectTrigger data-guide="project-switcher" size="sm" className="min-w-0 max-w-48" aria-label={t`Switch project`}>
         <SelectValue placeholder={t`Switch project`} />
       </SelectTrigger>
       <SelectContent align="start" alignItemWithTrigger={false} className="w-auto max-w-72">

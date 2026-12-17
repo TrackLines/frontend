@@ -12,6 +12,7 @@ test('shows the project you are in, and hides when there is no other', () => {
   const html = render(<ProjectSelect {...props} projects={[current, other]} />);
   expect(html).toContain('data-slot="select-trigger"'); // the shadcn select, not a native one
   expect(html).toContain('aria-label="Switch project"');
+  expect(html).toContain('data-guide="project-switcher"'); // the guide points at it
   expect(html).toContain('>First<');
 });
 

@@ -51,6 +51,8 @@ test('a member tour skips unavailable chapters and completes only its permitted 
   expect(guideCovered(tour.completed)).toBe(false);
   expect(startTour('github', projectId, [], allowed).chapters).toEqual([]);
   expect(startTour('ticket', null, [], allowed).chapters).toEqual([]);
+  expect(startTour('switch', projectId, [], allowed).chapters).toEqual([]); // one project: nothing to switch to
+  expect(startTour('switch', null).chapters).toEqual([]); // no project page to show it on
   expect(guideCovered([], [])).toBe(false);
 });
 
@@ -91,6 +93,8 @@ test('full guide opens real feature pages, and only all completed chapters cover
   tour = advanceTour(tour, { type: 'backlog-tab' });
   tour = advanceTour(tour, { type: 'add-backlog' });
   tour = advanceTour(tour, { type: 'ticket-created' });
+  expect(tourStep(tour)).toEqual({ path: `/projects/${projectId}`, target: '[data-guide="project-switcher"]', action: false });
+  tour = advanceTour(tour, { type: 'next' });
   expect(tourStep(tour)).toEqual({ path: '/settings/integrations', target: '[data-guide="github-integration"]', action: false });
   tour = advanceTour(tour, { type: 'next' });
   expect(tourStep(tour)?.path).toBe('/docs/tui');
