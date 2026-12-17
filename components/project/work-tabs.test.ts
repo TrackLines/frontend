@@ -16,3 +16,11 @@ test('the project’s Backlog and Epics are tabs, the Backlog open unless a link
   expect(panels).toHaveLength(3);
   for (const p of panels) expect(p).toContain('keepMounted');
 });
+
+test('backlog tickets link to the project and its backlog anchor', async () => {
+  const page = await Bun.file(new URL('../../app/tickets/[id]/page.tsx', import.meta.url)).text();
+  expect(page).toContain('href={`/projects/${tk.project_id}`}');
+  expect(page).toContain('!tk.board_id && <span aria-hidden>← ');
+  expect(page).toContain('href={`/projects/${tk.project_id}#backlog`}');
+  expect(await Bun.file(new URL('./backlog.tsx', import.meta.url)).text()).toContain('id="backlog"');
+});

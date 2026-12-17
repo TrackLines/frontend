@@ -112,3 +112,14 @@ test('failed completion rejects without hiding the button, persisted completion 
   expect(offerGuide(await onboarding.completeGuide(GUIDE, 'token'))).toBe(false);
   expect(offerGuide(await onboarding.status('new-session-token'))).toBe(false);
 });
+
+test('setup and guide tours require opt-in and users can complete without touring', async () => {
+  const source = (file: string) => Bun.file(new URL(`../../components/onboarding/${file}.tsx`, import.meta.url)).text();
+  const setup = await source('setup');
+  expect(setup).not.toContain('?guide=1');
+  expect(setup.match(/setTip\(true\)/g)).toHaveLength(1);
+  expect(setup).toContain('onClick={() => setTip(true)}');
+  const guide = await source('guide');
+  expect(guide.match(/setTour\(startTour/g)).toHaveLength(1);
+  expect(guide).toContain('onClick={complete}><Trans>Mark complete');
+});

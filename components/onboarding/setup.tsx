@@ -65,7 +65,7 @@ function Setup({ nonce }: { nonce?: string }) {
       setState(s);
       const [ts, ps] = await Promise.all([boardTemplates.list(token), projects.list(token)]);
       const details = await Promise.all(ps.map((p) => projects.get(p.id, token)));
-      if (live) { setTemplates(ts); setExisting(details); setLoaded(true); setTip(s.step === 'project'); }
+      if (live) { setTemplates(ts); setExisting(details); setLoaded(true); }
     }).catch(() => { if (live) setError(t`Couldn’t load setup. Please try again.`); });
     return () => { live = false; };
   }, [token !== null, router]);
@@ -88,7 +88,7 @@ function Setup({ nonce }: { nonce?: string }) {
   }
 
   function finish() {
-    void action(async () => { const s = await onboarding.finish(token); router.push(`${boardDestination(s)}?guide=1`); });
+    void action(async () => { const s = await onboarding.finish(token); router.push(boardDestination(s)); });
   }
 
   return <main className="mx-auto max-w-2xl px-6 py-10">

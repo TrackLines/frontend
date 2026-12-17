@@ -6104,6 +6104,10 @@ msgstr "Markeren als duplicaat"
 msgid "Mark as duplicate…"
 msgstr "Markeren als duplicaat…"
 
+#: components/onboarding/guide.tsx
+msgid "Mark complete"
+msgstr "Markeren als voltooid"
+
 #: components/board/ticket-card.tsx
 msgid "Marked as a duplicate"
 msgstr "Gemarkeerd als duplicaat"
@@ -9610,6 +9614,10 @@ msgstr "Voorgestelde labels"
 #: components/staff/help-editor.tsx
 msgid "Suggested on"
 msgstr "Voorgesteld op"
+
+#: components/project/project-switcher.tsx
+msgid "Switch project"
+msgstr "Van project wisselen"
 
 #: components/ticket/other-org.tsx
 msgid "Switch to {orgName}"
