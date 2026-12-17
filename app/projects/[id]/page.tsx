@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { LoadError } from '@/components/layout/load-error';
 import { RoadmapRow } from '@/components/project/roadmap-row';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ProjectSwitcher } from '@/components/project/project-switcher';
 import { WorkTabs } from '@/components/project/work-tabs';
 import { BoardCard } from '@/components/project/board-card';
 import { NewBoardButton } from '@/components/project/new-board';
@@ -25,16 +24,6 @@ export default function ProjectPage() {
   const { t } = useLingui();
   const { id } = useParams<{ id: string }>();
   const token = useToken();
-  const router = useRouter();
-  const [choices, setChoices] = useState<Project[]>([]);
-  useEffect(() => {
-    if (!token) return;
-    let live = true;
-    projects.list(token).then((list) => {
-      if (live) setChoices(list);
-    }, () => { /* The dashboard link remains available. */ });
-    return () => { live = false; };
-  }, [token !== null]);
   const [project, setProject] = useCachedState<Project>(`project:${id}`); // last-seen project shows instantly, then refreshes
   const [error, setError] = useState<number | null>(null);
   const [dialog, setDialog] = useState<'roadmap' | null>(null);
@@ -61,10 +50,7 @@ export default function ProjectPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-      <div className="flex flex-wrap items-center gap-3">
-        <Link href="/dashboard" className="text-sm text-muted-foreground hover:underline"><Trans>← Projects</Trans></Link>
-        <ProjectSwitcher projects={choices} currentId={id} onSwitch={(next) => router.push(`/projects/${next}`)} />
-      </div>
+      <Link href="/dashboard" className="text-sm text-muted-foreground hover:underline"><Trans>← Projects</Trans></Link>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-bold tracking-tight">{project.name}</h1>
         {/* setup (name, key prefix, more boards, repositories) lives on its own page */}
