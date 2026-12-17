@@ -6104,6 +6104,10 @@ msgstr "velqa' yIper"
 msgid "Mark as duplicate…"
 msgstr "velqa' yIper…"
 
+#: components/onboarding/guide.tsx
+msgid "Mark complete"
+msgstr "rInmoH"
+
 #: components/board/ticket-card.tsx
 msgid "Marked as a duplicate"
 msgstr "velqa' perlu'pu'"
@@ -9610,6 +9614,10 @@ msgstr "permey chuplu'bogh"
 #: components/staff/help-editor.tsx
 msgid "Suggested on"
 msgstr "Daq ghItlh"
+
+#: components/project/project-switcher.tsx
+msgid "Switch project"
+msgstr "jInmol yIchoH"
 
 #: components/ticket/other-org.tsx
 msgid "Switch to {orgName}"

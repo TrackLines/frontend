@@ -10,7 +10,7 @@ import { CheckIcon, CompassIcon } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { onboarding, projects, type OnboardingState } from '@/lib/api';
 import { useToken } from '@/lib/hooks/use-token';
-import { boardDestination, finishedGuide, GUIDE, GUIDE_RESET, GuideRequests, mergeGuideStatus, needsSetup, offerGuide, permittedChapters, resetForIdentity } from '@/lib/org/onboarding';
+import { finishedGuide, GUIDE, GUIDE_RESET, GuideRequests, mergeGuideStatus, needsSetup, offerGuide, permittedChapters, resetForIdentity } from '@/lib/org/onboarding';
 import { advanceTour, guideCovered, listenForGuideActions, startTour, tourStep, waitForGuideTarget, type Chapter, type GuideAction, type Tour } from '@/lib/org/guide-tour';
 
 // JOYRIDE_COLOURS: the guide's popovers in the theme's colours, light or dark (Joyride takes inline styles).
@@ -36,7 +36,6 @@ function Guide({ nonce, orgId, userId }: { nonce?: string; orgId: string; userId
   const [pending, setPending] = useState(false);
   const [starting, setStarting] = useState(false);
   const inFlight = useRef(false);
-  const autoStarted = useRef(false);
   const chosenProject = useRef<string | null>(null);
   const requests = useRef(new GuideRequests());
 
@@ -50,13 +49,6 @@ function Guide({ nonce, orgId, userId }: { nonce?: string; orgId: string; userId
         setState((current) => mergeGuideStatus(current, s));
         chosenProject.current ??= s.project_id;
         if (needsSetup(s) && path === '/dashboard') router.replace('/onboarding');
-        if (offerGuide(s) && !autoStarted.current && s.board_id && path === boardDestination(s) && new URLSearchParams(window.location.search).get('guide') === '1') {
-          autoStarted.current = true;
-          setCompleted(['project']);
-          // Setup has created the project already. Continue with its real backlog.
-          setTour(startTour('all', s.project_id, ['project'], permittedChapters(s).filter((chapter) => chapter !== 'project')));
-          router.replace(path, { scroll: false });
-        }
       }, () => { /* retry status on navigation; optional guides do not prevent using the app */ });
     };
     load();
@@ -159,6 +151,7 @@ function Guide({ nonce, orgId, userId }: { nonce?: string; orgId: string; userId
       <div className="flex flex-wrap gap-2">
         {pending ? <Button size="sm" onClick={complete} disabled={saving}>{saving ? <Trans>Saving…</Trans> : <Trans>Retry</Trans>}</Button>
           : <Button size="sm" disabled={starting} onClick={() => void start('all')}><Trans>Start guide</Trans></Button>}
+        {!pending && <Button size="sm" variant="outline" disabled={starting || saving} onClick={complete}><Trans>Mark complete</Trans></Button>}
         <Button size="sm" variant="ghost" disabled={saving} onClick={() => setOpen(false)}><Trans>Close</Trans></Button>
       </div>
     </aside>}

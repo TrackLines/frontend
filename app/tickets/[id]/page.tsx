@@ -102,7 +102,7 @@ export default function TicketPage() {
   return (
     <main className="mx-auto grid max-w-6xl gap-6 px-6 py-10">
       <nav aria-label={t`Breadcrumb`} className="flex flex-wrap gap-1.5 text-sm text-muted-foreground">
-        <Link href={`/projects/${tk.project_id}`} className="hover:underline">{tk.project_name}</Link>
+        <Link href={`/projects/${tk.project_id}`} className="hover:underline">{!tk.board_id && <span aria-hidden>← </span>}{tk.project_name}</Link>
         <span aria-hidden>›</span>
         {tk.board_id ? (
           <>
@@ -111,7 +111,7 @@ export default function TicketPage() {
             <span>{tk.column_name}</span>
           </>
         ) : (
-          <span><Trans>Backlog</Trans></span>
+          <Link href={`/projects/${tk.project_id}#backlog`} className="hover:underline"><Trans>Backlog</Trans></Link>
         )}
       </nav>
       <header className="grid gap-3">

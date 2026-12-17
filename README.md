@@ -62,7 +62,7 @@ opens Projects and follows the name dialog; Create your first ticket follows a p
 its Backlog tab, Add to backlog and the ticket form. The layout retains the active tour while
 navigating. Visible targets may mount asynchronously, and creation steps wait for successful API
 responses. Existing projects can be reused without consuming another plan slot. GitHub, TUI and
-MCP chapters open their real settings/documentation. Only covering all chapters completes the guide.
+MCP chapters open their real settings/documentation. The tour starts only on request. Covering all chapters or selecting **Mark complete** hides Guide until a new version or a manual reset.
 Stable `data-guide` attributes and `lib/org/guide-tour.ts` supply its navigation and action contract.
 
 To publish a guide for newly released features, update its steps in
