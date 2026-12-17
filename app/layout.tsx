@@ -13,6 +13,7 @@ import { ThemeProvider } from 'next-themes';
 import { THEME } from '@/lib/site/theme';
 import { ThemeChooser } from '@/components/layout/theme-chooser';
 import { UserMenu } from '@/components/layout/user-menu';
+import { ProjectSwitcher } from '@/components/project/project-switcher';
 import { QuickAddTicket } from '@/components/ticket/quick-add-ticket';
 import { TicketSearch } from '@/components/ticket/ticket-search';
 import { NotificationsBell } from '@/components/work/notifications-bell';
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <span className="hidden sm:inline">TrackLin.es</span>
               </Link>
               <Show when="signed-in"><OrgSwitcher /></Show>
+              <Show when="signed-in"><ProjectSwitcher /></Show>
             </div>
             <nav className="flex shrink-0 items-center gap-1.5 sm:gap-4" aria-label={i18n._(msg`Account`)}>
               {/* QuickAddTicket only renders on some pages, so it goes first: the toggle and avatar never move */}
